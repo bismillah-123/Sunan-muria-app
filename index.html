@@ -140,6 +140,10 @@
         :root {
             --card-alpha: 1;
         }
+        /* Header tiap app TIDAK ikut transparan (selalu solid, apa pun nilai slider) */
+        #main-app-header {
+            --card-alpha: 1;
+        }
         /* Transparansi Semua Kolom Kartu (Poin 7) */
         .app-card-surface {
             background-color: rgba(255, 255, 255, var(--card-alpha)) !important;
@@ -1263,6 +1267,25 @@
                         &bull; Mencakup rekap status unit, diagram persebaran divisi &amp; tabel daftar barang
                     </p>
                 </div>
+                <!-- Ukuran Font JPG (custom) -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Ukuran Font JPG</label>
+                        <div class="flex items-center gap-1">
+                            <input type="number" min="60" max="160" step="5" value="100" oninput="setJpgFontScale(this.value, true)" onchange="setJpgFontScale(this.value)" class="jpg-font-scale-input w-16 px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-mono-num font-extrabold text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <span class="text-xs font-bold text-slate-600">%</span>
+                        </div>
+                    </div>
+                    <input type="range" min="60" max="160" step="5" value="100" oninput="setJpgFontScale(this.value)" class="jpg-font-scale-slider w-full accent-amber-500">
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="setJpgFontScale(85)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Kecil</button>
+                        <button type="button" onclick="setJpgFontScale(100)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Normal</button>
+                        <button type="button" onclick="setJpgFontScale(125)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Besar</button>
+                        <button type="button" onclick="setJpgFontScale(150)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Sangat Besar</button>
+                    </div>
+                    <p class="text-[10px] text-slate-500">100% = ukuran standar. Teks yang terlalu panjang untuk kolomnya akan dipadatkan otomatis agar tidak bertabrakan. Pilihan ini diingat di perangkat ini.</p>
+                </div>
+
                 <div class="grid grid-cols-2 gap-2.5">
                     <button type="button" onclick="downloadInventoryAsF4Jpg()" class="py-3 px-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs flex flex-col items-center justify-center gap-1 shadow-sm transition">
                         <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
@@ -1335,6 +1358,25 @@
                         </label>
                     </div>
                     <p class="text-[11px] text-amber-900">Ukuran gambar JPG otomatis disesuaikan proporsi <strong>kertas F4 (215 &times; 330 mm)</strong> lengkap dengan kas awal, pemasukan, pengeluaran &amp; kas akhir masing-masing akun.</p>
+                </div>
+
+                <!-- Ukuran Font JPG (custom) -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Ukuran Font JPG</label>
+                        <div class="flex items-center gap-1">
+                            <input type="number" min="60" max="160" step="5" value="100" oninput="setJpgFontScale(this.value, true)" onchange="setJpgFontScale(this.value)" class="jpg-font-scale-input w-16 px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-mono-num font-extrabold text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <span class="text-xs font-bold text-slate-600">%</span>
+                        </div>
+                    </div>
+                    <input type="range" min="60" max="160" step="5" value="100" oninput="setJpgFontScale(this.value)" class="jpg-font-scale-slider w-full accent-amber-500">
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="setJpgFontScale(85)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Kecil</button>
+                        <button type="button" onclick="setJpgFontScale(100)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Normal</button>
+                        <button type="button" onclick="setJpgFontScale(125)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Besar</button>
+                        <button type="button" onclick="setJpgFontScale(150)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Sangat Besar</button>
+                    </div>
+                    <p class="text-[10px] text-slate-500">100% = ukuran standar. Teks yang terlalu panjang untuk kolomnya akan dipadatkan otomatis agar tidak bertabrakan. Pilihan ini diingat di perangkat ini.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
@@ -1690,8 +1732,9 @@
                             <span class="font-bold text-slate-200">Transparansi Semua Kolom Kartu (Kas, Inv &amp; Pengingat):</span>
                             <span id="card-opacity-value-label" class="font-mono-num font-extrabold text-cyan-300">100%</span>
                         </div>
-                        <input type="range" id="card-opacity-slider" min="25" max="100" value="100" oninput="handleCardOpacityChange(this.value)" class="w-full accent-cyan-400">
-                        <p class="text-[10px] text-slate-400">Geser ke kiri agar background foto terlihat menembus di balik kartu-kartu data.</p>
+                        <input type="range" id="card-opacity-slider" min="25" max="100" value="100" oninput="handleCardOpacityChange(this.value)" onchange="commitCardOpacityChange(this.value)" class="w-full accent-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <p class="text-[10px] text-slate-400">Geser ke kiri agar background foto terlihat menembus di balik kartu-kartu data. Header di setiap app tidak ikut transparan.</p>
+                        <p id="card-opacity-shared-note" class="text-[10px] font-bold text-cyan-300">Pengaturan ini dibagikan ke semua akun &amp; perangkat. Hanya yang login Mode Edit yang bisa mengubahnya.</p>
                     </div>
 
                     <!-- Tombol Aktifkan Notifikasi Android / iOS & Instal PWA (Poin 5 & 8) -->
@@ -2106,14 +2149,76 @@
                         <input type="text" id="rem-event-title" required placeholder="Contoh: Pengajian Akbar & Live Streaming" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600">
                     </div>
                     <div class="sm:col-span-5">
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Kegiatan *</label>
-                        <input type="date" id="rem-event-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Kegiatan / Mulai *</label>
+                        <input type="date" id="rem-event-date" required onchange="updateReminderRepeatUI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-600">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Lokasi Kegiatan</label>
                     <input type="text" id="rem-event-desc" placeholder="Contoh: Halaman Masjid Sunan Muria — Jam 19.30 WIB" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                </div>
+
+
+                <!-- Pengulangan Pengingat: tiap tanggal (bulan & tahun dipilih) atau tiap hari dalam seminggu -->
+                <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-300 space-y-3">
+                    <label class="block text-xs font-extrabold text-amber-950 uppercase">Pengulangan Pengingat</label>
+                    <select id="rem-repeat-type" onchange="updateReminderRepeatUI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="none">Sekali saja (tidak berulang)</option>
+                        <option value="date">Berulang tiap tanggal yang sama (pilih bulan &amp; tahun)</option>
+                        <option value="weekly">Berulang tiap hari dalam seminggu (misal setiap Senin)</option>
+                    </select>
+
+                    <!-- Mode: tiap tanggal -->
+                    <div id="rem-repeat-date-box" class="hidden space-y-3">
+                        <p class="text-[11px] text-amber-900">
+                            Pengingat muncul setiap tanggal <strong id="rem-repeat-day-label">-</strong> (sesuai Tanggal Kegiatan di atas), mulai dari tanggal tersebut. Jika bulan tidak punya tanggal itu (misal tgl 31), dipakai tanggal terakhir bulan tersebut.
+                        </p>
+                        <div class="space-y-2">
+                            <span class="text-[11px] font-extrabold text-amber-950 uppercase block">Bulan</span>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-slate-800">
+                                    <input type="radio" name="rem-repeat-months-mode" value="all" onchange="updateReminderRepeatUI()" class="accent-amber-600">
+                                    <span>Setiap bulan</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-slate-800">
+                                    <input type="radio" name="rem-repeat-months-mode" value="specific" checked onchange="updateReminderRepeatUI()" class="accent-amber-600">
+                                    <span>Bulan tertentu saja</span>
+                                </label>
+                            </div>
+                            <div id="rem-repeat-months-grid" class="grid grid-cols-4 gap-1.5"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="text-[11px] font-extrabold text-amber-950 uppercase block">Tahun</span>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-slate-800">
+                                    <input type="radio" name="rem-repeat-years-mode" value="every" checked onchange="updateReminderRepeatUI()" class="accent-amber-600">
+                                    <span>Setiap tahun</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-slate-800">
+                                    <input type="radio" name="rem-repeat-years-mode" value="specific" onchange="updateReminderRepeatUI()" class="accent-amber-600">
+                                    <span>Tahun tertentu saja</span>
+                                </label>
+                            </div>
+                            <div id="rem-repeat-years-box" class="hidden space-y-1">
+                                <input type="text" id="rem-repeat-years-text" placeholder="Contoh: 2026, 2028-2030" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono-num font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <span class="text-[10px] text-amber-900 block">Pisahkan dengan koma. Rentang ditulis dengan tanda minus, misal <strong>2026-2030</strong>.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mode: tiap hari dalam seminggu -->
+                    <div id="rem-repeat-weekly-box" class="hidden space-y-2">
+                        <span class="text-[11px] font-extrabold text-amber-950 uppercase block">Aktif pada hari</span>
+                        <div id="rem-repeat-weekdays-grid" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5"></div>
+                        <p class="text-[11px] text-amber-900">Pengingat aktif pada hari-hari yang dipilih, mulai dari Tanggal Kegiatan di atas.</p>
+                    </div>
+
+                    <!-- Batas akhir (opsional) untuk semua jenis pengulangan -->
+                    <div id="rem-repeat-end-box" class="hidden space-y-1">
+                        <label class="block text-[11px] font-extrabold text-amber-950 uppercase">Berhenti berulang setelah tanggal (opsional)</label>
+                        <input type="date" id="rem-repeat-end" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
                 </div>
 
                 <!-- Aturan Pengingat Kustom (H-7, H-3, Hari-H, atau angka hari bebas) -->
@@ -2124,7 +2229,7 @@
                             + Tambah Pengingat
                         </button>
                     </div>
-                    <p class="text-[11px] text-indigo-800">Isi <strong>7</strong> untuk H-7 (kurang 7 hari), <strong>3</strong> untuk H-3, atau <strong>0</strong> untuk tepat hari H.</p>
+                    <p id="rem-rule-hint" class="text-[11px] text-indigo-800">Isi <strong>7</strong> untuk H-7 (kurang 7 hari), <strong>3</strong> untuk H-3, atau <strong>0</strong> untuk tepat hari H.</p>
                     <div id="rem-rules-editor-list" class="space-y-2"></div>
                 </div>
 
@@ -2401,6 +2506,7 @@
             memos: {
                 '2026-01': 'Saldo awal tahun sudah dicocokkan antara mutasi Rekening BSI dan uang tunai di dompet Bendahara 1.'
             },
+            sharedUiSettings: { cardOpacity: 100 },
             reminders: [
                 {
                     id: 'rem_sample_1',
@@ -2685,6 +2791,7 @@
         }
 
         function refreshAllAfterDataSync() {
+            if (typeof applyUiPrefs === 'function') applyUiPrefs();
             populateYearDropdowns();
             populateFilterDropdowns();
             renderHeaderLogo();
@@ -3259,6 +3366,7 @@
                 if (deskLabel) deskLabel.textContent = 'Mode Edit';
                 if (mobBtn) mobBtn.className = 'p-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold shadow-sm transition';
             }
+            if (typeof applyUiPrefs === 'function') applyUiPrefs();
         }
 
         function handlePencilButtonClick() {
@@ -5510,6 +5618,7 @@
 
             document.getElementById('setting-chart-enabled').checked = appState.chartEnabled !== false;
             document.getElementById('setting-json-folder-name').value = appState.jsonFolderName || 'json';
+            applyUiPrefs();
 
             updateScreenLayoutModalUI();
             updateRootDirDisplay();
@@ -6099,6 +6208,55 @@
             }
         }
 
+        // ==================== UKURAN FONT JPG CETAK (CUSTOM) ====================
+        const JPG_FONT_SCALE_KEY = 'kas_media_jpg_font_scale_v1';
+        let jpgFontScalePercent = 100;
+
+        function syncJpgFontScaleControls(skipNumberInput) {
+            document.querySelectorAll('.jpg-font-scale-slider').forEach(el => { el.value = jpgFontScalePercent; });
+            if (!skipNumberInput) {
+                document.querySelectorAll('.jpg-font-scale-input').forEach(el => { el.value = jpgFontScalePercent; });
+            }
+        }
+
+        // fromTyping = true -> sedang mengetik angka: jangan menimpa isi kolom angka sampai selesai
+        function setJpgFontScale(val, fromTyping) {
+            const n = Number(val);
+            if (isNaN(n)) return;
+            if (fromTyping && (n < 60 || n > 160)) return; // tunggu sampai angka valid
+            jpgFontScalePercent = Math.max(60, Math.min(160, Math.round(n)));
+            try { localStorage.setItem(JPG_FONT_SCALE_KEY, String(jpgFontScalePercent)); } catch (e) {}
+            syncJpgFontScaleControls(!!fromTyping);
+        }
+
+        function initJpgFontScaleControls() {
+            try {
+                const saved = Number(localStorage.getItem(JPG_FONT_SCALE_KEY));
+                if (saved >= 60 && saved <= 160) jpgFontScalePercent = Math.round(saved);
+            } catch (e) {}
+            syncJpgFontScaleControls(false);
+        }
+
+        // Skalakan semua ctx.font (angka px) dan cegah teks melewati tepi kanan kertas
+        function applyJpgFontScale(ctx, canvasWidth) {
+            const scale = jpgFontScalePercent / 100;
+            if (Math.abs(scale - 1) < 0.001) return;
+            const desc = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(ctx), 'font');
+            if (!desc || !desc.get || !desc.set) return;
+            Object.defineProperty(ctx, 'font', {
+                configurable: true,
+                enumerable: true,
+                get() { return desc.get.call(ctx); },
+                set(v) {
+                    desc.set.call(ctx, String(v).replace(/(\d+(?:\.\d+)?)px/, (m, n) => (Math.round(parseFloat(n) * scale * 10) / 10) + 'px'));
+                }
+            });
+            const origFillText = ctx.fillText.bind(ctx);
+            ctx.fillText = function (text, x, y, maxWidth) {
+                return origFillText(text, x, y, maxWidth !== undefined ? maxWidth : Math.max(60, canvasWidth - 40 - x));
+            };
+        }
+
         // Perubahan 3: Canvas Download JPG (F4) Kas menampilkan rincian Kas Awal, Pemasukan, Pengeluaran & Kas Akhir per akun
         function downloadReportAsF4Jpg(dataset) {
             const F4_W = 1240;
@@ -6107,6 +6265,7 @@
             canvas.width = F4_W;
             canvas.height = F4_H;
             const ctx = canvas.getContext('2d');
+            applyJpgFontScale(ctx, F4_W);
 
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, F4_W, F4_H);
@@ -6152,11 +6311,11 @@
 
                 ctx.fillStyle = '#64748b';
                 ctx.font = 'bold 12px Inter, sans-serif';
-                ctx.fillText(c.label, cx + 16, cardY + 30);
+                ctx.fillText(c.label, cx + 16, cardY + 30, cardW - 32);
 
                 ctx.fillStyle = c.color;
                 ctx.font = 'bold 21px JetBrains Mono, monospace';
-                ctx.fillText(c.val, cx + 16, cardY + 66);
+                ctx.fillText(c.val, cx + 16, cardY + 66, cardW - 32);
             });
 
             // Bagian Rincian Per Masing-Masing Akun (Kas Awal, Pemasukan, Pengeluaran, Kas Akhir)
@@ -6171,11 +6330,11 @@
             ctx.fillRect(50, curY, F4_W - 100, 34);
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 12px Inter, sans-serif';
-            ctx.fillText('NAMA AKUN KAS', 64, curY + 21);
-            ctx.fillText('KAS AWAL BULAN', 360, curY + 21);
-            ctx.fillText('PEMASUKAN', 580, curY + 21);
-            ctx.fillText('PENGELUARAN', 790, curY + 21);
-            ctx.fillText('KAS AKHIR BULAN', 1005, curY + 21);
+            ctx.fillText('NAMA AKUN KAS', 64, curY + 21, 285);
+            ctx.fillText('KAS AWAL BULAN', 360, curY + 21, 205);
+            ctx.fillText('PEMASUKAN', 580, curY + 21, 195);
+            ctx.fillText('PENGELUARAN', 790, curY + 21, 205);
+            ctx.fillText('KAS AKHIR BULAN', 1005, curY + 21, 185);
             curY += 34;
 
             const accList = dataset.perAccountDetails || [];
@@ -6193,20 +6352,20 @@
                 const typeTag = acc.type === 'bank' ? 'Bank' : 'Tunai';
                 ctx.fillStyle = '#0f172a';
                 ctx.font = 'bold 13px Inter, sans-serif';
-                ctx.fillText(`${acc.name} (${typeTag})`, 64, curY + 23);
+                ctx.fillText(`${acc.name} (${typeTag})`, 64, curY + 23, 285);
 
                 ctx.fillStyle = '#334155';
                 ctx.font = 'bold 13px JetBrains Mono, monospace';
-                ctx.fillText(formatRupiah(acc.opening), 360, curY + 23);
+                ctx.fillText(formatRupiah(acc.opening), 360, curY + 23, 205);
 
                 ctx.fillStyle = '#059669';
-                ctx.fillText('+' + formatRupiah(acc.totalIn), 580, curY + 23);
+                ctx.fillText('+' + formatRupiah(acc.totalIn), 580, curY + 23, 195);
 
                 ctx.fillStyle = '#e11d48';
-                ctx.fillText('-' + formatRupiah(acc.totalOut), 790, curY + 23);
+                ctx.fillText('-' + formatRupiah(acc.totalOut), 790, curY + 23, 205);
 
                 ctx.fillStyle = '#1e40af';
-                ctx.fillText(formatRupiah(acc.closing), 1005, curY + 23);
+                ctx.fillText(formatRupiah(acc.closing), 1005, curY + 23, 185);
 
                 curY += rowH;
             });
@@ -6252,11 +6411,11 @@
 
                 ctx.fillStyle = '#ffffff';
                 ctx.font = 'bold 12px Inter, sans-serif';
-                ctx.fillText('TANGGAL', 64, curY + 24);
-                ctx.fillText('JENIS', 195, curY + 24);
-                ctx.fillText('KETERANGAN & KATEGORI', 310, curY + 24);
-                ctx.fillText('AKUN KAS', 780, curY + 24);
-                ctx.fillText('NOMINAL', 1030, curY + 24);
+                ctx.fillText('TANGGAL', 64, curY + 24, 125);
+                ctx.fillText('JENIS', 195, curY + 24, 105);
+                ctx.fillText('KETERANGAN & KATEGORI', 310, curY + 24, 460);
+                ctx.fillText('AKUN KAS', 780, curY + 24, 240);
+                ctx.fillText('NOMINAL', 1030, curY + 24, 160);
 
                 curY += 38;
                 const bottomLimit = F4_H - 95;
@@ -6283,7 +6442,7 @@
 
                         ctx.fillStyle = '#334155';
                         ctx.font = '12px JetBrains Mono, monospace';
-                        ctx.fillText(formatIndoDate(t.date), 64, curY + 22);
+                        ctx.fillText(formatIndoDate(t.date), 64, curY + 22, 125);
 
                         let jenisStr = 'Pemasukan';
                         let jColor = '#059669';
@@ -6303,19 +6462,19 @@
 
                         ctx.fillStyle = jColor;
                         ctx.font = 'bold 12px Inter, sans-serif';
-                        ctx.fillText(jenisStr, 195, curY + 22);
+                        ctx.fillText(jenisStr, 195, curY + 22, 105);
 
                         ctx.fillStyle = '#0f172a';
                         ctx.font = '12px Inter, sans-serif';
                         const descTrunc = (`${t.description} (${t.category || 'Umum'})`).slice(0, 48);
-                        ctx.fillText(descTrunc, 310, curY + 22);
+                        ctx.fillText(descTrunc, 310, curY + 22, 460);
 
                         ctx.fillStyle = '#475569';
-                        ctx.fillText(accStr.slice(0, 24), 780, curY + 22);
+                        ctx.fillText(accStr.slice(0, 24), 780, curY + 22, 240);
 
                         ctx.fillStyle = jColor;
                         ctx.font = 'bold 12px JetBrains Mono, monospace';
-                        ctx.fillText(nomStr, 1030, curY + 22);
+                        ctx.fillText(nomStr, 1030, curY + 22, 160);
 
                         curY += rowHeight;
                     });
@@ -7184,6 +7343,7 @@
             canvas.width = F4_W;
             canvas.height = F4_H;
             const ctx = canvas.getContext('2d');
+            applyJpgFontScale(ctx, F4_W);
 
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, F4_W, F4_H);
@@ -7238,11 +7398,11 @@
 
                 ctx.fillStyle = '#64748b';
                 ctx.font = 'bold 12px Inter, sans-serif';
-                ctx.fillText(c.label.slice(0, 22), cx + 16, curY + 30);
+                ctx.fillText(c.label.slice(0, 22), cx + 16, curY + 30, cardW - 32);
 
                 ctx.fillStyle = c.color;
                 ctx.font = 'bold 24px JetBrains Mono, monospace';
-                ctx.fillText(c.val, cx + 16, curY + 66);
+                ctx.fillText(c.val, cx + 16, curY + 66, cardW - 32);
             });
 
             curY += cardH + 26;
@@ -7252,12 +7412,12 @@
             ctx.fillRect(50, curY, F4_W - 100, 38);
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 12px Inter, sans-serif';
-            ctx.fillText('KODE', 64, curY + 24);
-            ctx.fillText('NAMA UNIT & LOKASI PENYIMPANAN', 165, curY + 24);
-            ctx.fillText('DIVISI', 630, curY + 24);
-            ctx.fillText('PENANGGUNG JAWAB', 810, curY + 24);
-            ctx.fillText('JML', 1015, curY + 24);
-            ctx.fillText('KONDISI', 1075, curY + 24);
+            ctx.fillText('KODE', 64, curY + 24, 95);
+            ctx.fillText('NAMA UNIT & LOKASI PENYIMPANAN', 165, curY + 24, 455);
+            ctx.fillText('DIVISI', 630, curY + 24, 170);
+            ctx.fillText('PENANGGUNG JAWAB', 810, curY + 24, 195);
+            ctx.fillText('JML', 1015, curY + 24, 55);
+            ctx.fillText('KONDISI', 1075, curY + 24, 115);
 
             curY += 38;
             const bottomLimit = F4_H - 85;
@@ -7284,26 +7444,26 @@
 
                     ctx.fillStyle = '#0f172a';
                     ctx.font = 'bold 12px JetBrains Mono, monospace';
-                    ctx.fillText((it.code || '-').slice(0, 10), 64, curY + 23);
+                    ctx.fillText((it.code || '-').slice(0, 10), 64, curY + 23, 95);
 
                     ctx.font = 'bold 12px Inter, sans-serif';
                     const nameLoc = `${it.name}${it.note ? ' [' + it.note + ']' : ''}`;
-                    ctx.fillText(nameLoc.slice(0, 52), 165, curY + 23);
+                    ctx.fillText(nameLoc.slice(0, 52), 165, curY + 23, 455);
 
                     ctx.fillStyle = '#334155';
                     ctx.font = '12px Inter, sans-serif';
-                    ctx.fillText(getDivisionName(it.divisionId).slice(0, 20), 630, curY + 23);
-                    ctx.fillText((it.pic || '-').slice(0, 22), 810, curY + 23);
+                    ctx.fillText(getDivisionName(it.divisionId).slice(0, 20), 630, curY + 23, 170);
+                    ctx.fillText((it.pic || '-').slice(0, 22), 810, curY + 23, 195);
 
                     ctx.fillStyle = '#0f172a';
                     ctx.font = 'bold 12px JetBrains Mono, monospace';
-                    ctx.fillText(String(Number(it.qty) || 1), 1020, curY + 23);
+                    ctx.fillText(String(Number(it.qty) || 1), 1020, curY + 23, 45);
 
                     const cObj = getConditionObj(it.status);
                     const tObj = getConditionThemeObj(cObj.theme);
                     ctx.fillStyle = tObj.hex;
                     ctx.font = 'bold 12px Inter, sans-serif';
-                    ctx.fillText(cObj.label.slice(0, 14), 1075, curY + 23);
+                    ctx.fillText(cObj.label.slice(0, 14), 1075, curY + 23, 115);
 
                     curY += rowHeight;
                 });
@@ -7405,16 +7565,165 @@
             return Math.round((target.getTime() - today.getTime()) / 86400000);
         }
 
+        // ---------- Pengulangan Pengingat (tiap tanggal pada bulan/tahun tertentu, atau tiap hari dalam seminggu) ----------
+        const REM_MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const REM_WEEKDAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const REM_WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0]; // tampilan Senin -> Minggu (nilai = Date.getDay())
+        const REM_DEFAULT_RULES = [
+            { daysBefore: 7, message: 'Sudah buat pamflet?' },
+            { daysBefore: 3, message: 'Sudah siapkan peralatan & konsumsi?' },
+            { daysBefore: 0, message: 'Hari-H Kegiatan! Semangat bertugas.' }
+        ];
+        const REM_WEEKLY_DEFAULT_RULES = [
+            { daysBefore: 0, message: 'Jadwal rutin hari ini, jangan lupa!' }
+        ];
+        let remLastRepeatType = 'none';
+
+        function remToArray(x) {
+            if (Array.isArray(x)) return x;
+            if (x && typeof x === 'object') return Object.values(x); // Firebase kadang mengubah array menjadi objek
+            return [];
+        }
+
+        function remParseYMD(str) {
+            if (!str) return null;
+            const parts = String(str).split('-');
+            const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+            d.setHours(0, 0, 0, 0);
+            return isNaN(d.getTime()) ? null : d;
+        }
+
+        function remToYMD(d) {
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${d.getFullYear()}-${mm}-${dd}`;
+        }
+
+        // "2026, 2028-2030" -> { ranges: [[2026,2026],[2028,2030]], invalid: false }
+        function remParseYears(text) {
+            const ranges = [];
+            let invalid = false;
+            String(text || '').split(',').map(t => t.trim()).filter(Boolean).forEach(tok => {
+                const m = tok.match(/^(\d{4})(?:\s*[-–]\s*(\d{4}))?$/);
+                if (!m) { invalid = true; return; }
+                const from = parseInt(m[1], 10);
+                const to = m[2] ? parseInt(m[2], 10) : from;
+                if (to < from) { invalid = true; return; }
+                ranges.push([from, to]);
+            });
+            return { ranges, invalid };
+        }
+
+        function remNormalizeRepeat(ev) {
+            const r = (ev && ev.repeat && typeof ev.repeat === 'object') ? ev.repeat : {};
+            const type = (r.type === 'date' || r.type === 'weekly') ? r.type : 'none';
+            return {
+                type,
+                monthsMode: r.monthsMode === 'all' ? 'all' : 'specific',
+                months: remToArray(r.months).map(Number).filter(m => m >= 1 && m <= 12),
+                yearsMode: r.yearsMode === 'specific' ? 'specific' : 'every',
+                yearsText: r.yearsText || '',
+                weekdays: remToArray(r.weekdays).map(Number).filter(d => d >= 0 && d <= 6),
+                endDate: r.endDate || ''
+            };
+        }
+
+        // Tanggal kemunculan berikutnya (>= hari ini) dalam format YYYY-MM-DD, atau null jika jadwal sudah berakhir
+        function getReminderNextDate(ev) {
+            const rep = remNormalizeRepeat(ev);
+            if (rep.type === 'none') return ev.date || null;
+
+            const start = remParseYMD(ev.date);
+            if (!start) return null;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const from = start.getTime() > today.getTime() ? start : today;
+            const end = rep.endDate ? remParseYMD(rep.endDate) : null;
+            let found = null;
+
+            if (rep.type === 'weekly') {
+                if (rep.weekdays.length === 0) return null;
+                for (let i = 0; i < 7; i++) {
+                    const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
+                    if (rep.weekdays.includes(d.getDay())) { found = d; break; }
+                }
+            } else {
+                const day = start.getDate();
+                const months = rep.monthsMode === 'specific' ? rep.months : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+                if (months.length === 0) return null;
+                let lastYear = from.getFullYear() + 100;
+                let ranges = [];
+                if (rep.yearsMode === 'specific') {
+                    ranges = remParseYears(rep.yearsText).ranges;
+                    if (ranges.length === 0) return null;
+                    lastYear = Math.max(...ranges.map(r => r[1]));
+                }
+                outer:
+                for (let y = from.getFullYear(); y <= lastYear; y++) {
+                    if (rep.yearsMode === 'specific' && !ranges.some(r => y >= r[0] && y <= r[1])) continue;
+                    for (let m = 1; m <= 12; m++) {
+                        if (!months.includes(m)) continue;
+                        const daysInMonth = new Date(y, m, 0).getDate();
+                        const occ = new Date(y, m - 1, Math.min(day, daysInMonth)); // tgl 31 di bulan 30 hari -> tanggal terakhir bulan itu
+                        if (occ.getTime() >= from.getTime()) { found = occ; break outer; }
+                    }
+                }
+            }
+
+            if (!found) return null;
+            if (end && found.getTime() > end.getTime()) return null;
+            return remToYMD(found);
+        }
+
+        // Info status satu kegiatan (mendukung kegiatan sekali saja maupun berulang)
+        function getReminderInfo(ev) {
+            const rep = remNormalizeRepeat(ev);
+            const recurring = rep.type !== 'none';
+            const nextDate = getReminderNextDate(ev);
+            if (!nextDate) return { recurring, nextDate: null, diff: -1, finished: true, rep };
+            const diff = getDaysUntilEvent(nextDate);
+            return { recurring, nextDate, diff, finished: diff < 0, rep };
+        }
+
+        // Mingguan: notifikasi muncul TEPAT pada H-N (0 = pada hari terpilih). Lainnya: rentang H-N sampai hari-H.
+        function isRuleTriggered(info, rule) {
+            if (info.finished) return false;
+            const n = Number(rule.daysBefore);
+            return info.rep.type === 'weekly' ? info.diff === n : info.diff <= n;
+        }
+
+        function describeReminderRepeat(ev) {
+            const rep = remNormalizeRepeat(ev);
+            if (rep.type === 'weekly') {
+                const names = REM_WEEKDAY_ORDER.filter(d => rep.weekdays.includes(d)).map(d => REM_WEEKDAY_NAMES[d]);
+                let t = names.length === 7 ? 'Setiap hari' : 'Setiap ' + names.join(', ');
+                if (rep.endDate) t += ` • sampai ${formatIndoDate(rep.endDate)}`;
+                return t;
+            }
+            if (rep.type === 'date') {
+                const start = remParseYMD(ev.date);
+                const day = start ? start.getDate() : '?';
+                const mt = rep.monthsMode === 'specific'
+                    ? [...rep.months].sort((a, b) => a - b).map(m => REM_MONTH_SHORT[m - 1]).join(', ')
+                    : 'setiap bulan';
+                const yt = rep.yearsMode === 'specific' ? 'tahun ' + rep.yearsText : 'setiap tahun';
+                let t = `Tiap tgl ${day} • ${mt} • ${yt}`;
+                if (rep.endDate) t += ` • sampai ${formatIndoDate(rep.endDate)}`;
+                return t;
+            }
+            return '';
+        }
+
         function getActiveReminderMatches(ev) {
-            const diffDays = getDaysUntilEvent(ev.date);
-            if (diffDays < 0) return [];
+            const info = getReminderInfo(ev);
+            if (info.finished) return [];
             const rules = Array.isArray(ev.rules) && ev.rules.length > 0
                 ? ev.rules
-                : [{ daysBefore: 7, message: 'Sudah buat pamflet?' }, { daysBefore: 3, message: 'Persiapkan peralatan!' }];
+                : (info.rep.type === 'weekly' ? REM_WEEKLY_DEFAULT_RULES : [{ daysBefore: 7, message: 'Sudah buat pamflet?' }, { daysBefore: 3, message: 'Persiapkan peralatan!' }]);
 
             // Urutkan dari hari terkecil ke terbesar agar aturan paling dekat/spesifik tertangkap
             const sortedRules = [...rules].sort((a, b) => Number(a.daysBefore) - Number(b.daysBefore));
-            return sortedRules.filter(r => diffDays <= Number(r.daysBefore));
+            return sortedRules.filter(r => isRuleTriggered(info, r));
         }
 
         function renderReminderPage() {
@@ -7428,7 +7737,7 @@
             let pastCount = 0;
 
             list.forEach(ev => {
-                const diff = getDaysUntilEvent(ev.date);
+                const diff = getReminderInfo(ev).diff;
                 if (diff < 0) pastCount++;
                 else {
                     upcomingCount++;
@@ -7467,18 +7776,18 @@
             const fStatus = document.getElementById('rem-filter-status')?.value || 'all';
 
             const filtered = list.filter(ev => {
-                const diff = getDaysUntilEvent(ev.date);
+                const diff = getReminderInfo(ev).diff;
                 const matches = getActiveReminderMatches(ev);
                 if (fStatus === 'upcoming' && diff < 0) return false;
                 if (fStatus === 'alerting' && !(diff >= 0 && matches.length > 0)) return false;
                 if (fStatus === 'past' && diff >= 0) return false;
                 if (q) {
                     const rulesStr = (ev.rules || []).map(r => r.message).join(' ');
-                    const hay = `${ev.title} ${ev.description || ''} ${rulesStr} ${formatIndoDate(ev.date)}`.toLowerCase();
+                    const hay = `${ev.title} ${ev.description || ''} ${rulesStr} ${formatIndoDate(getReminderInfo(ev).nextDate || ev.date)} ${describeReminderRepeat(ev)}`.toLowerCase();
                     if (!hay.includes(q)) return false;
                 }
                 return true;
-            }).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+            }).sort((a, b) => (getReminderInfo(a).nextDate || a.date || '').localeCompare(getReminderInfo(b).nextDate || b.date || ''));
 
             const container = document.getElementById('rem-cards-container');
             if (!container) return;
@@ -7493,13 +7802,17 @@
             }
 
             container.innerHTML = filtered.map(ev => {
-                const diff = getDaysUntilEvent(ev.date);
+                const info = getReminderInfo(ev);
+                const diff = info.diff;
                 const activeMatches = getActiveReminderMatches(ev);
+                const repeatText = describeReminderRepeat(ev);
 
                 let statusBadge = '';
                 let topBorderColor = '#4f46e5';
                 if (diff < 0) {
-                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">Selesai (${Math.abs(diff)} hari lalu)</span>`;
+                    statusBadge = info.recurring && !info.nextDate
+                        ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">Jadwal berulang berakhir</span>`
+                        : `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">Selesai (${Math.abs(diff)} hari lalu)</span>`;
                     topBorderColor = '#64748b';
                 } else if (diff === 0) {
                     statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-600 text-white animate-pulse">HARI-H KEGIATAN!</span>`;
@@ -7512,7 +7825,7 @@
                 }
 
                 const rulesHtml = (ev.rules || []).map(r => {
-                    const isTriggered = diff >= 0 && diff <= Number(r.daysBefore);
+                    const isTriggered = isRuleTriggered(info, r);
                     return `
                         <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs ${isTriggered ? 'bg-amber-100/90 border border-amber-300 text-amber-950 font-bold' : 'bg-slate-100/80 text-slate-600'}">
                             <span>${Number(r.daysBefore) === 0 ? 'Hari-H' : 'H-' + r.daysBefore}: "${escapeHTML(r.message)}"</span>
@@ -7534,11 +7847,12 @@
                     <div class="bg-white app-card-surface rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 border-t-4 flex flex-col justify-between gap-3" style="border-top-color: ${topBorderColor};">
                         <div class="space-y-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-xl bg-indigo-950 text-amber-300">${formatIndoDate(ev.date)}</span>
+                                <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-xl bg-indigo-950 text-amber-300">${formatIndoDate(info.nextDate || ev.date)}</span>
                                 ${statusBadge}
                             </div>
                             <h4 class="font-extrabold text-base text-slate-900 leading-snug">${escapeHTML(ev.title)}</h4>
                             ${ev.description ? `<p class="text-xs text-slate-600">${escapeHTML(ev.description)}</p>` : ''}
+                            ${repeatText ? `<p class="text-[11px] font-bold text-amber-800 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1 inline-block">&#128257; ${escapeHTML(repeatText)}</p>` : ''}
                             <div class="space-y-1.5 pt-1">
                                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Jadwal Notifikasi Pengingat:</span>
                                 ${rulesHtml}
@@ -7585,6 +7899,7 @@
                 document.getElementById('rem-event-date').value = ev.date || '';
                 document.getElementById('rem-event-desc').value = ev.description || '';
                 (ev.rules || []).forEach(r => addReminderRuleRow(r.daysBefore, r.message));
+                fillReminderRepeatForm(ev);
             } else {
                 document.getElementById('rem-modal-title').textContent = 'Tambah Jadwal Kegiatan';
                 document.getElementById('rem-submit-btn').textContent = 'Simpan Jadwal Kegiatan';
@@ -7596,8 +7911,141 @@
                 addReminderRuleRow(7, 'Sudah buat pamflet?');
                 addReminderRuleRow(3, 'Sudah siapkan peralatan & konsumsi?');
                 addReminderRuleRow(0, 'Hari-H Kegiatan! Semangat bertugas.');
+                fillReminderRepeatForm(null);
             }
             document.getElementById('reminder-modal').classList.add('is-open');
+        }
+
+        // ---------- Form pengulangan di modal ----------
+        function buildReminderRepeatGrids() {
+            const mg = document.getElementById('rem-repeat-months-grid');
+            if (mg && !mg.dataset.built) {
+                mg.innerHTML = REM_MONTH_SHORT.map((name, i) => `
+                    <label class="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-slate-800">
+                        <input type="checkbox" class="rem-repeat-month-chk accent-amber-600" value="${i + 1}">
+                        <span>${name}</span>
+                    </label>`).join('');
+                mg.dataset.built = '1';
+            }
+            const wg = document.getElementById('rem-repeat-weekdays-grid');
+            if (wg && !wg.dataset.built) {
+                wg.innerHTML = REM_WEEKDAY_ORDER.map(d => `
+                    <label class="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-slate-800">
+                        <input type="checkbox" class="rem-repeat-weekday-chk accent-amber-600" value="${d}">
+                        <span>${REM_WEEKDAY_NAMES[d]}</span>
+                    </label>`).join('');
+                wg.dataset.built = '1';
+            }
+        }
+
+        function fillReminderRepeatForm(ev) {
+            buildReminderRepeatGrids();
+            const rep = remNormalizeRepeat(ev || {});
+            document.getElementById('rem-repeat-type').value = rep.type;
+            document.querySelectorAll('input[name="rem-repeat-months-mode"]').forEach(r => { r.checked = (r.value === rep.monthsMode); });
+            document.querySelectorAll('input[name="rem-repeat-years-mode"]').forEach(r => { r.checked = (r.value === rep.yearsMode); });
+            document.querySelectorAll('.rem-repeat-month-chk').forEach(c => { c.checked = rep.months.includes(Number(c.value)); });
+            document.querySelectorAll('.rem-repeat-weekday-chk').forEach(c => { c.checked = rep.weekdays.includes(Number(c.value)); });
+            document.getElementById('rem-repeat-years-text').value = rep.yearsText;
+            document.getElementById('rem-repeat-end').value = rep.endDate;
+            remLastRepeatType = rep.type; // supaya membuka form edit tidak memicu penyesuaian otomatis
+            updateReminderRepeatUI();
+        }
+
+        function remReadRuleRows() {
+            return Array.from(document.querySelectorAll('#rem-rules-editor-list .rem-rule-row')).map(row => ({
+                daysBefore: parseInt(row.querySelector('.rem-rule-days').value, 10),
+                message: row.querySelector('.rem-rule-msg').value.trim()
+            }));
+        }
+
+        function remRulesEqual(rows, ref) {
+            return rows.length === ref.length && ref.every((r, i) => rows[i].daysBefore === r.daysBefore && rows[i].message === r.message);
+        }
+
+        function remSetRuleRows(list) {
+            const container = document.getElementById('rem-rules-editor-list');
+            if (!container) return;
+            container.innerHTML = '';
+            list.forEach(r => addReminderRuleRow(r.daysBefore, r.message));
+        }
+
+        function updateReminderRepeatUI() {
+            const typeEl = document.getElementById('rem-repeat-type');
+            if (!typeEl) return;
+            const type = typeEl.value;
+            const dateBox = document.getElementById('rem-repeat-date-box');
+            const weeklyBox = document.getElementById('rem-repeat-weekly-box');
+            const endBox = document.getElementById('rem-repeat-end-box');
+            dateBox.classList.toggle('hidden', type !== 'date');
+            weeklyBox.classList.toggle('hidden', type !== 'weekly');
+            endBox.classList.toggle('hidden', type === 'none');
+
+            const startDate = remParseYMD(document.getElementById('rem-event-date').value);
+            document.getElementById('rem-repeat-day-label').textContent = startDate ? String(startDate.getDate()) : '-';
+
+            const monthsMode = (document.querySelector('input[name="rem-repeat-months-mode"]:checked') || {}).value || 'specific';
+            const yearsMode = (document.querySelector('input[name="rem-repeat-years-mode"]:checked') || {}).value || 'every';
+            const monthChecks = document.querySelectorAll('.rem-repeat-month-chk');
+            monthChecks.forEach(c => { c.disabled = (monthsMode === 'all'); });
+            document.getElementById('rem-repeat-months-grid').style.opacity = monthsMode === 'all' ? '0.45' : '1';
+            document.getElementById('rem-repeat-years-box').classList.toggle('hidden', yearsMode !== 'specific');
+
+            // Penyesuaian otomatis hanya saat jenis pengulangan baru saja diganti
+            if (type !== remLastRepeatType) {
+                if (type === 'date' && monthsMode === 'specific' && startDate && !Array.from(monthChecks).some(c => c.checked)) {
+                    monthChecks.forEach(c => { c.checked = (Number(c.value) === startDate.getMonth() + 1); });
+                }
+                const rows = remReadRuleRows();
+                if (type === 'weekly' && remRulesEqual(rows, REM_DEFAULT_RULES)) {
+                    remSetRuleRows(REM_WEEKLY_DEFAULT_RULES);
+                } else if (type !== 'weekly' && remRulesEqual(rows, REM_WEEKLY_DEFAULT_RULES)) {
+                    remSetRuleRows(REM_DEFAULT_RULES);
+                }
+                remLastRepeatType = type;
+            }
+
+            const hint = document.getElementById('rem-rule-hint');
+            if (hint) {
+                hint.innerHTML = type === 'weekly'
+                    ? 'Untuk jadwal mingguan, isi <strong>0</strong> agar notifikasi muncul tepat pada hari yang dipilih, atau <strong>1</strong> untuk sehari sebelumnya (H-1).'
+                    : 'Isi <strong>7</strong> untuk H-7 (kurang 7 hari), <strong>3</strong> untuk H-3, atau <strong>0</strong> untuk tepat hari H.';
+            }
+        }
+
+        // Baca & validasi form pengulangan -> { repeat } atau { error }
+        function readReminderRepeatForm() {
+            const type = document.getElementById('rem-repeat-type').value;
+            if (type === 'none') return { repeat: { type: 'none' } };
+
+            const endDate = document.getElementById('rem-repeat-end').value || '';
+            const startDate = document.getElementById('rem-event-date').value || '';
+            if (endDate && startDate && endDate < startDate) {
+                return { error: 'Tanggal berhenti berulang tidak boleh sebelum tanggal mulai.' };
+            }
+
+            if (type === 'weekly') {
+                const weekdays = Array.from(document.querySelectorAll('.rem-repeat-weekday-chk:checked')).map(c => Number(c.value));
+                if (weekdays.length === 0) return { error: 'Pilih minimal 1 hari untuk pengulangan mingguan.' };
+                return { repeat: { type: 'weekly', weekdays, endDate } };
+            }
+
+            const monthsMode = (document.querySelector('input[name="rem-repeat-months-mode"]:checked') || {}).value || 'specific';
+            const months = Array.from(document.querySelectorAll('.rem-repeat-month-chk:checked')).map(c => Number(c.value));
+            if (monthsMode === 'specific' && months.length === 0) {
+                return { error: 'Pilih minimal 1 bulan, atau pilih "Setiap bulan".' };
+            }
+
+            const yearsMode = (document.querySelector('input[name="rem-repeat-years-mode"]:checked') || {}).value || 'every';
+            let yearsText = '';
+            if (yearsMode === 'specific') {
+                const parsed = remParseYears(document.getElementById('rem-repeat-years-text').value);
+                if (parsed.invalid || parsed.ranges.length === 0) {
+                    return { error: 'Format tahun belum benar. Contoh: 2026, 2028-2030' };
+                }
+                yearsText = parsed.ranges.map(r => r[0] === r[1] ? String(r[0]) : `${r[0]}-${r[1]}`).join(', ');
+            }
+            return { repeat: { type: 'date', monthsMode, months: monthsMode === 'specific' ? months : [], yearsMode, yearsText, endDate } };
         }
 
         function closeReminderModal() {
@@ -7629,12 +8077,19 @@
 
             if (!Array.isArray(appState.reminders)) appState.reminders = [];
 
+            const repeatResult = readReminderRepeatForm();
+            if (repeatResult.error) {
+                showToast(repeatResult.error);
+                return;
+            }
+
             const payload = {
                 id: editId || ('rem_' + Date.now()),
                 title,
                 date,
                 description,
-                rules
+                rules,
+                repeat: repeatResult.repeat
             };
 
             if (editId) {
@@ -7688,13 +8143,14 @@
             const activePopups = [];
 
             list.forEach(ev => {
-                const diff = getDaysUntilEvent(ev.date);
+                const info = getReminderInfo(ev);
+                const diff = info.diff;
                 const matches = getActiveReminderMatches(ev);
                 if (diff >= 0 && matches.length > 0) {
                     const topRule = matches[0];
-                    const popupKey = `${ev.id}_${diff}_${topRule.daysBefore}`;
+                    const popupKey = `${ev.id}_${info.nextDate}_${diff}_${topRule.daysBefore}`;
                     if (!dismissedReminderPopups.has(popupKey)) {
-                        activePopups.push({ ev, diff, topRule, popupKey });
+                        activePopups.push({ ev, diff, topRule, popupKey, nextDate: info.nextDate });
                     }
                 }
             });
@@ -7707,7 +8163,7 @@
                 return;
             }
 
-            stack.innerHTML = activePopups.map(({ ev, diff, topRule, popupKey }) => {
+            stack.innerHTML = activePopups.map(({ ev, diff, topRule, popupKey, nextDate }) => {
                 const countdownText = diff === 0 ? 'HARI INI (HARI-H)!' : `KURANG ${diff} HARI LAGI (H-${diff})`;
                 return `
                     <div id="popup_${popupKey}" class="reminder-popup-card bg-slate-900/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-2xl border-2 border-amber-400">
@@ -7729,7 +8185,7 @@
                             "${escapeHTML(topRule.message)}"
                         </div>
                         <div class="mt-2 flex items-center justify-between text-[11px] text-slate-300">
-                            <span>Tanggal: <strong class="font-mono-num text-white">${formatIndoDate(ev.date)}</strong></span>
+                            <span>Tanggal: <strong class="font-mono-num text-white">${formatIndoDate(nextDate || ev.date)}</strong></span>
                             <button type="button" onclick="switchActiveApp('reminder'); dismissReminderPopup('${popupKey}');" class="text-cyan-300 hover:underline font-bold">
                                 Buka Pengingat &rarr;
                             </button>
@@ -7749,14 +8205,14 @@
             try { sentIds = JSON.parse(localStorage.getItem(todayKey) || '[]'); } catch (e) {}
 
             let updated = false;
-            activePopups.forEach(({ ev, diff, topRule, popupKey }) => {
+            activePopups.forEach(({ ev, diff, topRule, popupKey, nextDate }) => {
                 if (!sentIds.includes(popupKey)) {
                     const title = diff === 0
                         ? `Hari-H: ${ev.title}`
                         : `Pengingat H-${diff}: ${ev.title}`;
                     try {
                         showSystemNotification(title, {
-                            body: `${topRule.message} (${formatIndoDate(ev.date)})`,
+                            body: `${topRule.message} (${formatIndoDate(nextDate || ev.date)})`,
                             icon: 'logo.png',
                             tag: popupKey
                         }).catch(err => console.error('Notifikasi gagal:', err));
@@ -7797,8 +8253,8 @@
                 document.body.classList.remove('dark-mode');
             }
 
-            const alpha = Math.max(0.25, Math.min(1, (Number(uiPrefs.cardOpacity) || 100) / 100));
-            document.documentElement.style.setProperty('--card-alpha', String(alpha));
+            const sharedOpacity = getSharedCardOpacity();
+            document.documentElement.style.setProperty('--card-alpha', String(sharedOpacity / 100));
 
             const dmIcon = document.getElementById('dark-mode-btn-icon');
             const dmLabel = document.getElementById('dark-mode-btn-label');
@@ -7809,8 +8265,11 @@
 
             const slider = document.getElementById('card-opacity-slider');
             const valLbl = document.getElementById('card-opacity-value-label');
-            if (slider) slider.value = uiPrefs.cardOpacity;
-            if (valLbl) valLbl.textContent = `${uiPrefs.cardOpacity}%`;
+            if (slider) {
+                slider.value = sharedOpacity;
+                slider.disabled = !isEditMode;
+            }
+            if (valLbl) valLbl.textContent = `${sharedOpacity}%`;
 
             updateMobileNotifButtonUI();
         }
@@ -7822,10 +8281,39 @@
             showToast(uiPrefs.darkMode ? 'Mode Gelap diaktifkan' : 'Mode Terang diaktifkan');
         }
 
+        // Transparansi kartu = pengaturan BERSAMA (tersimpan di appState -> Firebase), bukan per perangkat
+        function getSharedCardOpacity() {
+            const raw = appState && appState.sharedUiSettings ? Number(appState.sharedUiSettings.cardOpacity) : 100;
+            if (isNaN(raw)) return 100;
+            return Math.max(25, Math.min(100, Math.round(raw)));
+        }
+
+        // Saat slider digeser: hanya pratinjau lokal (belum disimpan)
         function handleCardOpacityChange(val) {
-            uiPrefs.cardOpacity = Math.max(25, Math.min(100, Number(val) || 100));
-            saveUiPrefs();
+            if (!isEditMode) {
+                applyUiPrefs(); // kembalikan ke nilai bersama
+                return;
+            }
+            const v = Math.max(25, Math.min(100, Number(val) || 100));
+            document.documentElement.style.setProperty('--card-alpha', String(v / 100));
+            const valLbl = document.getElementById('card-opacity-value-label');
+            if (valLbl) valLbl.textContent = `${v}%`;
+        }
+
+        // Saat slider dilepas: simpan ke state bersama + kirim ke cloud supaya semua perangkat ikut berubah
+        function commitCardOpacityChange(val) {
+            if (!requireEditMode()) {
+                applyUiPrefs();
+                return;
+            }
+            const v = Math.max(25, Math.min(100, Number(val) || 100));
+            if (!appState.sharedUiSettings || typeof appState.sharedUiSettings !== 'object') {
+                appState.sharedUiSettings = { cardOpacity: 100 };
+            }
+            appState.sharedUiSettings.cardOpacity = v;
+            savePersistedData(false, `Mengubah transparansi kartu menjadi ${v}% (berlaku untuk semua perangkat)`);
             applyUiPrefs();
+            showToast(`Transparansi kartu ${v}% disimpan untuk semua perangkat`);
         }
 
         function updateMobileNotifButtonUI() {
@@ -7919,6 +8407,7 @@
         window.addEventListener('DOMContentLoaded', async () => {
             setupPwaSupport();
             loadAndApplyUiPrefs();
+            initJpgFontScaleControls();
             await loadPersistedData();
             applyScreenLayout();
             updateFloppyBadge();
