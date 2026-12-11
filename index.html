@@ -7857,10 +7857,18 @@
                 const permission = await Notification.requestPermission();
                 updateMobileNotifButtonUI();
                 if (permission === 'granted') {
-                    new Notification('Notifikasi Media Sunan Muria Aktif!', {
+                   const notifTitle = 'Notifikasi Media Sunan Muria Aktif!';
+                    const notifOptions = {
                         body: 'Pengingat kegiatan H-7 & H-3 siap dikirim ke perangkat Anda.',
                         icon: 'logo.png'
-                    });
+                    };
+
+                    if ('serviceWorker' in navigator) {
+                        const registration = await navigator.serviceWorker.ready;
+                        await registration.showNotification(notifTitle, notifOptions);
+                    } else {
+                        new Notification(notifTitle, notifOptions);
+                    }
                     triggerReminderCheck(true);
                     showToast('Notifikasi Android / iOS berhasil diaktifkan!');
                 } else {
