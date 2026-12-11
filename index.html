@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kas & Inventaris Media Sunan Muria — Online Cloud Sync</title>
     <link rel="icon" type="image/png" href="logo.png">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Media Sunan Muria">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="manifest" id="pwa-manifest-link">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,6 +137,86 @@
                 max-width: 100%;
             }
         }
+        :root {
+            --card-alpha: 1;
+        }
+        /* Transparansi Semua Kolom Kartu (Poin 7) */
+        .app-card-surface {
+            background-color: rgba(255, 255, 255, var(--card-alpha)) !important;
+            backdrop-filter: blur(6px);
+        }
+        .app-card-subsurface {
+            background-color: rgba(248, 250, 252, calc(var(--card-alpha) * 0.92)) !important;
+        }
+        /* Mode Gelap / Dark Mode (Poin 8) */
+        body.dark-mode {
+            background-color: #090d16 !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .app-card-surface {
+            background-color: rgba(15, 23, 42, var(--card-alpha)) !important;
+            border-color: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .app-card-subsurface {
+            background-color: rgba(30, 41, 59, calc(var(--card-alpha) * 0.92)) !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .text-slate-900,
+        body.dark-mode .text-slate-800,
+        body.dark-mode .text-slate-700 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-slate-600,
+        body.dark-mode .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .border-slate-200,
+        body.dark-mode .border-slate-100,
+        body.dark-mode .border-slate-300 {
+            border-color: #334155 !important;
+        }
+        body.dark-mode input[type="text"],
+        body.dark-mode input[type="number"],
+        body.dark-mode input[type="date"],
+        body.dark-mode input[type="password"],
+        body.dark-mode select,
+        body.dark-mode textarea {
+            background-color: #1e293b !important;
+            color: #f8fafc !important;
+            border-color: #475569 !important;
+        }
+        body.dark-mode #period-month-select,
+        body.dark-mode #period-year-select {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: #059669 !important;
+        }
+        body.dark-mode tr:hover {
+            background-color: rgba(30, 41, 59, 0.7) !important;
+        }
+        /* Pop-up Notifikasi Pengingat Pojok Kanan Atas (Poin 5) */
+        #reminder-popup-stack {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 10050;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 370px;
+            width: calc(100vw - 32px);
+            pointer-events: none;
+        }
+        .reminder-popup-card {
+            pointer-events: auto;
+            animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(32px) scale(0.96); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
         /* Kontainer Cetak Khusus */
         #dedicated-print-sheet {
             display: none;
@@ -207,75 +293,43 @@
                             </div>
                         </div>
 
-                        <!-- Tombol Pensil, Riwayat Jam & Gear Mobile -->
+                        <!-- Tombol Pensil & Riwayat Mobile -->
                         <div class="lg:hidden flex items-center gap-1.5 shrink-0">
                             <button type="button" onclick="handlePencilButtonClick()" id="pencil-btn-mobile" title="Masuk / Kunci Mode Sunting" class="p-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold shadow-sm transition">
                                 <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                                 </svg>
                             </button>
-                            <!-- Perubahan 4: Ikon Jam Riwayat Edit Mobile -->
                             <button type="button" onclick="openEditHistoryModal()" title="Riwayat Edit (Siapa & Kapan)" class="p-2.5 rounded-2xl bg-white/10 active:bg-white/20 border border-white/20 text-cyan-300">
                                 <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                             </button>
-                            <button type="button" onclick="openSettingsModal()" title="Pengaturan Aplikasi" class="p-2.5 rounded-2xl bg-white/10 active:bg-white/20 border border-white/20 text-amber-300">
-                                <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                </svg>
-                            </button>
                         </div>
                     </div>
 
-                    <!-- Bar Tombol Utilitas: Disket, Load Panah Melingkar, Cetak, Pensil, Jam Riwayat, Roda Gigi -->
+                    <!-- Bar Tombol Utilitas Header: Hanya Cetak, Riwayat, dan Mode Edit (Disket, Sync & Pengaturan ada di Menu Logo/Switch App) -->
                     <div class="flex flex-wrap items-center gap-2">
-                        <!-- SIMBOL DISKET + NOMOR URUT -->
-                        <button type="button" onclick="handleFloppySaveClick()" title="Unduh Cadangan JSON Manual (Kas + Inventaris)" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 border border-white/15 transition">
-                            <svg class="w-4 h-4 text-amber-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
-                                <polyline points="17 21 17 13 7 13 7 21"/>
-                                <polyline points="7 3 7 8 15 8"/>
-                            </svg>
-                            <span id="floppy-next-badge" class="px-1.5 py-0.5 rounded bg-black/35 text-amber-300 font-mono-num text-[10px]">#1</span>
-                        </button>
-
-                        <!-- SIMBOL PANAH MELINGKAR (SINKRON ULANG / MUAT JSON) -->
-                        <button type="button" onclick="handleAutoLoadClick()" title="Segarkan Sinkronisasi Cloud / Muat JSON" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition">
-                            <svg class="w-4 h-4 text-emerald-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                            </svg>
-                        </button>
-
-                        <!-- TOMBOL CETAK (MENYESUAIKAN APP KAS ATAU APP INVENTARIS) -->
+                        <!-- TOMBOL CETAK -->
                         <button type="button" onclick="handleHeaderPrintButtonClick()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 border border-white/15 transition">
                             <svg class="w-4 h-4 text-sky-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                             <span>Cetak</span>
                         </button>
 
-                        <!-- Ikon Pensil Desktop -->
+                        <!-- TOMBOL RIWAYAT EDIT -->
+                        <button type="button" onclick="openEditHistoryModal()" title="Riwayat Edit (Lihat Siapa & Kapan Menyunting)" class="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-cyan-300 text-xs font-bold transition">
+                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Riwayat</span>
+                        </button>
+
+                        <!-- TOMBOL MODE EDIT (PENSIL) -->
                         <button type="button" onclick="handlePencilButtonClick()" id="pencil-btn-desktop" title="Masuk / Kunci Mode Sunting" class="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm transition">
                             <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                             </svg>
                             <span id="pencil-btn-label">Mode Edit</span>
-                        </button>
-
-                        <!-- Perubahan 4: Ikon Jam Riwayat Edit Desktop (di samping Roda Gigi) -->
-                        <button type="button" onclick="openEditHistoryModal()" title="Riwayat Edit (Lihat Siapa & Kapan Menyunting)" class="hidden lg:flex items-center justify-center p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-cyan-300 transition">
-                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        </button>
-
-                        <!-- Ikon Roda Gigi Desktop -->
-                        <button type="button" onclick="openSettingsModal()" title="Pengaturan Aplikasi & Tata Letak Layar" class="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-amber-300 text-xs font-bold transition">
-                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                            <span>Pengaturan</span>
                         </button>
                     </div>
                 </div>
@@ -365,6 +419,39 @@
                         </button>
                     </div>
                 </div>
+                <!-- ==================== SUB-HEADER KHUSUS APLIKASI PENGINGAT ==================== -->
+                <div id="rem-header-subpanel" class="hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-5 items-stretch">
+                        <div class="md:col-span-6 bg-indigo-950/60 rounded-2xl p-4 border border-indigo-400/20 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider block">Agenda & Jadwal Pengingat Aktif</span>
+                                <div id="rem-header-total-events" class="font-extrabold text-2xl sm:text-3xl text-white mt-1 font-mono-num">0 Kegiatan</div>
+                            </div>
+                            <p id="rem-header-subtitle" class="text-xs text-indigo-200 mt-2">
+                                Notifikasi peringatan H-7, H-3 & Hari-H muncul otomatis di pojok kanan atas
+                            </p>
+                        </div>
+                        <div class="md:col-span-6 bg-white/10 rounded-2xl p-4 border border-white/15 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Pengingat Kustom & Notifikasi HP</span>
+                                <button type="button" onclick="openSettingsModal()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold transition">
+                                    Atur Notif HP
+                                </button>
+                            </div>
+                            <p class="text-xs text-slate-200 mt-2">
+                                Setiap kegiatan mendukung jadwal pengingat kustom (H-7, H-3, atau hari lain) &amp; pesan khusus (misal: <em>"Sudah buat pamflet?"</em>).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Tambah Kegiatan (Mode Edit) -->
+                    <div id="rem-add-event-wrapper" class="hidden pt-4">
+                        <button type="button" onclick="openReminderModal(null)" class="w-full py-3.5 px-5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition">
+                            <svg class="w-5 h-5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                            <span>Tambah Jadwal Kegiatan &amp; Pengingat Baru</span>
+                        </button>
+                    </div>
+                </div>
             </header>
 
             <!-- ========================================================================================= -->
@@ -374,7 +461,7 @@
 
                 <!-- 2. BAR PENCARIAN & FILTER TRANSAKSI -->
                 <section>
-                    <div class="bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-slate-200">
+                    <div class="bg-white app-card-surface rounded-3xl p-3 sm:p-4 shadow-sm border border-slate-200">
                         <div class="flex items-center gap-2 sm:gap-3">
                             <div class="relative flex-1">
                                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -454,7 +541,7 @@
                     </div>
 
                     <!-- Kotak Hasil Pencarian & Filter -->
-                    <div id="global-search-results-box" class="hidden mt-3 bg-white rounded-3xl shadow-sm border-2 border-emerald-600/40 overflow-hidden">
+                    <div id="global-search-results-box" class="hidden mt-3 bg-white app-card-surface rounded-3xl shadow-sm border-2 border-emerald-600/40 overflow-hidden">
                         <div class="px-4 sm:px-6 py-3 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2">
                             <div class="flex flex-wrap items-center gap-2">
                                 <h3 id="search-results-title" class="font-extrabold text-xs sm:text-sm text-emerald-950">
@@ -567,7 +654,7 @@
                 </section>
 
                 <!-- 4. DIAGRAM LINGKARAN INPUT VS OUTPUT BULANAN -->
-                <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                <section class="bg-white app-card-surface rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
                         <div>
                             <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Ringkasan Arus Kas</span>
@@ -640,8 +727,8 @@
                 </section>
 
                 <!-- 5. KOTAK TRANSAKSI CAMPURAN -->
-                <section id="combined-section-card" class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden border-t-4" style="border-top-color: #1e293b;">
-                    <div class="p-5 sm:p-6 bg-slate-50 border-b border-slate-200 space-y-4">
+                <section id="combined-section-card" class="bg-white app-card-surface rounded-3xl shadow-sm border border-slate-200 overflow-hidden border-t-4" style="border-top-color: #1e293b;">
+                    <div class="p-5 sm:p-6 bg-slate-50 app-card-subsurface border-b border-slate-200 space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="flex items-center gap-3">
                                 <div id="combined-icon-box" class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden" style="background-color: #1e293b; color: #fcd34d;">
@@ -684,7 +771,7 @@
                 <div id="accounts-sections-container" class="space-y-6"></div>
 
                 <!-- 7. KOTAK CATATAN / MEMO BENDAHARA -->
-                <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                <section class="bg-white app-card-surface rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                         <div class="flex items-center gap-2.5">
                             <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
@@ -712,7 +799,7 @@
                 <section id="inv-status-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></section>
 
                 <!-- 2. DIAGRAM LINGKARAN PERSEBARAN INVENTARIS (PER KONDISI & PER DIVISI) -->
-                <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                <section class="bg-white app-card-surface rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
                         <div>
                             <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">Visualisasi Aset</span>
@@ -746,8 +833,8 @@
                 </section>
 
                 <!-- 3. PENCARIAN, FILTER & DAFTAR UNIT INVENTARIS -->
-                <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="p-4 sm:p-6 bg-slate-50 border-b border-slate-200 space-y-3">
+                <section class="bg-white app-card-surface rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 sm:p-6 bg-slate-50 app-card-subsurface border-b border-slate-200 space-y-3">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <h3 class="font-extrabold text-base sm:text-lg text-slate-900">Daftar Unit & Peralatan Divisi</h3>
@@ -759,18 +846,23 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                            <div class="sm:col-span-6 relative">
+                            <div class="sm:col-span-4 relative">
                                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
                                 </svg>
-                                <input type="text" id="inv-search-input" oninput="renderInventoryPage()" placeholder="Cari nama alat, kode (FT-01), penanggung jawab, tempat..." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-600">
+                                <input type="text" id="inv-search-input" oninput="renderInventoryPage()" placeholder="Cari nama alat, kode (FT-01), PJ..." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-600">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <select id="inv-filter-location" onchange="renderInventoryPage()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-600">
+                                    <option value="all">Semua Tempat Penyimpanan</option>
+                                </select>
                             </div>
                             <div class="sm:col-span-3">
                                 <select id="inv-filter-division" onchange="renderInventoryPage()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-600">
                                     <option value="all">Semua Divisi</option>
                                 </select>
                             </div>
-                            <div class="sm:col-span-3">
+                            <div class="sm:col-span-2">
                                 <select id="inv-filter-status" onchange="renderInventoryPage()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-600">
                                     <option value="all">Semua Kondisi</option>
                                 </select>
@@ -779,6 +871,48 @@
                     </div>
 
                     <div id="inv-items-table-container"></div>
+                </section>
+            </div>
+
+            <!-- ========================================================================================= -->
+            <!-- ==================== KONTEN UTAMA APLIKASI 3: PENGINGAT KEGIATAN ======================== -->
+            <!-- ========================================================================================= -->
+            <div id="rem-app-content" class="hidden space-y-5">
+                <!-- Kartu Ringkasan Pengingat -->
+                <section id="rem-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></section>
+
+                <!-- Pencarian & Filter Kegiatan -->
+                <section class="bg-white app-card-surface rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 sm:p-6 bg-slate-50 app-card-subsurface border-b border-slate-200 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-extrabold text-base sm:text-lg text-slate-900">Daftar Agenda Kegiatan &amp; Pengingat</h3>
+                                <p class="text-xs text-slate-500">Pop-up pengingat otomatis muncul saat memasuki rentang hari pengingat (H-7, H-3, dll.)</p>
+                            </div>
+                            <button type="button" onclick="triggerReminderCheck(true)" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold self-start sm:self-auto transition">
+                                Uji Pop-up Pengingat Sekarang
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                            <div class="sm:col-span-8 relative">
+                                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                                </svg>
+                                <input type="text" id="rem-search-input" oninput="renderReminderPage()" placeholder="Cari nama kegiatan, catatan, atau pesan pengingat..." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <select id="rem-filter-status" onchange="renderReminderPage()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                                    <option value="all">Semua Status Kegiatan</option>
+                                    <option value="upcoming">Akan Datang &amp; Hari-H</option>
+                                    <option value="alerting">Sedang Masa Pengingat (H-7 / H-3)</option>
+                                    <option value="past">Sudah Lewat</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="rem-cards-container" class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </section>
             </div>
 
@@ -844,36 +978,83 @@
                 <p class="text-xs text-emerald-200 mt-1">Pilih modul aplikasi yang ingin Anda buka</p>
             </div>
 
-            <div class="p-5 space-y-3 bg-slate-50">
+            <div class="p-5 space-y-3 bg-slate-50 max-h-[68vh] overflow-y-auto">
                 <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block">Switch Aplikasi</span>
 
                 <!-- Tombol Switch 1: Aplikasi Pencatatan Kas -->
-                <button type="button" onclick="switchActiveApp('kas')" id="btn-switch-app-kas" class="w-full p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-left flex items-center justify-between gap-3 transition">
+                <button type="button" onclick="switchActiveApp('kas')" id="btn-switch-app-kas" class="w-full p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-left flex items-center justify-between gap-3 transition">
                     <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-emerald-800 text-amber-300 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-800 text-amber-300 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
                         <div>
-                            <h4 class="font-extrabold text-sm sm:text-base text-slate-900">Aplikasi Pencatatan Kas</h4>
-                            <p class="text-xs text-slate-600">Arus kas, Rekening BSI, Bendahara & grafik saldo</p>
+                            <h4 class="font-extrabold text-sm text-slate-900">Aplikasi Pencatatan Kas</h4>
+                            <p class="text-[11px] text-slate-600">Arus kas, Rekening BSI, Bendahara &amp; grafik saldo</p>
                         </div>
                     </div>
                     <span id="badge-app-kas-active" class="px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold shrink-0">Aktif</span>
                 </button>
 
                 <!-- Tombol Switch 2: Aplikasi Pencatatan Inventaris -->
-                <button type="button" onclick="switchActiveApp('inventory')" id="btn-switch-app-inv" class="w-full p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-500 hover:bg-sky-50/60 text-left flex items-center justify-between gap-3 transition">
+                <button type="button" onclick="switchActiveApp('inventory')" id="btn-switch-app-inv" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-500 hover:bg-sky-50/60 text-left flex items-center justify-between gap-3 transition">
                     <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-slate-900 text-cyan-300 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        <div class="w-10 h-10 rounded-2xl bg-slate-900 text-cyan-300 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                         </div>
                         <div>
-                            <h4 class="font-extrabold text-sm sm:text-base text-slate-900">Aplikasi Pencatatan Inventaris</h4>
-                            <p class="text-xs text-slate-600">Data unit alat per divisi (Foto, Broadcast, Video, Desain)</p>
+                            <h4 class="font-extrabold text-sm text-slate-900">Aplikasi Pencatatan Inventaris</h4>
+                            <p class="text-[11px] text-slate-600">Data unit alat per divisi &amp; tempat penyimpanan</p>
                         </div>
                     </div>
                     <span id="badge-app-inv-active" class="hidden px-2.5 py-1 rounded-full bg-sky-700 text-white text-[10px] font-extrabold shrink-0">Aktif</span>
                 </button>
+
+                <!-- Tombol Switch 3: Aplikasi Pengingat Kegiatan -->
+                <button type="button" onclick="switchActiveApp('reminder')" id="btn-switch-app-rem" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/60 text-left flex items-center justify-between gap-3 transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-900 text-amber-300 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-900">Aplikasi Pengingat Kegiatan</h4>
+                            <p class="text-[11px] text-slate-600">Jadwal kegiatan &amp; pop-up pengingat H-7 / H-3</p>
+                        </div>
+                    </div>
+                    <span id="badge-app-rem-active" class="hidden px-2.5 py-1 rounded-full bg-indigo-700 text-white text-[10px] font-extrabold shrink-0">Aktif</span>
+                </button>
+
+                <!-- Poin 2: Tombol Disket, Sync & Pengaturan di bawah menu Switch App -->
+                <div class="pt-3 border-t border-slate-200">
+                    <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-2">Utilitas Sistem &amp; Pengaturan</span>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="closeLogoSwitcherModal(); handleFloppySaveClick();" class="p-2.5 rounded-2xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-400 flex flex-col items-center justify-center gap-1 text-slate-800 shadow-xs transition">
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-amber-600 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                                    <polyline points="17 21 17 13 7 13 7 21"/>
+                                    <polyline points="7 3 7 8 15 8"/>
+                                </svg>
+                                <span id="floppy-next-badge" class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono-num text-[10px]">#1</span>
+                            </div>
+                            <span class="text-[11px] font-extrabold">Simpan JSON</span>
+                        </button>
+
+                        <button type="button" onclick="closeLogoSwitcherModal(); handleAutoLoadClick();" class="p-2.5 rounded-2xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 flex flex-col items-center justify-center gap-1 text-slate-800 shadow-xs transition">
+                            <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            <span class="text-[11px] font-extrabold">Sync Cloud</span>
+                        </button>
+
+                        <button type="button" onclick="closeLogoSwitcherModal(); openSettingsModal();" class="p-2.5 rounded-2xl bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-400 flex flex-col items-center justify-center gap-1 text-slate-800 shadow-xs transition">
+                            <svg class="w-4 h-4 text-sky-600 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span class="text-[11px] font-extrabold">Pengaturan</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1489,6 +1670,47 @@
                     </button>
                 </div>
 
+                <!-- PENGATURAN TAMPILAN TEMA (GELAP/TERANG), TRANSPARANSI KARTU, PWA & NOTIF HP (POIN 7 & 8) -->
+                <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-indigo-500/40 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan, Aplikasi PWA &amp; Notifikasi HP</span>
+                            <h4 class="text-sm font-extrabold text-white mt-0.5">Mode Gelap/Terang, Transparansi Kartu &amp; Notifikasi</h4>
+                        </div>
+                        <!-- Tombol Mode Gelap / Terang -->
+                        <button type="button" onclick="toggleDarkMode()" id="btn-toggle-dark-mode" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
+                            <span id="dark-mode-btn-icon">🌙</span>
+                            <span id="dark-mode-btn-label">Mode Gelap</span>
+                        </button>
+                    </div>
+
+                    <!-- Slider Transparansi Semua Kolom Kartu (Poin 7) -->
+                    <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-700 space-y-1.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-200">Transparansi Semua Kolom Kartu (Kas, Inv &amp; Pengingat):</span>
+                            <span id="card-opacity-value-label" class="font-mono-num font-extrabold text-cyan-300">100%</span>
+                        </div>
+                        <input type="range" id="card-opacity-slider" min="25" max="100" value="100" oninput="handleCardOpacityChange(this.value)" class="w-full accent-cyan-400">
+                        <p class="text-[10px] text-slate-400">Geser ke kiri agar background foto terlihat menembus di balik kartu-kartu data.</p>
+                    </div>
+
+                    <!-- Tombol Aktifkan Notifikasi Android / iOS & Instal PWA (Poin 5 & 8) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button type="button" onclick="requestMobileNotificationPermission()" id="btn-enable-mobile-notif" class="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                            <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                            <span id="mobile-notif-btn-label">Aktifkan Notif Android / iOS</span>
+                        </button>
+
+                        <button type="button" onclick="triggerPwaInstall()" id="btn-install-pwa" class="p-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                            <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span>Instal Aplikasi (PWA)</span>
+                        </button>
+                    </div>
+                    <p id="ios-pwa-hint" class="text-[10px] text-slate-300 leading-relaxed">
+                        * Untuk <strong>iPhone / iOS (Safari)</strong>: ketuk ikon <strong>Bagikan (Share)</strong> lalu pilih <strong>"Tambah ke Layar Utama (Add to Home Screen)"</strong> terlebih dahulu agar notifikasi push iOS aktif.
+                    </p>
+                </div>
+
                 <!-- 0. MENU UKURAN LAYAR PC & FOTO RANDOM LATAR -->
                 <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-slate-700 space-y-4">
                     <div>
@@ -1704,19 +1926,23 @@
                     </div>
                 </div>
 
-                <!-- 4. KELOLA PENGGUNA & PASSWORD UNIK -->
-                <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <!-- 4. KELOLA PENGGUNA & PASSWORD UNIK (HANYA ADMIN UTAMA - POIN 3) -->
+                <div id="admin-users-management-card" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider">4. Kelola Pengguna (Setiap User Password Unik)</h4>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Password berfungsi sebagai identitas untuk mencatat siapa yang terakhir menyunting</p>
+                            <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider">4. Kelola Pengguna &amp; Password (Khusus Admin Utama)</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Hanya <strong>Admin Utama</strong> yang dapat menambah pengguna atau mengubah username &amp; password</p>
                         </div>
                         <span id="last-editor-summary-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700">
                             Terakhir: -
                         </span>
                     </div>
 
-                    <form onsubmit="handleAddUserSubmit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white p-3 rounded-xl border border-slate-200">
+                    <div id="non-admin-user-lock-notice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold">
+                        Anda login bukan sebagai <strong>Admin Utama</strong>. Penambahan &amp; pengeditan akun pengguna dikunci.
+                    </div>
+
+                    <form id="add-user-form" onsubmit="handleAddUserSubmit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white p-3 rounded-xl border border-slate-200">
                         <div class="sm:col-span-5">
                             <input type="text" id="new-user-name" required placeholder="Nama Pengurus (misal: Mas Ahmad)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
                         </div>
@@ -1857,6 +2083,62 @@
 
     <!-- ==================== KONTAINER CETAK KHUSUS ==================== -->
     <div id="dedicated-print-sheet"></div>
+
+    <!-- ==================== MODAL TAMBAH / EDIT KEGIATAN PENGINGAT ==================== -->
+    <div id="reminder-modal" class="modal-overlay" onclick="if(event.target === this) closeReminderModal()">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 bg-indigo-900 text-white flex items-center justify-between shrink-0">
+                <div>
+                    <h3 id="rem-modal-title" class="font-bold text-lg">Tambah Jadwal Kegiatan</h3>
+                    <p class="text-xs text-indigo-200">Atur tanggal acara &amp; aturan pop-up pengingat kustom</p>
+                </div>
+                <button type="button" onclick="closeReminderModal()" class="p-2 rounded-full bg-indigo-800 hover:bg-indigo-700 text-white">
+                    <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleReminderSubmit(event)" class="p-5 space-y-4 overflow-y-auto">
+                <input type="hidden" id="rem-event-id" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-7">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kegiatan / Acara *</label>
+                        <input type="text" id="rem-event-title" required placeholder="Contoh: Pengajian Akbar & Live Streaming" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                    </div>
+                    <div class="sm:col-span-5">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Kegiatan *</label>
+                        <input type="date" id="rem-event-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Lokasi Kegiatan</label>
+                    <input type="text" id="rem-event-desc" placeholder="Contoh: Halaman Masjid Sunan Muria — Jam 19.30 WIB" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                </div>
+
+                <!-- Aturan Pengingat Kustom (H-7, H-3, Hari-H, atau angka hari bebas) -->
+                <div class="bg-indigo-50/70 p-3.5 rounded-2xl border border-indigo-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-extrabold text-indigo-950 uppercase">Aturan Notifikasi Pengingat (Kustom)</label>
+                        <button type="button" onclick="addReminderRuleRow(3, 'Persiapkan alat & cek baterai!')" class="px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-bold">
+                            + Tambah Pengingat
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-indigo-800">Isi <strong>7</strong> untuk H-7 (kurang 7 hari), <strong>3</strong> untuk H-3, atau <strong>0</strong> untuk tepat hari H.</p>
+                    <div id="rem-rules-editor-list" class="space-y-2"></div>
+                </div>
+
+                <div class="pt-1">
+                    <button type="submit" id="rem-submit-btn" class="w-full py-3.5 rounded-2xl bg-indigo-900 hover:bg-indigo-950 text-white font-bold text-sm transition">
+                        Simpan Jadwal Kegiatan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- POP-UP NOTIFIKASI PENGINGAT POJOK KANAN ATAS (MUNCUL DI SEMUA TAB) -->
+    <div id="reminder-popup-stack"></div>
 
     <!-- NOTIFIKASI TOAST -->
     <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[10000] bg-slate-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-2xl shadow-lg border border-slate-700 max-w-[90vw] text-center">
@@ -2118,7 +2400,20 @@
             ],
             memos: {
                 '2026-01': 'Saldo awal tahun sudah dicocokkan antara mutasi Rekening BSI dan uang tunai di dompet Bendahara 1.'
-            }
+            },
+            reminders: [
+                {
+                    id: 'rem_sample_1',
+                    title: 'Pengajian Rutin & Live Streaming Malam Jumat',
+                    date: new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10),
+                    description: 'Persiapan kamera, audio mixer & live YouTube Media Sunan Muria',
+                    rules: [
+                        { daysBefore: 7, message: 'Sudah buat pamflet publikasi kegiatan?' },
+                        { daysBefore: 3, message: 'Sudah cek baterai kamera & kesiapan kru?' },
+                        { daysBefore: 0, message: 'Hari-H Kegiatan! Pastikan perangkat siap 1 jam sebelumnya.' }
+                    ]
+                }
+            ]
         };
 
         // ==================== 4. STATE APLIKASI INVENTARIS ====================
@@ -2359,12 +2654,17 @@
                     bgRandomPhotos: Array.isArray(kasData.bgRandomPhotos) ? kasData.bgRandomPhotos : [],
                     memos: kasData.memos || {}
                 };
-                if (Array.isArray(kasData.bgRandomPhotos) && kasData.bgRandomPhotos.length > 0) {
+                if (Array.isArray(kasData.bgRandomPhotos)) {
                     bgRandomPhotosList = [...kasData.bgRandomPhotos];
                     idbSet(BG_PHOTOS_KEY, bgRandomPhotosList);
-                } else if (isFromCloud && Array.isArray(kasData.bgRandomPhotos) && kasData.bgRandomPhotos.length === 0) {
-                    bgRandomPhotosList = [];
-                    idbSet(BG_PHOTOS_KEY, []);
+                }
+                if (kasData.sharedBgSettings) {
+                    screenLayoutState.bgOpacity = kasData.sharedBgSettings.bgOpacity ?? screenLayoutState.bgOpacity;
+                    screenLayoutState.currentBgIndex = kasData.sharedBgSettings.currentBgIndex ?? screenLayoutState.currentBgIndex;
+                    if (kasData.sharedBgSettings.mode && !localStorage.getItem(SCREEN_LAYOUT_KEY)) {
+                        screenLayoutState.mode = kasData.sharedBgSettings.mode;
+                    }
+                    saveScreenLayoutSettings();
                 }
             }
             if (parsed.inventaris) {
@@ -2391,7 +2691,9 @@
             applyScreenLayout();
             renderAll();
             renderInventoryPage();
+            renderReminderPage();
             renderHardiskQuickStats();
+            triggerReminderCheck(false);
             if (document.getElementById('settings-modal').classList.contains('is-open')) {
                 renderInvSettingsManagers();
                 renderUsersList();
@@ -2470,12 +2772,11 @@
                 shell.classList.add('layout-wide');
             }
 
-            const isNonWide = screenLayoutState.mode === 'medium' || screenLayoutState.mode === 'half';
-            if (isNonWide && bgRandomPhotosList.length > 0) {
+            if (bgRandomPhotosList.length > 0) {
                 const idx = screenLayoutState.currentBgIndex % bgRandomPhotosList.length;
                 bgLayer.style.display = 'block';
                 bgLayer.style.backgroundImage = `url("${bgRandomPhotosList[idx]}")`;
-                bgLayer.style.opacity = String(screenLayoutState.bgOpacity);
+                bgLayer.style.opacity = String(screenLayoutState.bgOpacity ?? 0.35);
             } else {
                 bgLayer.style.opacity = '0';
                 bgLayer.style.display = 'none';
@@ -2546,16 +2847,22 @@
         function handleBgOpacityChange(val) {
             const num = Math.max(0, Math.min(100, Number(val) || 0));
             screenLayoutState.bgOpacity = num / 100;
+            appState.sharedBgSettings = {
+                bgOpacity: screenLayoutState.bgOpacity,
+                currentBgIndex: screenLayoutState.currentBgIndex,
+                mode: screenLayoutState.mode
+            };
             saveScreenLayoutSettings();
+            savePersistedData(true);
             applyScreenLayout();
         }
 
         function compressBgImageSmallest(img) {
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
-            let maxDim = 640;
-            let quality = 0.42;
-            const TARGET_MAX_CHARS = 75000; // ~55 KB per foto agar super ringan & permanen di cloud/lokal
+            let maxDim = 960;
+            let quality = 0.58;
+            const TARGET_MAX_CHARS = 180000; // ~130 KB agar jernih & tetap cepat tersinkron ke Firebase Cloud
 
             const renderAttempt = (dim, q) => {
                 let w = img.width;
@@ -2598,12 +2905,17 @@
                         processed++;
                         if (processed === files.length) {
                             appState.bgRandomPhotos = [...bgRandomPhotosList];
+                            screenLayoutState.currentBgIndex = bgRandomPhotosList.length - 1;
+                            appState.sharedBgSettings = {
+                                bgOpacity: screenLayoutState.bgOpacity ?? 0.35,
+                                currentBgIndex: screenLayoutState.currentBgIndex,
+                                mode: screenLayoutState.mode
+                            };
                             await idbSet(BG_PHOTOS_KEY, bgRandomPhotosList);
-                            savePersistedData(true);
-                            screenLayoutState.currentBgIndex = Math.floor(Math.random() * bgRandomPhotosList.length);
                             saveScreenLayoutSettings();
+                            savePersistedData(true);
                             applyScreenLayout();
-                            showToast(`${files.length} foto latar dikompresi & disimpan permanen`);
+                            showToast(`${files.length} foto background terunggah ke Cloud & tampil di semua perangkat!`);
                             input.value = '';
                         }
                     };
@@ -2627,9 +2939,15 @@
                 }
                 screenLayoutState.currentBgIndex = nextIdx;
             }
+            appState.sharedBgSettings = {
+                bgOpacity: screenLayoutState.bgOpacity,
+                currentBgIndex: screenLayoutState.currentBgIndex,
+                mode: screenLayoutState.mode
+            };
             saveScreenLayoutSettings();
+            savePersistedData(true);
             applyScreenLayout();
-            showToast('Foto latar belakang diacak ulang');
+            showToast('Foto latar belakang diacak & disinkronkan ke Cloud');
         }
 
         async function clearAllBgRandomPhotos() {
@@ -2658,21 +2976,31 @@
 
             const btnKas = document.getElementById('btn-switch-app-kas');
             const btnInv = document.getElementById('btn-switch-app-inv');
+            const btnRem = document.getElementById('btn-switch-app-rem');
             const badgeKas = document.getElementById('badge-app-kas-active');
             const badgeInv = document.getElementById('badge-app-inv-active');
+            const badgeRem = document.getElementById('badge-app-rem-active');
+
+            const inactiveCls = 'w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-400 text-left flex items-center justify-between gap-3 transition';
+            btnKas.className = inactiveCls;
+            btnInv.className = inactiveCls;
+            if (btnRem) btnRem.className = inactiveCls;
+            badgeKas.classList.add('hidden');
+            badgeInv.classList.add('hidden');
+            if (badgeRem) badgeRem.classList.add('hidden');
 
             if (activeAppModule === 'kas') {
-                btnKas.className = 'w-full p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-left flex items-center justify-between gap-3 transition';
-                btnInv.className = 'w-full p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-500 hover:bg-sky-50/60 text-left flex items-center justify-between gap-3 transition';
+                btnKas.className = 'w-full p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-left flex items-center justify-between gap-3 transition';
                 badgeKas.classList.remove('hidden');
-                badgeInv.classList.add('hidden');
-            } else {
-                btnInv.className = 'w-full p-4 rounded-2xl border-2 border-sky-600 bg-sky-50 hover:bg-sky-100 text-left flex items-center justify-between gap-3 transition';
-                btnKas.className = 'w-full p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-500 hover:bg-emerald-50/60 text-left flex items-center justify-between gap-3 transition';
+            } else if (activeAppModule === 'inventory') {
+                btnInv.className = 'w-full p-3.5 rounded-2xl border-2 border-sky-600 bg-sky-50 hover:bg-sky-100 text-left flex items-center justify-between gap-3 transition';
                 badgeInv.classList.remove('hidden');
-                badgeKas.classList.add('hidden');
+            } else if (activeAppModule === 'reminder' && btnRem) {
+                btnRem.className = 'w-full p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 hover:bg-indigo-100 text-left flex items-center justify-between gap-3 transition';
+                if (badgeRem) badgeRem.classList.remove('hidden');
             }
 
+            updateFloppyBadge();
             document.getElementById('logo-switcher-modal').classList.add('is-open');
         }
 
@@ -2691,8 +3019,17 @@
 
             const kasSub = document.getElementById('kas-header-subpanel');
             const invSub = document.getElementById('inv-header-subpanel');
+            const remSub = document.getElementById('rem-header-subpanel');
             const kasContent = document.getElementById('kas-app-content');
             const invContent = document.getElementById('inv-app-content');
+            const remContent = document.getElementById('rem-app-content');
+
+            kasSub.classList.add('hidden');
+            kasContent.classList.add('hidden');
+            invSub.classList.add('hidden');
+            invContent.classList.add('hidden');
+            if (remSub) remSub.classList.add('hidden');
+            if (remContent) remContent.classList.add('hidden');
 
             if (targetApp === 'inventory') {
                 header.className = 'bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-800 transition-colors duration-300';
@@ -2701,13 +3038,21 @@
                 pillEl.className = 'cursor-pointer text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-700 text-sky-100 border border-sky-400/50';
                 subEl.innerHTML = 'Manajemen aset &amp; unit alat per divisi • <span class="underline decoration-amber-300/70 cursor-pointer" onclick="openLogoSwitcherModal()">Ketuk logo untuk ganti aplikasi</span>';
 
-                kasSub.classList.add('hidden');
-                kasContent.classList.add('hidden');
                 invSub.classList.remove('hidden');
                 invContent.classList.remove('hidden');
-
                 renderInventoryPage();
                 showToast('Beralih ke Aplikasi Pencatatan Inventaris');
+            } else if (targetApp === 'reminder') {
+                header.className = 'bg-indigo-950 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-indigo-800 transition-colors duration-300';
+                titleEl.textContent = 'Pengingat Kegiatan Media Sunan Muria';
+                pillEl.textContent = 'App Pengingat';
+                pillEl.className = 'cursor-pointer text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-700 text-indigo-100 border border-indigo-400/50';
+                subEl.innerHTML = 'Agenda kegiatan &amp; notifikasi peringatan H-7 / H-3 • <span class="underline decoration-amber-300/70 cursor-pointer" onclick="openLogoSwitcherModal()">Ketuk logo untuk ganti aplikasi</span>';
+
+                if (remSub) remSub.classList.remove('hidden');
+                if (remContent) remContent.classList.remove('hidden');
+                renderReminderPage();
+                showToast('Beralih ke Aplikasi Pengingat Kegiatan');
             } else {
                 header.className = 'bg-emerald-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-emerald-800 transition-colors duration-300';
                 titleEl.textContent = 'Kas Media Sunan Muria';
@@ -2715,11 +3060,8 @@
                 pillEl.className = 'cursor-pointer text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-emerald-100 border border-emerald-500/50';
                 subEl.innerHTML = 'Pencatatan kas online real-time, transfer antar-akun &amp; arsip bukti JPG • <span class="underline decoration-amber-300/70 cursor-pointer" onclick="openLogoSwitcherModal()">Ketuk logo untuk ganti aplikasi</span>';
 
-                invSub.classList.add('hidden');
-                invContent.classList.add('hidden');
                 kasSub.classList.remove('hidden');
                 kasContent.classList.remove('hidden');
-
                 renderAll();
                 showToast('Beralih ke Aplikasi Pencatatan Kas');
             }
@@ -2894,6 +3236,8 @@
                 `;
                 if (addTxWrap) addTxWrap.classList.remove('hidden');
                 if (addInvWrap) addInvWrap.classList.remove('hidden');
+                const addRemWrap = document.getElementById('rem-add-event-wrapper');
+                if (addRemWrap) addRemWrap.classList.remove('hidden');
                 if (memoInput) memoInput.disabled = false;
                 if (memoStatus) memoStatus.classList.remove('hidden');
                 if (deskBtn) deskBtn.className = 'hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition';
@@ -2907,6 +3251,8 @@
                 `;
                 if (addTxWrap) addTxWrap.classList.add('hidden');
                 if (addInvWrap) addInvWrap.classList.add('hidden');
+                const addRemWrap = document.getElementById('rem-add-event-wrapper');
+                if (addRemWrap) addRemWrap.classList.add('hidden');
                 if (memoInput) memoInput.disabled = true;
                 if (memoStatus) memoStatus.classList.add('hidden');
                 if (deskBtn) deskBtn.className = 'hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm transition';
@@ -4345,7 +4691,7 @@
 
                 return `
                     <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden border-t-4" style="border-top-color: ${themeColor};">
-                        <div class="p-5 sm:p-6 bg-slate-50 border-b border-slate-200 space-y-4">
+                        <div class="p-5 sm:p-6 bg-slate-50 app-card-subsurface border-b border-slate-200 space-y-4">
                             <!-- Perubahan 2: Baris atas hanya memuat Nama Akun & Kotak Jumlah Transaksi di kanan -->
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div class="flex items-center gap-3">
@@ -5320,14 +5666,36 @@
             showToast(`Kondisi "${target.label}" dihapus.`);
         }
 
+        function isPrimaryAdminLoggedIn() {
+            if (!isEditMode || !currentLoggedInUser) return false;
+            return currentLoggedInUser.id === 'usr_admin' || (currentLoggedInUser.name || '').trim().toLowerCase() === 'admin utama';
+        }
+
         function renderUsersList() {
             const container = document.getElementById('users-list-container');
+            const addForm = document.getElementById('add-user-form');
+            const lockNotice = document.getElementById('non-admin-user-lock-notice');
             if (!container) return;
+
+            const isPrimaryAdmin = isPrimaryAdminLoggedIn();
+            if (addForm) {
+                if (isPrimaryAdmin) addForm.classList.remove('hidden');
+                else addForm.classList.add('hidden');
+            }
+            if (lockNotice) {
+                if (isPrimaryAdmin) lockNotice.classList.add('hidden');
+                else lockNotice.classList.remove('hidden');
+            }
+
             const users = appState.users || [];
 
             container.innerHTML = users.map(u => {
                 const isLastEditor = appState.lastEditedBy === u.name;
-                const deleteBtn = (isEditMode && users.length > 1)
+                const isThisAdmin = u.id === 'usr_admin' || (u.name || '').trim().toLowerCase() === 'admin utama';
+                const editBtn = isPrimaryAdmin
+                    ? `<button type="button" onclick="promptEditUserAccount('${u.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold">Edit</button>`
+                    : ``;
+                const deleteBtn = (isPrimaryAdmin && users.length > 1 && !isThisAdmin)
                     ? `<button type="button" onclick="deleteUserAccount('${u.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>`
                     : ``;
 
@@ -5336,19 +5704,65 @@
                         <div>
                             <div class="flex items-center gap-1.5">
                                 <span class="font-bold text-xs sm:text-sm text-slate-900">${escapeHTML(u.name)}</span>
+                                ${isThisAdmin ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Admin Utama</span>` : ''}
                                 ${isLastEditor ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Penyunting Terakhir</span>` : ''}
                             </div>
-                            <span class="text-[11px] font-mono-num text-slate-500">Password: <strong>${isEditMode ? escapeHTML(u.password) : '••••••'}</strong></span>
+                            <span class="text-[11px] font-mono-num text-slate-500">Password: <strong>${isPrimaryAdmin ? escapeHTML(u.password) : '••••••'}</strong></span>
                         </div>
-                        ${deleteBtn}
+                        <div class="flex items-center gap-1.5 shrink-0">${editBtn}${deleteBtn}</div>
                     </div>
                 `;
             }).join('');
         }
 
+        function promptEditUserAccount(userId) {
+            if (!isPrimaryAdminLoggedIn()) {
+                showToast('Akses ditolak! Hanya Admin Utama yang dapat mengubah username & password.');
+                return;
+            }
+            const user = (appState.users || []).find(u => u.id === userId);
+            if (!user) return;
+
+            const newName = prompt('Ubah Username / Nama Pengguna:', user.name);
+            if (newName === null) return;
+            const trimmedName = newName.trim();
+            if (!trimmedName) {
+                showToast('Username tidak boleh kosong.');
+                return;
+            }
+
+            const newPass = prompt(`Ubah Password untuk "${trimmedName}":`, user.password);
+            if (newPass === null) return;
+            const trimmedPass = newPass.trim();
+            if (!trimmedPass) {
+                showToast('Password tidak boleh kosong.');
+                return;
+            }
+
+            const duplicate = (appState.users || []).some(u => u.id !== userId && u.password === trimmedPass);
+            if (duplicate) {
+                showToast('Password tersebut sudah digunakan oleh user lain!');
+                return;
+            }
+
+            user.name = trimmedName;
+            user.password = trimmedPass;
+            if (currentLoggedInUser && currentLoggedInUser.id === userId) {
+                currentLoggedInUser = user;
+                updateEditModeUI();
+            }
+
+            savePersistedData(false, `Admin Utama mengubah kredensial pengguna "${trimmedName}"`);
+            renderUsersList();
+            showToast(`Akun "${trimmedName}" berhasil diperbarui!`);
+        }
+
         function handleAddUserSubmit(e) {
             e.preventDefault();
-            if (!requireEditMode()) return;
+            if (!isPrimaryAdminLoggedIn()) {
+                showToast('Akses ditolak! Hanya Admin Utama yang dapat menambah pengguna baru.');
+                return;
+            }
             const name = document.getElementById('new-user-name').value.trim();
             const pass = document.getElementById('new-user-pass').value.trim();
             if (!name || !pass) return;
@@ -5367,20 +5781,27 @@
             document.getElementById('new-user-name').value = '';
             document.getElementById('new-user-pass').value = '';
 
-            savePersistedData(false, `Menambahkan akun pengurus baru "${name}"`);
+            savePersistedData(false, `Admin Utama menambahkan akun pengurus baru "${name}"`);
             renderUsersList();
             showToast(`Pengguna "${name}" berhasil ditambahkan!`);
         }
 
         function deleteUserAccount(userId) {
-            if (!requireEditMode()) return;
+            if (!isPrimaryAdminLoggedIn()) {
+                showToast('Akses ditolak! Hanya Admin Utama yang dapat menghapus pengguna.');
+                return;
+            }
             if ((appState.users || []).length <= 1) {
                 showToast('Minimal harus tersisa 1 pengguna.');
                 return;
             }
             const target = appState.users.find(u => u.id === userId);
+            if (target && (target.id === 'usr_admin' || (target.name || '').trim().toLowerCase() === 'admin utama')) {
+                showToast('Akun Admin Utama tidak boleh dihapus.');
+                return;
+            }
             appState.users = appState.users.filter(u => u.id !== userId);
-            savePersistedData(false, `Menghapus akun pengurus "${target ? target.name : ''}"`);
+            savePersistedData(false, `Admin Utama menghapus akun pengurus "${target ? target.name : ''}"`);
             renderUsersList();
             showToast('Pengguna dihapus.');
         }
@@ -6175,6 +6596,16 @@
 
             renderInventoryDonutChart(totalQty, statusCounts);
 
+            const locSelect = document.getElementById('inv-filter-location');
+            if (locSelect) {
+                const prevLoc = locSelect.value || 'all';
+                const locSet = new Set([...(invState.locations || [])]);
+                items.forEach(it => { if (it.note && it.note.trim()) locSet.add(it.note.trim()); });
+                locSelect.innerHTML = `<option value="all">Semua Tempat Penyimpanan</option>` +
+                    Array.from(locSet).map(l => `<option value="${escapeHTML(l)}">${escapeHTML(l)}</option>`).join('');
+                locSelect.value = prevLoc;
+            }
+
             const divSelect = document.getElementById('inv-filter-division');
             const prevDiv = divSelect.value || 'all';
             divSelect.innerHTML = `<option value="all">Semua Divisi</option>` +
@@ -6188,10 +6619,12 @@
             statusSelect.value = prevStatus;
 
             const qText = (document.getElementById('inv-search-input').value || '').trim().toLowerCase();
+            const fLoc = locSelect ? locSelect.value : 'all';
             const fDiv = divSelect.value;
             const fStatus = statusSelect.value;
 
             const filteredItems = items.filter(it => {
+                if (fLoc !== 'all' && (it.note || '').trim() !== fLoc) return false;
                 if (fDiv !== 'all' && it.divisionId !== fDiv) return false;
                 if (fStatus !== 'all' && it.status !== fStatus) return false;
                 if (qText) {
@@ -6958,8 +7391,554 @@
             }, 120);
         }
 
-        // ==================== 22. INISIALISASI SAAT HALAMAN DIMUAT ====================
+
+        // ==================== 22. APLIKASI KETIGA: PENGINGAT KEGIATAN & POP-UP POJOK KANAN ATAS ====================
+        const dismissedReminderPopups = new Set();
+
+        function getDaysUntilEvent(dateStr) {
+            if (!dateStr) return 9999;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const parts = dateStr.split('-');
+            const target = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+            target.setHours(0, 0, 0, 0);
+            return Math.round((target.getTime() - today.getTime()) / 86400000);
+        }
+
+        function getActiveReminderMatches(ev) {
+            const diffDays = getDaysUntilEvent(ev.date);
+            if (diffDays < 0) return [];
+            const rules = Array.isArray(ev.rules) && ev.rules.length > 0
+                ? ev.rules
+                : [{ daysBefore: 7, message: 'Sudah buat pamflet?' }, { daysBefore: 3, message: 'Persiapkan peralatan!' }];
+
+            // Urutkan dari hari terkecil ke terbesar agar aturan paling dekat/spesifik tertangkap
+            const sortedRules = [...rules].sort((a, b) => Number(a.daysBefore) - Number(b.daysBefore));
+            return sortedRules.filter(r => diffDays <= Number(r.daysBefore));
+        }
+
+        function renderReminderPage() {
+            const list = Array.isArray(appState.reminders) ? appState.reminders : [];
+            const totalEl = document.getElementById('rem-header-total-events');
+            if (totalEl) totalEl.textContent = `${list.length} Kegiatan`;
+
+            let upcomingCount = 0;
+            let alertingCount = 0;
+            let todayCount = 0;
+            let pastCount = 0;
+
+            list.forEach(ev => {
+                const diff = getDaysUntilEvent(ev.date);
+                if (diff < 0) pastCount++;
+                else {
+                    upcomingCount++;
+                    if (diff === 0) todayCount++;
+                    if (getActiveReminderMatches(ev).length > 0) alertingCount++;
+                }
+            });
+
+            const summaryEl = document.getElementById('rem-summary-cards');
+            if (summaryEl) {
+                summaryEl.innerHTML = `
+                    <div class="bg-white app-card-surface rounded-3xl p-4 shadow-sm border border-slate-200">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase">Total Agenda</span>
+                        <div class="font-mono-num font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">${list.length}</div>
+                        <span class="text-[11px] text-slate-400">Seluruh jadwal tercatat</span>
+                    </div>
+                    <div class="bg-indigo-50/80 app-card-surface rounded-3xl p-4 shadow-sm border border-indigo-200">
+                        <span class="text-[11px] font-bold text-indigo-800 uppercase">Akan Datang</span>
+                        <div class="font-mono-num font-extrabold text-2xl sm:text-3xl text-indigo-700 mt-1">${upcomingCount}</div>
+                        <span class="text-[11px] text-indigo-700/80">Kegiatan belum terlaksana</span>
+                    </div>
+                    <div class="bg-amber-50/85 app-card-surface rounded-3xl p-4 shadow-sm border border-amber-300">
+                        <span class="text-[11px] font-bold text-amber-800 uppercase">Masa Pengingat</span>
+                        <div class="font-mono-num font-extrabold text-2xl sm:text-3xl text-amber-700 mt-1">${alertingCount}</div>
+                        <span class="text-[11px] text-amber-800/80">Masuk rentang H-7 / H-3</span>
+                    </div>
+                    <div class="bg-emerald-50/80 app-card-surface rounded-3xl p-4 shadow-sm border border-emerald-200">
+                        <span class="text-[11px] font-bold text-emerald-800 uppercase">Hari-H Sekarang</span>
+                        <div class="font-mono-num font-extrabold text-2xl sm:text-3xl text-emerald-700 mt-1">${todayCount}</div>
+                        <span class="text-[11px] text-emerald-700/80">Selesai/Lewat: ${pastCount}</span>
+                    </div>
+                `;
+            }
+
+            const q = (document.getElementById('rem-search-input')?.value || '').trim().toLowerCase();
+            const fStatus = document.getElementById('rem-filter-status')?.value || 'all';
+
+            const filtered = list.filter(ev => {
+                const diff = getDaysUntilEvent(ev.date);
+                const matches = getActiveReminderMatches(ev);
+                if (fStatus === 'upcoming' && diff < 0) return false;
+                if (fStatus === 'alerting' && !(diff >= 0 && matches.length > 0)) return false;
+                if (fStatus === 'past' && diff >= 0) return false;
+                if (q) {
+                    const rulesStr = (ev.rules || []).map(r => r.message).join(' ');
+                    const hay = `${ev.title} ${ev.description || ''} ${rulesStr} ${formatIndoDate(ev.date)}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            }).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+            const container = document.getElementById('rem-cards-container');
+            if (!container) return;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full p-10 text-center text-sm text-slate-500 bg-slate-50/60 rounded-2xl border border-dashed border-slate-300">
+                        Belum ada jadwal kegiatan yang sesuai dengan filter ini.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(ev => {
+                const diff = getDaysUntilEvent(ev.date);
+                const activeMatches = getActiveReminderMatches(ev);
+
+                let statusBadge = '';
+                let topBorderColor = '#4f46e5';
+                if (diff < 0) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">Selesai (${Math.abs(diff)} hari lalu)</span>`;
+                    topBorderColor = '#64748b';
+                } else if (diff === 0) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-600 text-white animate-pulse">HARI-H KEGIATAN!</span>`;
+                    topBorderColor = '#e11d48';
+                } else if (activeMatches.length > 0) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950">Kurang ${diff} Hari Lagi</span>`;
+                    topBorderColor = '#f59e0b';
+                } else {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-800">H-${diff} Menuju Acara</span>`;
+                }
+
+                const rulesHtml = (ev.rules || []).map(r => {
+                    const isTriggered = diff >= 0 && diff <= Number(r.daysBefore);
+                    return `
+                        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs ${isTriggered ? 'bg-amber-100/90 border border-amber-300 text-amber-950 font-bold' : 'bg-slate-100/80 text-slate-600'}">
+                            <span>${Number(r.daysBefore) === 0 ? 'Hari-H' : 'H-' + r.daysBefore}: "${escapeHTML(r.message)}"</span>
+                            ${isTriggered ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-500 text-slate-950 shrink-0">Aktif</span>' : ''}
+                        </div>
+                    `;
+                }).join('');
+
+                const editDeleteBtns = isEditMode
+                    ? `
+                        <div class="flex items-center gap-1.5 pt-2 border-t border-slate-200/70">
+                            <button type="button" onclick="openReminderModal('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Edit</button>
+                            <button type="button" onclick="confirmDeleteReminder('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>
+                        </div>
+                      `
+                    : '';
+
+                return `
+                    <div class="bg-white app-card-surface rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 border-t-4 flex flex-col justify-between gap-3" style="border-top-color: ${topBorderColor};">
+                        <div class="space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-xl bg-indigo-950 text-amber-300">${formatIndoDate(ev.date)}</span>
+                                ${statusBadge}
+                            </div>
+                            <h4 class="font-extrabold text-base text-slate-900 leading-snug">${escapeHTML(ev.title)}</h4>
+                            ${ev.description ? `<p class="text-xs text-slate-600">${escapeHTML(ev.description)}</p>` : ''}
+                            <div class="space-y-1.5 pt-1">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Jadwal Notifikasi Pengingat:</span>
+                                ${rulesHtml}
+                            </div>
+                        </div>
+                        ${editDeleteBtns}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addReminderRuleRow(daysBefore = 7, message = '') {
+            const container = document.getElementById('rem-rules-editor-list');
+            if (!container) return;
+            const row = document.createElement('div');
+            row.className = 'rem-rule-row grid grid-cols-12 gap-2 items-center bg-white p-2 rounded-xl border border-indigo-200';
+            row.innerHTML = `
+                <div class="col-span-4 flex items-center gap-1">
+                    <span class="text-xs font-extrabold text-indigo-900">H-</span>
+                    <input type="number" min="0" max="365" value="${daysBefore}" class="rem-rule-days w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-mono-num font-bold text-center" required>
+                </div>
+                <div class="col-span-7">
+                    <input type="text" value="${escapeHTML(message)}" placeholder="Pesan (misal: Sudah buat pamflet?)" class="rem-rule-msg w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold" required>
+                </div>
+                <div class="col-span-1 text-right">
+                    <button type="button" onclick="this.closest('.rem-rule-row').remove()" title="Hapus aturan ini" class="text-rose-600 hover:text-rose-800 font-extrabold text-base leading-none">&times;</button>
+                </div>
+            `;
+            container.appendChild(row);
+        }
+
+        function openReminderModal(editId) {
+            if (!requireEditMode()) return;
+            const rulesList = document.getElementById('rem-rules-editor-list');
+            rulesList.innerHTML = '';
+
+            if (editId) {
+                const ev = (appState.reminders || []).find(x => x.id === editId);
+                if (!ev) return;
+                document.getElementById('rem-modal-title').textContent = 'Edit Jadwal Kegiatan';
+                document.getElementById('rem-submit-btn').textContent = 'Simpan Perubahan Kegiatan';
+                document.getElementById('rem-event-id').value = ev.id;
+                document.getElementById('rem-event-title').value = ev.title || '';
+                document.getElementById('rem-event-date').value = ev.date || '';
+                document.getElementById('rem-event-desc').value = ev.description || '';
+                (ev.rules || []).forEach(r => addReminderRuleRow(r.daysBefore, r.message));
+            } else {
+                document.getElementById('rem-modal-title').textContent = 'Tambah Jadwal Kegiatan';
+                document.getElementById('rem-submit-btn').textContent = 'Simpan Jadwal Kegiatan';
+                document.getElementById('rem-event-id').value = '';
+                document.getElementById('rem-event-title').value = '';
+                const defaultDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+                document.getElementById('rem-event-date').value = defaultDate;
+                document.getElementById('rem-event-desc').value = '';
+                addReminderRuleRow(7, 'Sudah buat pamflet?');
+                addReminderRuleRow(3, 'Sudah siapkan peralatan & konsumsi?');
+                addReminderRuleRow(0, 'Hari-H Kegiatan! Semangat bertugas.');
+            }
+            document.getElementById('reminder-modal').classList.add('is-open');
+        }
+
+        function closeReminderModal() {
+            document.getElementById('reminder-modal').classList.remove('is-open');
+        }
+
+        function handleReminderSubmit(e) {
+            e.preventDefault();
+            if (!requireEditMode()) return;
+
+            const editId = document.getElementById('rem-event-id').value;
+            const title = document.getElementById('rem-event-title').value.trim();
+            const date = document.getElementById('rem-event-date').value;
+            const description = document.getElementById('rem-event-desc').value.trim();
+
+            const ruleRows = document.querySelectorAll('#rem-rules-editor-list .rem-rule-row');
+            const rules = [];
+            ruleRows.forEach(row => {
+                const d = parseInt(row.querySelector('.rem-rule-days').value, 10);
+                const m = row.querySelector('.rem-rule-msg').value.trim();
+                if (!isNaN(d) && d >= 0 && m) {
+                    rules.push({ daysBefore: d, message: m });
+                }
+            });
+
+            if (rules.length === 0) {
+                rules.push({ daysBefore: 7, message: 'Sudah buat pamflet?' });
+            }
+
+            if (!Array.isArray(appState.reminders)) appState.reminders = [];
+
+            const payload = {
+                id: editId || ('rem_' + Date.now()),
+                title,
+                date,
+                description,
+                rules
+            };
+
+            if (editId) {
+                const idx = appState.reminders.findIndex(x => x.id === editId);
+                if (idx !== -1) appState.reminders[idx] = payload;
+            } else {
+                appState.reminders.push(payload);
+            }
+
+            dismissedReminderPopups.clear();
+            savePersistedData(false, editId ? `Mengedit jadwal pengingat "${title}"` : `Menambah jadwal pengingat "${title}"`);
+            closeReminderModal();
+            renderReminderPage();
+            triggerReminderCheck(false);
+            showToast(editId ? 'Jadwal kegiatan diperbarui!' : 'Jadwal pengingat berhasil disimpan!');
+        }
+
+        function confirmDeleteReminder(remId) {
+            if (!requireEditMode()) return;
+            const ev = (appState.reminders || []).find(x => x.id === remId);
+            if (!ev) return;
+
+            document.getElementById('confirm-title').textContent = 'Hapus Jadwal Kegiatan?';
+            document.getElementById('confirm-message').textContent = `"${ev.title}" akan dihapus dari daftar pengingat.`;
+
+            const yesBtn = document.getElementById('confirm-yes-btn');
+            yesBtn.onclick = () => {
+                appState.reminders = (appState.reminders || []).filter(x => x.id !== remId);
+                savePersistedData(false, `Menghapus jadwal pengingat "${ev.title}"`);
+                closeConfirmModal();
+                renderReminderPage();
+                triggerReminderCheck(false);
+                showToast('Jadwal pengingat dihapus.');
+            };
+            document.getElementById('confirm-modal').classList.add('is-open');
+        }
+
+        function dismissReminderPopup(popupKey) {
+            dismissedReminderPopups.add(popupKey);
+            const el = document.getElementById('popup_' + popupKey);
+            if (el) el.remove();
+        }
+
+        // Pop-up Pengingat Pojok Kanan Atas (Muncul meskipun sedang di tab Kas maupun tab Inventaris)
+        function triggerReminderCheck(forceResetDismissed = false) {
+            if (forceResetDismissed) dismissedReminderPopups.clear();
+            const stack = document.getElementById('reminder-popup-stack');
+            if (!stack) return;
+
+            const list = Array.isArray(appState.reminders) ? appState.reminders : [];
+            const activePopups = [];
+
+            list.forEach(ev => {
+                const diff = getDaysUntilEvent(ev.date);
+                const matches = getActiveReminderMatches(ev);
+                if (diff >= 0 && matches.length > 0) {
+                    const topRule = matches[0];
+                    const popupKey = `${ev.id}_${diff}_${topRule.daysBefore}`;
+                    if (!dismissedReminderPopups.has(popupKey)) {
+                        activePopups.push({ ev, diff, topRule, popupKey });
+                    }
+                }
+            });
+
+            if (activePopups.length === 0) {
+                stack.innerHTML = '';
+                if (forceResetDismissed) {
+                    showToast('Tidak ada kegiatan yang memasuki jadwal H-7 / H-3 hari ini.');
+                }
+                return;
+            }
+
+            stack.innerHTML = activePopups.map(({ ev, diff, topRule, popupKey }) => {
+                const countdownText = diff === 0 ? 'HARI INI (HARI-H)!' : `KURANG ${diff} HARI LAGI (H-${diff})`;
+                return `
+                    <div id="popup_${popupKey}" class="reminder-popup-card bg-slate-900/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-2xl border-2 border-amber-400">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 animate-bounce">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                                </span>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">${countdownText}</span>
+                                    <h4 class="font-extrabold text-xs sm:text-sm text-white leading-tight">${escapeHTML(ev.title)}</h4>
+                                </div>
+                            </div>
+                            <button type="button" onclick="dismissReminderPopup('${popupKey}')" title="Tutup Notifikasi" class="p-1 rounded-lg bg-white/10 hover:bg-rose-600 text-white text-xs font-extrabold leading-none shrink-0 transition">
+                                &times;
+                            </button>
+                        </div>
+                        <div class="mt-2.5 p-2.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs font-bold text-amber-200">
+                            "${escapeHTML(topRule.message)}"
+                        </div>
+                        <div class="mt-2 flex items-center justify-between text-[11px] text-slate-300">
+                            <span>Tanggal: <strong class="font-mono-num text-white">${formatIndoDate(ev.date)}</strong></span>
+                            <button type="button" onclick="switchActiveApp('reminder'); dismissReminderPopup('${popupKey}');" class="text-cyan-300 hover:underline font-bold">
+                                Buka Pengingat &rarr;
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Kirim juga ke Native Push Notification Android/iOS jika izin aktif
+            sendNativeSystemNotifications(activePopups);
+        }
+
+        function sendNativeSystemNotifications(activePopups) {
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            const todayKey = 'notif_sent_' + getTodayDateString();
+            let sentIds = [];
+            try { sentIds = JSON.parse(localStorage.getItem(todayKey) || '[]'); } catch (e) {}
+
+            let updated = false;
+            activePopups.forEach(({ ev, diff, topRule, popupKey }) => {
+                if (!sentIds.includes(popupKey)) {
+                    const title = diff === 0
+                        ? `Hari-H: ${ev.title}`
+                        : `Pengingat H-${diff}: ${ev.title}`;
+                    try {
+                        new Notification(title, {
+                            body: `${topRule.message} (${formatIndoDate(ev.date)})`,
+                            icon: 'logo.png',
+                            tag: popupKey
+                        });
+                        sentIds.push(popupKey);
+                        updated = true;
+                    } catch (e) {}
+                }
+            });
+
+            if (updated) {
+                try { localStorage.setItem(todayKey, JSON.stringify(sentIds)); } catch (e) {}
+            }
+        }
+
+        // ==================== 23. TRANSPARANSI KARTU (POIN 7), DARK MODE & NOTIF ANDROID/IOS (POIN 8) ====================
+        const UI_PREFS_KEY = 'media_sunan_muria_ui_prefs_v1';
+        let uiPrefs = {
+            darkMode: false,
+            cardOpacity: 100
+        };
+
+        function loadAndApplyUiPrefs() {
+            try {
+                const saved = localStorage.getItem(UI_PREFS_KEY);
+                if (saved) uiPrefs = { ...uiPrefs, ...JSON.parse(saved) };
+            } catch (e) {}
+            applyUiPrefs();
+        }
+
+        function saveUiPrefs() {
+            try { localStorage.setItem(UI_PREFS_KEY, JSON.stringify(uiPrefs)); } catch (e) {}
+        }
+
+        function applyUiPrefs() {
+            if (uiPrefs.darkMode) {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+
+            const alpha = Math.max(0.25, Math.min(1, (Number(uiPrefs.cardOpacity) || 100) / 100));
+            document.documentElement.style.setProperty('--card-alpha', String(alpha));
+
+            const dmIcon = document.getElementById('dark-mode-btn-icon');
+            const dmLabel = document.getElementById('dark-mode-btn-label');
+            if (dmIcon && dmLabel) {
+                dmIcon.textContent = uiPrefs.darkMode ? '☀️' : '🌙';
+                dmLabel.textContent = uiPrefs.darkMode ? 'Mode Terang' : 'Mode Gelap';
+            }
+
+            const slider = document.getElementById('card-opacity-slider');
+            const valLbl = document.getElementById('card-opacity-value-label');
+            if (slider) slider.value = uiPrefs.cardOpacity;
+            if (valLbl) valLbl.textContent = `${uiPrefs.cardOpacity}%`;
+
+            updateMobileNotifButtonUI();
+        }
+
+        function toggleDarkMode() {
+            uiPrefs.darkMode = !uiPrefs.darkMode;
+            saveUiPrefs();
+            applyUiPrefs();
+            showToast(uiPrefs.darkMode ? 'Mode Gelap diaktifkan' : 'Mode Terang diaktifkan');
+        }
+
+        function handleCardOpacityChange(val) {
+            uiPrefs.cardOpacity = Math.max(25, Math.min(100, Number(val) || 100));
+            saveUiPrefs();
+            applyUiPrefs();
+        }
+
+        function updateMobileNotifButtonUI() {
+            const btn = document.getElementById('btn-enable-mobile-notif');
+            const lbl = document.getElementById('mobile-notif-btn-label');
+            if (!btn || !lbl) return;
+
+            if (!('Notification' in window)) {
+                lbl.textContent = 'Notif Browser Tidak Didukung';
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                btn.className = 'p-3 rounded-xl bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 border border-emerald-400';
+                lbl.textContent = 'Notif Android / iOS Aktif ✓';
+            } else if (Notification.permission === 'denied') {
+                btn.className = 'p-3 rounded-xl bg-rose-700 text-white text-xs font-extrabold flex items-center justify-center gap-2';
+                lbl.textContent = 'Notif Diblokir Browser';
+            } else {
+                lbl.textContent = 'Aktifkan Notif Android / iOS';
+            }
+        }
+
+        async function requestMobileNotificationPermission() {
+            if (!('Notification' in window)) {
+                showToast('Browser ini belum mendukung Notifikasi Sistem. Untuk iOS, instal dulu ke Home Screen (PWA).');
+                return;
+            }
+            try {
+                const permission = await Notification.requestPermission();
+                updateMobileNotifButtonUI();
+                if (permission === 'granted') {
+                    new Notification('Notifikasi Media Sunan Muria Aktif!', {
+                        body: 'Pengingat kegiatan H-7 & H-3 siap dikirim ke perangkat Anda.',
+                        icon: 'logo.png'
+                    });
+                    triggerReminderCheck(true);
+                    showToast('Notifikasi Android / iOS berhasil diaktifkan!');
+                } else {
+                    showToast('Izin notifikasi belum diberikan oleh perangkat.');
+                }
+            } catch (err) {
+                showToast('Gagal meminta izin notifikasi: ' + err.message);
+            }
+        }
+
+        // ==================== 24. PWA MANIFEST & SERVICE WORKER (POIN 6) ====================
+        let deferredPwaPrompt = null;
+
+        function setupPwaSupport() {
+            try {
+                const manifestObj = {
+                    name: 'Kas, Inventaris & Pengingat Media Sunan Muria',
+                    short_name: 'Media Sunan Muria',
+                    description: 'Aplikasi Kas, Inventaris, dan Pengingat Kegiatan Media Sunan Muria',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#064e3b',
+                    theme_color: '#064e3b',
+                    icons: [
+                        {
+                            src: new URL('logo.png', window.location.href).href,
+                            sizes: '192x192',
+                            type: 'image/png'
+                        },
+                        {
+                            src: new URL('logo.png', window.location.href).href,
+                            sizes: '512x512',
+                            type: 'image/png'
+                        }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('pwa-manifest-link');
+                if (manifestLink) manifestLink.setAttribute('href', manifestUrl);
+            } catch (e) {}
+
+            if ('serviceWorker' in navigator) {
+                try {
+                    const swCode = `
+                        self.addEventListener('install', (e) => { self.skipWaiting(); });
+                        self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+                        self.addEventListener('fetch', (e) => { /* Network-first passthrough */ });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                } catch (e) {}
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPwaPrompt = e;
+            });
+        }
+
+        async function triggerPwaInstall() {
+            if (deferredPwaPrompt) {
+                deferredPwaPrompt.prompt();
+                const choiceResult = await deferredPwaPrompt.userChoice;
+                if (choiceResult.outcome === 'accepted') {
+                    showToast('Aplikasi sedang diinstal ke layar utama perangkat!');
+                }
+                deferredPwaPrompt = null;
+            } else {
+                showToast('Gunakan menu browser: "Instal Aplikasi" (Android/PC) atau "Bagikan > Tambah ke Layar Utama" (iOS Safari).');
+            }
+        }
+
+        // ==================== 25. INISIALISASI SAAT HALAMAN DIMUAT ====================
         window.addEventListener('DOMContentLoaded', async () => {
+            setupPwaSupport();
+            loadAndApplyUiPrefs();
             await loadPersistedData();
             applyScreenLayout();
             updateFloppyBadge();
@@ -6967,6 +7946,7 @@
             updateEditModeUI();
             refreshAllAfterDataSync();
             initFirebaseCloudSync();
+            setTimeout(() => triggerReminderCheck(false), 600);
         });
     </script>
 </body>
