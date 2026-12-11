@@ -7863,10 +7863,38 @@
                         icon: 'logo.png'
                     };
 
+                    async function requestMobileNotificationPermission() {
+            if (!('Notification' in window)) {
+                showToast('Browser ini belum mendukung Notifikasi Sistem. Untuk iOS, instal dulu ke Home Screen (PWA).');
+                return;
+            }
+            try {
+                const permission = await Notification.requestPermission();
+                updateMobileNotifButtonUI();
+                if (permission === 'granted') {
+                    const notifTitle = 'Notifikasi Media Sunan Muria Aktif!';
+                    const notifOptions = {
+                        body: 'Pengingat kegiatan H-7 & H-3 siap dikirim ke perangkat Anda.',
+                        icon: 'logo.png'
+                    };
+
                     if ('serviceWorker' in navigator) {
-                        const registration = await navigator.serviceWorker.ready;
+                        // TAMBAHKAN BARIS DI BAWAH INI:
+                        const registration = await navigator.serviceWorker.register('sw.js');
+                        await navigator.serviceWorker.ready;
                         await registration.showNotification(notifTitle, notifOptions);
                     } else {
+                        new Notification(notifTitle, notifOptions);
+                    }
+                    triggerReminderCheck(true);
+                    showToast('Notifikasi Android / iOS berhasil diaktifkan!');
+                } else {
+                    showToast('Izin notifikasi belum diberikan oleh perangkat.');
+                }
+            } catch (err) {
+                showToast('Gagal meminta izin notifikasi: ' + err.message);
+            }
+        } else {
                         new Notification(notifTitle, notifOptions);
                     }
                     triggerReminderCheck(true);
