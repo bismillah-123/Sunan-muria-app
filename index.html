@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Media Sunan Muria">
     <link rel="apple-touch-icon" href="logo.png">
-    <link rel="manifest" id="pwa-manifest-link">
+    <link rel="manifest" id="pwa-manifest-link" href="manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7755,14 +7755,14 @@
                         ? `Hari-H: ${ev.title}`
                         : `Pengingat H-${diff}: ${ev.title}`;
                     try {
-                        new Notification(title, {
+                        showSystemNotification(title, {
                             body: `${topRule.message} (${formatIndoDate(ev.date)})`,
                             icon: 'logo.png',
                             tag: popupKey
-                        });
+                        }).catch(err => console.error('Notifikasi gagal:', err));
                         sentIds.push(popupKey);
                         updated = true;
-                    } catch (e) {}
+                    } catch (e) { console.error(e); }
                 }
             });
 
@@ -7848,6 +7848,22 @@
             }
         }
 
+        // Tampilkan notifikasi lewat Service Worker (wajib di Android Chrome; new Notification() dilarang di sana)
+        async function showSystemNotification(title, options) {
+            if ('serviceWorker' in navigator) {
+                try {
+                    const reg = await Promise.race([
+                        navigator.serviceWorker.ready,
+                        new Promise((_, rej) => setTimeout(() => rej(new Error('Service worker belum aktif')), 4000))
+                    ]);
+                    return await reg.showNotification(title, options);
+                } catch (e) {
+                    console.warn('showNotification via SW gagal, coba cara biasa:', e);
+                }
+            }
+            return new Notification(title, options); // fallback desktop
+        }
+
         async function requestMobileNotificationPermission() {
             if (!('Notification' in window)) {
                 showToast('Browser ini belum mendukung Notifikasi Sistem. Untuk iOS, instal dulu ke Home Screen (PWA).');
@@ -7857,7 +7873,7 @@
                 const permission = await Notification.requestPermission();
                 updateMobileNotifButtonUI();
                 if (permission === 'granted') {
-                    new Notification('Notifikasi Media Sunan Muria Aktif!', {
+                    await showSystemNotification('Notifikasi Media Sunan Muria Aktif!', {
                         body: 'Pengingat kegiatan H-7 & H-3 siap dikirim ke perangkat Anda.',
                         icon: 'logo.png'
                     });
@@ -7875,45 +7891,9 @@
         let deferredPwaPrompt = null;
 
         function setupPwaSupport() {
-            try {
-                const manifestObj = {
-                    name: 'Kas, Inventaris & Pengingat Media Sunan Muria',
-                    short_name: 'Media Sunan Muria',
-                    description: 'Aplikasi Kas, Inventaris, dan Pengingat Kegiatan Media Sunan Muria',
-                    start_url: window.location.href,
-                    display: 'standalone',
-                    background_color: '#064e3b',
-                    theme_color: '#064e3b',
-                    icons: [
-                        {
-                            src: new URL('logo.png', window.location.href).href,
-                            sizes: '192x192',
-                            type: 'image/png'
-                        },
-                        {
-                            src: new URL('logo.png', window.location.href).href,
-                            sizes: '512x512',
-                            type: 'image/png'
-                        }
-                    ]
-                };
-                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-                const manifestUrl = URL.createObjectURL(manifestBlob);
-                const manifestLink = document.getElementById('pwa-manifest-link');
-                if (manifestLink) manifestLink.setAttribute('href', manifestUrl);
-            } catch (e) {}
 
             if ('serviceWorker' in navigator) {
-                try {
-                    const swCode = `
-                        self.addEventListener('install', (e) => { self.skipWaiting(); });
-                        self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
-                        self.addEventListener('fetch', (e) => { /* Network-first passthrough */ });
-                    `;
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    const swUrl = URL.createObjectURL(swBlob);
-                    navigator.serviceWorker.register(swUrl).catch(() => {});
-                } catch (e) {}
+                navigator.serviceWorker.register('sw.js').catch(err => console.error('Service worker gagal didaftarkan:', err));
             }
 
             window.addEventListener('beforeinstallprompt', (e) => {
