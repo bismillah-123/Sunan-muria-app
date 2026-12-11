@@ -10,28 +10,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
     
-    <!-- PWA Manifest & Mobile Web App Meta -->
-    <meta name="theme-color" content="#064e3b" id="meta-theme-color">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Media Sunan Muria">
-    <link rel="apple-touch-icon" href="logo.png">
-    <link rel="manifest" id="pwa-manifest-link">
-
     <!-- Firebase SDK Compat v10.12.2 untuk Sinkronisasi Real-Time Multi-Perangkat -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
     <style>
-        :root {
-            --card-alpha: 1;
-            --card-bg-rgb: 255, 255, 255;
-            --card-sub-rgb: 248, 250, 252;
-        }
-        html.dark-mode {
-            --card-bg-rgb: 15, 23, 42;
-            --card-sub-rgb: 30, 41, 59;
-        }
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: rgba(16, 185, 129, 0.2);
@@ -43,102 +26,6 @@
             background-color: #f1f5f9;
             color: #0f172a;
             overflow-x: hidden;
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-        html.dark-mode, html.dark-mode body {
-            background-color: #020617;
-            color: #f1f5f9;
-        }
-        /* Transparansi Kolom Kartu yang Bisa Diatur di Pengaturan */
-        #app-main-wrapper section.bg-white,
-        #app-main-wrapper .app-card-surface {
-            background-color: rgba(var(--card-bg-rgb), var(--card-alpha)) !important;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-        #app-main-wrapper section .bg-slate-50 {
-            background-color: rgba(var(--card-sub-rgb), calc(var(--card-alpha) * 0.92)) !important;
-        }
-        /* Mode Gelap (Dark Mode) untuk Seluruh Kartu, Teks, Input & Tabel */
-        html.dark-mode #app-main-wrapper section.bg-white,
-        html.dark-mode #app-main-wrapper .app-card-surface {
-            border-color: rgba(51, 65, 85, 0.85) !important;
-            color: #f1f5f9 !important;
-        }
-        html.dark-mode #app-main-wrapper .border-slate-200,
-        html.dark-mode #app-main-wrapper .border-slate-100,
-        html.dark-mode #app-main-wrapper .border-slate-300 {
-            border-color: #334155 !important;
-        }
-        html.dark-mode #app-main-wrapper .text-slate-900,
-        html.dark-mode #app-main-wrapper .text-slate-800 {
-            color: #f8fafc !important;
-        }
-        html.dark-mode #app-main-wrapper .text-slate-700,
-        html.dark-mode #app-main-wrapper .text-slate-600 {
-            color: #cbd5e1 !important;
-        }
-        html.dark-mode #app-main-wrapper .text-slate-500,
-        html.dark-mode #app-main-wrapper .text-slate-400 {
-            color: #94a3b8 !important;
-        }
-        html.dark-mode #app-main-wrapper .bg-white:not(select):not(input):not(textarea) {
-            background-color: rgba(15, 23, 42, var(--card-alpha)) !important;
-        }
-        html.dark-mode #app-main-wrapper .bg-slate-100 {
-            background-color: rgba(30, 41, 59, 0.9) !important;
-            color: #e2e8f0 !important;
-        }
-        html.dark-mode #app-main-wrapper input[type="text"],
-        html.dark-mode #app-main-wrapper input[type="date"],
-        html.dark-mode #app-main-wrapper select,
-        html.dark-mode #app-main-wrapper textarea {
-            background-color: #0f172a !important;
-            color: #f8fafc !important;
-            border-color: #475569 !important;
-        }
-        html.dark-mode #app-main-wrapper tr:hover {
-            background-color: rgba(30, 41, 59, 0.55) !important;
-        }
-        html.dark-mode .bg-emerald-50\/70,
-        html.dark-mode .bg-emerald-50 {
-            background-color: rgba(6, 78, 59, 0.35) !important;
-            border-color: rgba(16, 185, 129, 0.35) !important;
-        }
-        html.dark-mode .bg-rose-50\/70,
-        html.dark-mode .bg-rose-50 {
-            background-color: rgba(136, 19, 55, 0.35) !important;
-            border-color: rgba(244, 63, 94, 0.35) !important;
-        }
-        html.dark-mode .bg-amber-50\/80,
-        html.dark-mode .bg-amber-50 {
-            background-color: rgba(120, 53, 15, 0.35) !important;
-            border-color: rgba(245, 158, 11, 0.35) !important;
-        }
-        html.dark-mode .bg-blue-50\/70,
-        html.dark-mode .bg-sky-50\/70 {
-            background-color: rgba(12, 74, 110, 0.35) !important;
-            border-color: rgba(14, 165, 233, 0.35) !important;
-        }
-        /* Pop-up Notifikasi Pengingat Pojok Kanan Atas */
-        #reminder-popup-stack {
-            position: fixed;
-            top: 14px;
-            right: 14px;
-            z-index: 9500;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-width: min(370px, calc(100vw - 28px));
-            pointer-events: none;
-        }
-        .reminder-toast-card {
-            pointer-events: auto;
-            animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(28px) scale(0.97); }
-            to { opacity: 1; transform: translateX(0) scale(1); }
         }
         .font-mono-num {
             font-family: 'JetBrains Mono', monospace;
@@ -276,9 +163,6 @@
 </head>
 <body class="pb-16">
 
-    <!-- POP-UP NOTIFIKASI PENGINGAT KEGIATAN POJOK KANAN ATAS (MUNCUL DI SEMUA TAB) -->
-    <div id="reminder-popup-stack" aria-live="polite"></div>
-
     <!-- LAPISAN FOTO RANDOM LATAR BELAKANG (UNTUK MODE SEDANG & SETENGAH LAYAR) -->
     <div id="bg-random-photo-layer" style="opacity: 0; display: none;"></div>
 
@@ -323,46 +207,75 @@
                             </div>
                         </div>
 
-                        <!-- Tombol Cetak, Riwayat & Edit Mobile (Disket, Sync, Pengaturan dipindah ke menu Switch App) -->
+                        <!-- Tombol Pensil, Riwayat Jam & Gear Mobile -->
                         <div class="lg:hidden flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="handleHeaderPrintButtonClick()" title="Cetak Laporan" class="p-2.5 rounded-2xl bg-white/10 active:bg-white/20 border border-white/20 text-sky-300">
-                                <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                            </button>
-                            <button type="button" onclick="openEditHistoryModal()" title="Riwayat Edit (Siapa & Kapan)" class="p-2.5 rounded-2xl bg-white/10 active:bg-white/20 border border-white/20 text-cyan-300">
-                                <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                            </button>
                             <button type="button" onclick="handlePencilButtonClick()" id="pencil-btn-mobile" title="Masuk / Kunci Mode Sunting" class="p-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold shadow-sm transition">
                                 <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                                 </svg>
                             </button>
+                            <!-- Perubahan 4: Ikon Jam Riwayat Edit Mobile -->
+                            <button type="button" onclick="openEditHistoryModal()" title="Riwayat Edit (Siapa & Kapan)" class="p-2.5 rounded-2xl bg-white/10 active:bg-white/20 border border-white/20 text-cyan-300">
+                                <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </button>
+                            <button type="button" onclick="openSettingsModal()" title="Pengaturan Aplikasi" class="p-2.5 rounded-2xl bg-white/10 active:bg-white/20 border border-white/20 text-amber-300">
+                                <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Bar Tombol Utilitas Desktop: Hanya Cetak, Riwayat & Tombol Edit -->
-                    <div class="hidden lg:flex flex-wrap items-center gap-2">
-                        <!-- TOMBOL CETAK -->
+                    <!-- Bar Tombol Utilitas: Disket, Load Panah Melingkar, Cetak, Pensil, Jam Riwayat, Roda Gigi -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- SIMBOL DISKET + NOMOR URUT -->
+                        <button type="button" onclick="handleFloppySaveClick()" title="Unduh Cadangan JSON Manual (Kas + Inventaris)" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 border border-white/15 transition">
+                            <svg class="w-4 h-4 text-amber-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            <span id="floppy-next-badge" class="px-1.5 py-0.5 rounded bg-black/35 text-amber-300 font-mono-num text-[10px]">#1</span>
+                        </button>
+
+                        <!-- SIMBOL PANAH MELINGKAR (SINKRON ULANG / MUAT JSON) -->
+                        <button type="button" onclick="handleAutoLoadClick()" title="Segarkan Sinkronisasi Cloud / Muat JSON" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition">
+                            <svg class="w-4 h-4 text-emerald-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                        </button>
+
+                        <!-- TOMBOL CETAK (MENYESUAIKAN APP KAS ATAU APP INVENTARIS) -->
                         <button type="button" onclick="handleHeaderPrintButtonClick()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 border border-white/15 transition">
                             <svg class="w-4 h-4 text-sky-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                             <span>Cetak</span>
                         </button>
 
-                        <!-- TOMBOL RIWAYAT EDIT -->
-                        <button type="button" onclick="openEditHistoryModal()" title="Riwayat Edit (Lihat Siapa & Kapan Menyunting)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-cyan-300 text-xs font-bold transition">
-                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                            <span>Riwayat</span>
-                        </button>
-
-                        <!-- TOMBOL EDIT -->
-                        <button type="button" onclick="handlePencilButtonClick()" id="pencil-btn-desktop" title="Masuk / Kunci Mode Sunting" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm transition">
+                        <!-- Ikon Pensil Desktop -->
+                        <button type="button" onclick="handlePencilButtonClick()" id="pencil-btn-desktop" title="Masuk / Kunci Mode Sunting" class="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm transition">
                             <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                             </svg>
                             <span id="pencil-btn-label">Mode Edit</span>
+                        </button>
+
+                        <!-- Perubahan 4: Ikon Jam Riwayat Edit Desktop (di samping Roda Gigi) -->
+                        <button type="button" onclick="openEditHistoryModal()" title="Riwayat Edit (Lihat Siapa & Kapan Menyunting)" class="hidden lg:flex items-center justify-center p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-cyan-300 transition">
+                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </button>
+
+                        <!-- Ikon Roda Gigi Desktop -->
+                        <button type="button" onclick="openSettingsModal()" title="Pengaturan Aplikasi & Tata Letak Layar" class="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-amber-300 text-xs font-bold transition">
+                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>Pengaturan</span>
                         </button>
                     </div>
                 </div>
@@ -449,40 +362,6 @@
                         <button type="button" onclick="openInvUnitModal(null)" class="w-full py-3.5 px-5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition">
                             <svg class="w-5 h-5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                             <span>Catat Unit Inventaris Baru (Alat Foto / Broadcast / Video / Desain)</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- ==================== SUB-HEADER KHUSUS APLIKASI PENGINGAT KEGIATAN ==================== -->
-                <div id="rem-header-subpanel" class="hidden">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-5 items-stretch">
-                        <div class="md:col-span-6 bg-indigo-950/60 rounded-2xl p-4 border border-indigo-700/70 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider block">Agenda & Pengingat Kegiatan</span>
-                                <div id="rem-header-total-events" class="font-extrabold text-2xl sm:text-3xl text-white mt-1 font-mono-num">0 Kegiatan</div>
-                            </div>
-                            <p id="rem-header-subtitle" class="text-xs text-indigo-200 mt-2">
-                                Notifikasi peringatan otomatis H-7 &amp; H-3 muncul di pojok kanan atas
-                            </p>
-                        </div>
-                        <div class="md:col-span-6 bg-white/10 rounded-2xl p-4 border border-white/15 flex flex-col justify-between">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider">Pengingat Kustom & Notifikasi HP</span>
-                                <button type="button" onclick="testReminderPopupsNow()" class="px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold transition">
-                                    Cek Notif Sekarang
-                                </button>
-                            </div>
-                            <p class="text-xs text-slate-200 mt-2">
-                                Atur pesan pengingat H-7 (contoh: <em>"Sudah buat pamflet?"</em>), H-3, atau hari kustom sesuai kebutuhan kegiatan.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Tombol Tambah Kegiatan Pengingat (Mode Edit) -->
-                    <div id="rem-add-event-wrapper" class="hidden pt-4">
-                        <button type="button" onclick="openReminderModal(null)" class="w-full py-3.5 px-5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition">
-                            <svg class="w-5 h-5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                            <span>Catat Kegiatan & Pengingat Baru (Tanggal, H-7, H-3 & Pesan Kustom)</span>
                         </button>
                     </div>
                 </div>
@@ -880,11 +759,11 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                            <div class="sm:col-span-4 relative">
+                            <div class="sm:col-span-6 relative">
                                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
                                 </svg>
-                                <input type="text" id="inv-search-input" oninput="renderInventoryPage()" placeholder="Cari nama alat, kode (FT-01), PJ, tempat..." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-600">
+                                <input type="text" id="inv-search-input" oninput="renderInventoryPage()" placeholder="Cari nama alat, kode (FT-01), penanggung jawab, tempat..." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-600">
                             </div>
                             <div class="sm:col-span-3">
                                 <select id="inv-filter-division" onchange="renderInventoryPage()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-600">
@@ -892,11 +771,6 @@
                                 </select>
                             </div>
                             <div class="sm:col-span-3">
-                                <select id="inv-filter-location" onchange="renderInventoryPage()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-600">
-                                    <option value="all">Semua Tempat Penyimpanan</option>
-                                </select>
-                            </div>
-                            <div class="sm:col-span-2">
                                 <select id="inv-filter-status" onchange="renderInventoryPage()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-600">
                                     <option value="all">Semua Kondisi</option>
                                 </select>
@@ -906,48 +780,6 @@
 
                     <div id="inv-items-table-container"></div>
                 </section>
-            </div>
-
-            <!-- ========================================================================================= -->
-            <!-- ==================== KONTEN UTAMA APLIKASI 3: PENGINGAT KEGIATAN ======================== -->
-            <!-- ========================================================================================= -->
-            <div id="rem-app-content" class="hidden space-y-5">
-
-                <!-- 1. KARTU RINGKASAN STATUS PENGINGAT -->
-                <section id="rem-summary-cards-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></section>
-
-                <!-- 2. PENCARIAN & FILTER KEGIATAN -->
-                <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <span class="text-xs font-bold text-indigo-700 uppercase tracking-wider">Jadwal & Alarm Persiapan</span>
-                            <h2 class="font-extrabold text-base sm:text-lg text-slate-900">Daftar Kegiatan & Pengingat Otomatis</h2>
-                        </div>
-                        <span id="rem-list-count-badge" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 self-start sm:self-auto">
-                            0 Kegiatan
-                        </span>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                        <div class="sm:col-span-8 relative">
-                            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-                            </svg>
-                            <input type="text" id="rem-search-input" oninput="renderReminderPage()" placeholder="Cari nama kegiatan, catatan, atau teks pengingat (misal: pamflet)..." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-600">
-                        </div>
-                        <div class="sm:col-span-4">
-                            <select id="rem-filter-status" onchange="renderReminderPage()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600">
-                                <option value="upcoming">Akan Datang & Aktif</option>
-                                <option value="alerting">Sedang Masa Pengingat (H-7 / H-3 / Hari H)</option>
-                                <option value="all">Semua Kegiatan</option>
-                                <option value="past">Sudah Lewat</option>
-                            </select>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 3. KOLOM KARTU KEGIATAN -->
-                <div id="rem-cards-container" class="space-y-4"></div>
             </div>
 
         </div>
@@ -1012,86 +844,36 @@
                 <p class="text-xs text-emerald-200 mt-1">Pilih modul aplikasi yang ingin Anda buka</p>
             </div>
 
-            <div class="p-5 space-y-3 bg-slate-50 max-h-[65vh] overflow-y-auto">
+            <div class="p-5 space-y-3 bg-slate-50">
                 <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block">Switch Aplikasi</span>
 
                 <!-- Tombol Switch 1: Aplikasi Pencatatan Kas -->
-                <button type="button" onclick="switchActiveApp('kas')" id="btn-switch-app-kas" class="w-full p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-left flex items-center justify-between gap-3 transition">
+                <button type="button" onclick="switchActiveApp('kas')" id="btn-switch-app-kas" class="w-full p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-left flex items-center justify-between gap-3 transition">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-emerald-800 text-amber-300 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-800 text-amber-300 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
                         <div>
-                            <h4 class="font-extrabold text-sm text-slate-900">Aplikasi Pencatatan Kas</h4>
-                            <p class="text-[11px] text-slate-600">Arus kas, Rekening BSI, Bendahara & grafik saldo</p>
+                            <h4 class="font-extrabold text-sm sm:text-base text-slate-900">Aplikasi Pencatatan Kas</h4>
+                            <p class="text-xs text-slate-600">Arus kas, Rekening BSI, Bendahara & grafik saldo</p>
                         </div>
                     </div>
                     <span id="badge-app-kas-active" class="px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold shrink-0">Aktif</span>
                 </button>
 
                 <!-- Tombol Switch 2: Aplikasi Pencatatan Inventaris -->
-                <button type="button" onclick="switchActiveApp('inventory')" id="btn-switch-app-inv" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-500 hover:bg-sky-50/60 text-left flex items-center justify-between gap-3 transition">
+                <button type="button" onclick="switchActiveApp('inventory')" id="btn-switch-app-inv" class="w-full p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-500 hover:bg-sky-50/60 text-left flex items-center justify-between gap-3 transition">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-slate-900 text-cyan-300 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        <div class="w-11 h-11 rounded-2xl bg-slate-900 text-cyan-300 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                         </div>
                         <div>
-                            <h4 class="font-extrabold text-sm text-slate-900">Aplikasi Pencatatan Inventaris</h4>
-                            <p class="text-[11px] text-slate-600">Data unit alat per divisi & tempat penyimpanan</p>
+                            <h4 class="font-extrabold text-sm sm:text-base text-slate-900">Aplikasi Pencatatan Inventaris</h4>
+                            <p class="text-xs text-slate-600">Data unit alat per divisi (Foto, Broadcast, Video, Desain)</p>
                         </div>
                     </div>
                     <span id="badge-app-inv-active" class="hidden px-2.5 py-1 rounded-full bg-sky-700 text-white text-[10px] font-extrabold shrink-0">Aktif</span>
                 </button>
-
-                <!-- Tombol Switch 3: Aplikasi Pengingat Kegiatan -->
-                <button type="button" onclick="switchActiveApp('reminder')" id="btn-switch-app-rem" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/60 text-left flex items-center justify-between gap-3 transition">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-indigo-900 text-amber-300 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-extrabold text-sm text-slate-900">Aplikasi Pengingat Kegiatan</h4>
-                            <p class="text-[11px] text-slate-600">Jadwal acara & pengingat pop-up H-7 / H-3</p>
-                        </div>
-                    </div>
-                    <span id="badge-app-rem-active" class="hidden px-2.5 py-1 rounded-full bg-indigo-700 text-white text-[10px] font-extrabold shrink-0">Aktif</span>
-                </button>
-
-                <!-- BAR TOMBOL UTILITAS YANG DIPINDAHKAN KE BAWAH MENU SWITCH APP: DISKET, SYNC, PENGATURAN -->
-                <div class="pt-3 mt-1 border-t border-slate-200">
-                    <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block mb-2">Utilitas Sistem &amp; Pengaturan</span>
-                    <div class="grid grid-cols-3 gap-2">
-                        <!-- SIMBOL DISKET + NOMOR URUT -->
-                        <button type="button" onclick="closeLogoSwitcherModal(); handleFloppySaveClick();" title="Unduh Cadangan JSON Manual" class="p-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex flex-col items-center justify-center gap-1 shadow-sm transition">
-                            <div class="flex items-center gap-1">
-                                <svg class="w-4 h-4 text-amber-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
-                                    <polyline points="17 21 17 13 7 13 7 21"/>
-                                    <polyline points="7 3 7 8 15 8"/>
-                                </svg>
-                                <span id="floppy-next-badge" class="px-1.5 py-0.5 rounded bg-white/15 text-amber-300 font-mono-num text-[10px]">#1</span>
-                            </div>
-                            <span class="text-[11px]">Simpan JSON</span>
-                        </button>
-
-                        <!-- SIMBOL PANAH MELINGKAR (SYNC CLOUD) -->
-                        <button type="button" onclick="closeLogoSwitcherModal(); handleAutoLoadClick();" title="Segarkan Sinkronisasi Cloud / Muat JSON" class="p-2.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex flex-col items-center justify-center gap-1 shadow-sm transition">
-                            <svg class="w-4 h-4 text-emerald-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                            </svg>
-                            <span class="text-[11px]">Sync Cloud</span>
-                        </button>
-
-                        <!-- SIMBOL PENGATURAN (RODA GIGI) -->
-                        <button type="button" onclick="closeLogoSwitcherModal(); openSettingsModal();" title="Pengaturan Aplikasi" class="p-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold flex flex-col items-center justify-center gap-1 shadow-sm transition">
-                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                            <span class="text-[11px]">Pengaturan</span>
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
@@ -1163,66 +945,6 @@
                     <div id="division-list-container" class="space-y-2"></div>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL TAMBAH / EDIT KEGIATAN PENGINGAT ==================== -->
-    <div id="reminder-modal" class="modal-overlay" onclick="if(event.target === this) closeReminderModal()">
-        <div class="bg-white w-full max-w-lg rounded-3xl shadow-xl max-h-[92vh] flex flex-col overflow-hidden">
-            <div class="px-5 py-4 bg-indigo-950 text-white flex items-center justify-between shrink-0">
-                <div>
-                    <h3 id="reminder-modal-title" class="font-bold text-lg">Catat Kegiatan & Pengingat</h3>
-                    <p class="text-xs text-indigo-200">Atur tanggal acara dan aturan pengingat kustom (H-7, H-3, dll)</p>
-                </div>
-                <button type="button" onclick="closeReminderModal()" class="p-2 rounded-full bg-indigo-900 hover:bg-indigo-800 text-white">
-                    <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <form onsubmit="handleReminderSubmit(event)" class="p-5 space-y-4 overflow-y-auto">
-                <input type="hidden" id="rem-event-id" value="">
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kegiatan / Acara *</label>
-                    <input type="text" id="rem-event-title" required placeholder="Contoh: Pengajian Akbar / Liputan Haul / Rapat Media" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-600">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pelaksanaan *</label>
-                        <input type="date" id="rem-event-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Divisi / Penanggung Jawab</label>
-                        <input type="text" id="rem-event-pic" placeholder="Contoh: Divisi Desain & Publikasi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Detail Kegiatan</label>
-                    <input type="text" id="rem-event-note" placeholder="Lokasi acara, jam mulai, atau perlengkapan yang dibutuhkan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
-                </div>
-
-                <!-- Aturan Notifikasi Pengingat Kustom (Bisa Tambah/Edit/Hapus Berapapun) -->
-                <div class="bg-indigo-50/70 p-3.5 rounded-2xl border border-indigo-200 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <label class="block text-xs font-extrabold text-indigo-950 uppercase">Daftar Peringatan Notifikasi Kustom</label>
-                            <span class="text-[11px] text-slate-600">Tentukan berapa hari sebelum kegiatan (H-7, H-3, H-0) &amp; isi pesannya</span>
-                        </div>
-                        <button type="button" onclick="addReminderRuleRow(3, 'Persiapan alat & kru sudah siap?')" class="px-2.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shrink-0">
-                            + Tambah Pengingat
-                        </button>
-                    </div>
-                    <div id="rem-rules-editor-list" class="space-y-2"></div>
-                </div>
-
-                <div class="pt-1">
-                    <button type="submit" id="rem-submit-btn" class="w-full py-3.5 rounded-2xl bg-indigo-900 hover:bg-indigo-950 text-white font-bold text-sm transition">
-                        Simpan Kegiatan &amp; Pengingat
-                    </button>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -1700,36 +1422,6 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL EDIT USERNAME & PASSWORD (KHUSUS ADMIN UTAMA) ==================== -->
-    <div id="edit-user-modal" class="modal-overlay" onclick="if(event.target === this) closeEditUserModal()">
-        <div class="bg-white w-full max-w-sm rounded-3xl shadow-xl overflow-hidden">
-            <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between">
-                <div>
-                    <h3 class="font-bold text-base">Edit Akun Pengurus</h3>
-                    <p class="text-[11px] text-emerald-200">Khusus Admin Utama: ubah username atau password</p>
-                </div>
-                <button type="button" onclick="closeEditUserModal()" class="p-1.5 rounded-full bg-emerald-800 hover:bg-emerald-700 text-white">
-                    <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <form onsubmit="handleEditUserSubmit(event)" class="p-5 space-y-4">
-                <input type="hidden" id="edit-user-id" value="">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Username / Nama Pengurus *</label>
-                    <input type="text" id="edit-user-name-input" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Password Unik *</label>
-                    <input type="text" id="edit-user-pass-input" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono-num font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                </div>
-                <div class="flex items-center justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeEditUserModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Simpan Akun</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- ==================== MODAL EDIT TEMPAT KAS ==================== -->
     <div id="edit-account-modal" class="modal-overlay" onclick="if(event.target === this) closeEditAccountModal()">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-xl overflow-hidden">
@@ -1797,55 +1489,10 @@
                     </button>
                 </div>
 
-                <!-- 0A. TEMA GELAP/TERANG, TRANSPARANSI KARTU, NOTIFIKASI ANDROID/IOS & INSTALL PWA -->
-                <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 text-white p-4 rounded-2xl border border-indigo-700/60 space-y-4">
-                    <div>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300 block">Tampilan, Notifikasi HP &amp; Aplikasi PWA</span>
-                        <h4 class="text-sm font-extrabold text-white mt-0.5">Mode Gelap/Terang, Transparansi Kartu &amp; Install Aplikasi</h4>
-                    </div>
-
-                    <!-- Mode Gelap & Terang + Transparansi Kolom Kartu -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-700 space-y-2">
-                            <span class="text-xs font-bold text-slate-300 block">Tema Tampilan Layar:</span>
-                            <div class="grid grid-cols-2 gap-1.5">
-                                <button type="button" onclick="setThemeMode('light')" id="btn-theme-light" class="py-2 px-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-                                    <span>☀️ Mode Terang</span>
-                                </button>
-                                <button type="button" onclick="setThemeMode('dark')" id="btn-theme-dark" class="py-2 px-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                                    <span>🌙 Mode Gelap</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-700 space-y-1.5">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="font-bold text-slate-300">Transparansi Kolom Kartu:</span>
-                                <span id="card-opacity-value-label" class="font-mono-num font-extrabold text-cyan-300">100%</span>
-                            </div>
-                            <input type="range" id="card-opacity-slider" min="25" max="100" value="100" oninput="handleCardOpacityChange(this.value)" class="w-full accent-cyan-400">
-                            <span class="text-[10px] text-slate-400 block">Geser ke kiri agar background foto terlihat tembus di balik kartu</span>
-                        </div>
-                    </div>
-
-                    <!-- Tombol Aktifkan Notifikasi (Android / iOS) & Tombol Install PWA -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <button type="button" onclick="requestDevicePushNotifications()" id="btn-enable-device-notif" class="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
-                            <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                            <span id="btn-enable-device-notif-label">Aktifkan Notif (Android / iOS)</span>
-                        </button>
-
-                        <button type="button" onclick="triggerPwaInstallPrompt()" id="btn-install-pwa" class="p-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
-                            <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                            <span id="btn-install-pwa-label">Install Aplikasi (PWA)</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 0B. MENU UKURAN LAYAR PC & FOTO BACKGROUND CLOUD -->
+                <!-- 0. MENU UKURAN LAYAR PC & FOTO RANDOM LATAR -->
                 <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-slate-700 space-y-4">
                     <div>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan Layar &amp; Background Cloud Multi-Device</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan Layar PC (Bebas Diatur Kapan Saja)</span>
                         <h4 class="text-sm font-extrabold text-white mt-0.5">Mode Lebar, Sedang &amp; Setengah Layar PC</h4>
                     </div>
 
@@ -1879,12 +1526,12 @@
                     <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-700 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <span class="text-xs font-extrabold text-white block">Foto Background Cloud (Sinkron Semua Device &amp; Akun)</span>
-                                <span id="bg-photos-count-label" class="text-[11px] text-cyan-300">0 foto tersimpan di Cloud</span>
+                                <span class="text-xs font-extrabold text-white block">Foto Random Ruang Kosong (Mode Sedang &amp; Setengah Layar)</span>
+                                <span id="bg-photos-count-label" class="text-[11px] text-slate-400">0 foto tersimpan di galeri latar</span>
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <label class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">
-                                    + Upload Cloud
+                                    + Tambah Foto
                                     <input type="file" accept="image/*" multiple onchange="handleBgRandomPhotosUpload(this)" class="hidden">
                                 </label>
                                 <button type="button" onclick="pickNextRandomBgPhoto()" title="Acak ulang foto latar sekarang" class="px-2.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">
@@ -1898,7 +1545,7 @@
 
                         <div class="space-y-1">
                             <div class="flex items-center justify-between text-xs">
-                                <span class="font-bold text-slate-300">Opacity (Kejelasan Foto Background):</span>
+                                <span class="font-bold text-slate-300">Opacity (Kejelasan Foto Latar):</span>
                                 <span id="bg-opacity-value-label" class="font-mono-num font-extrabold text-amber-300">35%</span>
                             </div>
                             <input type="range" id="bg-opacity-slider" min="0" max="100" value="35" oninput="handleBgOpacityChange(this.value)" class="w-full accent-amber-400">
@@ -2057,23 +1704,19 @@
                     </div>
                 </div>
 
-                <!-- 4. KELOLA PENGGUNA & PASSWORD UNIK (KHUSUS ADMIN UTAMA) -->
+                <!-- 4. KELOLA PENGGUNA & PASSWORD UNIK -->
                 <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider">4. Kelola Pengguna (Khusus Admin Utama)</h4>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Hanya <strong>Admin Utama</strong> yang dapat mengubah nama pengguna, mengganti password, atau menambah/menghapus user</p>
+                            <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider">4. Kelola Pengguna (Setiap User Password Unik)</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Password berfungsi sebagai identitas untuk mencatat siapa yang terakhir menyunting</p>
                         </div>
                         <span id="last-editor-summary-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700">
                             Terakhir: -
                         </span>
                     </div>
 
-                    <div id="admin-only-users-notice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900 font-semibold">
-                        🔒 Terkunci: Masuk Mode Edit menggunakan akun <strong>Admin Utama</strong> untuk menambah pengguna atau mengubah username &amp; password.
-                    </div>
-
-                    <form id="add-user-admin-form" onsubmit="handleAddUserSubmit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white p-3 rounded-xl border border-slate-200">
+                    <form onsubmit="handleAddUserSubmit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white p-3 rounded-xl border border-slate-200">
                         <div class="sm:col-span-5">
                             <input type="text" id="new-user-name" required placeholder="Nama Pengurus (misal: Mas Ahmad)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
                         </div>
@@ -2308,11 +1951,10 @@
 
         function buildExportPayload() {
             return {
-                appVersion: 12,
+                appVersion: 11,
                 exportedAt: new Date().toISOString(),
                 kas: appState,
-                inventaris: invState,
-                reminders: remState
+                inventaris: invState
             };
         }
 
@@ -2341,11 +1983,9 @@
         const STORE_NAME = 'appStore';
         const STORAGE_KEY = 'kas_media_sunan_muria_v10';
         const INV_STORAGE_KEY = 'inv_media_sunan_muria_v10';
-        const REM_STORAGE_KEY = 'rem_media_sunan_muria_v10';
         const LAST_BACKUP_DATE_KEY = 'kas_media_last_backup_date_v1';
         const SCREEN_LAYOUT_KEY = 'kas_media_screen_layout_v1';
         const BG_PHOTOS_KEY = 'kas_media_bg_photos_v1';
-        const UI_PREFS_KEY = 'kas_media_ui_prefs_v1';
         let dbInstance = null;
 
         function openIndexedDB() {
@@ -2634,38 +2274,9 @@
             ]
         };
 
-        function getFutureDateStr(daysOffset) {
-            const d = new Date();
-            d.setDate(d.getDate() + daysOffset);
-            const y = d.getFullYear();
-            const m = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            return `${y}-${m}-${day}`;
-        }
-
-        const defaultRemState = {
-            events: [
-                {
-                    id: 'rem_sample_1',
-                    title: 'Pengajian Rutin & Dokumentasi Bulanan',
-                    date: getFutureDateStr(7),
-                    pic: 'Divisi Desain & Publikasi',
-                    note: 'Aula Utama Media Sunan Muria',
-                    rules: [
-                        { daysBefore: 7, message: 'Sudah buat pamflet & publikasi acara?' },
-                        { daysBefore: 3, message: 'Cek baterai kamera, memory card & jadwal petugas liputan!' }
-                    ],
-                    createdAt: Date.now()
-                }
-            ]
-        };
-
         let appState = JSON.parse(JSON.stringify(defaultAppState));
         let invState = JSON.parse(JSON.stringify(defaultInvState));
-        let remState = JSON.parse(JSON.stringify(defaultRemState));
-        let activeAppModule = 'kas'; // 'kas' | 'inventory' | 'reminder'
-        let dismissedReminderPopupIds = new Set();
-        let deferredPwaPrompt = null;
+        let activeAppModule = 'kas'; // 'kas' | 'inventory'
         let invDonutMode = 'division'; // 'division' | 'status'
         let isEditMode = false;
         let currentLoggedInUser = null;
@@ -2681,9 +2292,7 @@
             mode: 'wide',
             halfSide: 'left',
             bgOpacity: 0.35,
-            currentBgIndex: 0,
-            themeMode: 'light',
-            cardOpacity: 1
+            currentBgIndex: 0
         };
         let bgRandomPhotosList = [];
 
@@ -2701,13 +2310,10 @@
         function saveLocalCacheOnly() {
             const serializedKas = JSON.stringify(appState);
             const serializedInv = JSON.stringify(invState);
-            const serializedRem = JSON.stringify(remState);
             try { localStorage.setItem(STORAGE_KEY, serializedKas); } catch (e) {}
             try { localStorage.setItem(INV_STORAGE_KEY, serializedInv); } catch (e) {}
-            try { localStorage.setItem(REM_STORAGE_KEY, serializedRem); } catch (e) {}
             idbSet(STORAGE_KEY, appState);
             idbSet(INV_STORAGE_KEY, invState);
-            idbSet(REM_STORAGE_KEY, remState);
         }
 
         // Perubahan 4: Mendukung parameter actionLabel untuk log Riwayat Edit lengkap
@@ -2772,14 +2378,6 @@
                     items: Array.isArray(parsed.inventaris.items) ? parsed.inventaris.items : []
                 };
             }
-            if (parsed.reminders && Array.isArray(parsed.reminders.events)) {
-                remState = {
-                    events: parsed.reminders.events.map(ev => ({
-                        ...ev,
-                        rules: Array.isArray(ev.rules) ? ev.rules : []
-                    }))
-                };
-            }
             if (!isFromCloud && parsed.lastBackupDate) {
                 lastBackupDate = parsed.lastBackupDate;
                 try { localStorage.setItem(LAST_BACKUP_DATE_KEY, lastBackupDate); } catch (e) {}
@@ -2793,8 +2391,6 @@
             applyScreenLayout();
             renderAll();
             renderInventoryPage();
-            renderReminderPage();
-            evaluateAndShowReminderPopups(false);
             renderHardiskQuickStats();
             if (document.getElementById('settings-modal').classList.contains('is-open')) {
                 renderInvSettingsManagers();
@@ -2824,16 +2420,8 @@
                 } catch (e) {}
             }
 
-            let rawRem = await idbGet(REM_STORAGE_KEY);
-            if (!rawRem) {
-                try {
-                    const lsRem = localStorage.getItem(REM_STORAGE_KEY);
-                    if (lsRem) rawRem = JSON.parse(lsRem);
-                } catch (e) {}
-            }
-
-            if (rawKas || rawInv || rawRem) {
-                applyLoadedPayload({ kas: rawKas, inventaris: rawInv, reminders: rawRem }, false);
+            if (rawKas || rawInv) {
+                applyLoadedPayload({ kas: rawKas, inventaris: rawInv }, false);
             }
 
             try {
@@ -2882,13 +2470,8 @@
                 shell.classList.add('layout-wide');
             }
 
-            // Sinkronkan daftar foto background dari appState (Cloud) jika ada
-            if (Array.isArray(appState.bgRandomPhotos) && appState.bgRandomPhotos.length > 0) {
-                bgRandomPhotosList = [...appState.bgRandomPhotos];
-            }
-
-            // Tampilkan foto background di SEMUA mode layar (Lebar, Sedang, Setengah Layar) selama foto tersedia
-            if (bgRandomPhotosList.length > 0) {
+            const isNonWide = screenLayoutState.mode === 'medium' || screenLayoutState.mode === 'half';
+            if (isNonWide && bgRandomPhotosList.length > 0) {
                 const idx = screenLayoutState.currentBgIndex % bgRandomPhotosList.length;
                 bgLayer.style.display = 'block';
                 bgLayer.style.backgroundImage = `url("${bgRandomPhotosList[idx]}")`;
@@ -2897,20 +2480,6 @@
                 bgLayer.style.opacity = '0';
                 bgLayer.style.display = 'none';
             }
-
-            // Terapkan Dark Mode / Light Mode
-            const isDark = screenLayoutState.themeMode === 'dark';
-            if (isDark) {
-                document.documentElement.classList.add('dark-mode');
-            } else {
-                document.documentElement.classList.remove('dark-mode');
-            }
-
-            // Terapkan Transparansi Kolom Kartu (--card-alpha)
-            const cardAlpha = typeof screenLayoutState.cardOpacity === 'number'
-                ? Math.max(0.25, Math.min(1, screenLayoutState.cardOpacity))
-                : 1;
-            document.documentElement.style.setProperty('--card-alpha', String(cardAlpha));
 
             updateScreenLayoutModalUI();
             setTimeout(() => {
@@ -2948,165 +2517,13 @@
             }
 
             const countLbl = document.getElementById('bg-photos-count-label');
-            if (countLbl) countLbl.textContent = `${bgRandomPhotosList.length} foto tersimpan di Cloud (tampil di semua device)`;
+            if (countLbl) countLbl.textContent = `${bgRandomPhotosList.length} foto tersimpan di galeri latar`;
 
             const slider = document.getElementById('bg-opacity-slider');
             const opLbl = document.getElementById('bg-opacity-value-label');
             const pct = Math.round((screenLayoutState.bgOpacity ?? 0.35) * 100);
             if (slider) slider.value = pct;
             if (opLbl) opLbl.textContent = `${pct}%`;
-
-            // Update UI Mode Gelap/Terang
-            const btnLight = document.getElementById('btn-theme-light');
-            const btnDark = document.getElementById('btn-theme-dark');
-            const isDark = screenLayoutState.themeMode === 'dark';
-            if (btnLight && btnDark) {
-                btnLight.className = !isDark
-                    ? 'py-2 px-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition'
-                    : 'py-2 px-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition';
-                btnDark.className = isDark
-                    ? 'py-2 px-2.5 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition'
-                    : 'py-2 px-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition';
-            }
-
-            // Update UI Slider Transparansi Kolom Kartu
-            const cardSlider = document.getElementById('card-opacity-slider');
-            const cardLbl = document.getElementById('card-opacity-value-label');
-            const cardPct = Math.round((screenLayoutState.cardOpacity ?? 1) * 100);
-            if (cardSlider) cardSlider.value = cardPct;
-            if (cardLbl) cardLbl.textContent = `${cardPct}%`;
-
-            // Update status tombol Notifikasi Android / iOS
-            const notifBtnLbl = document.getElementById('btn-enable-device-notif-label');
-            if (notifBtnLbl && 'Notification' in window) {
-                if (Notification.permission === 'granted') {
-                    notifBtnLbl.textContent = 'Notif HP Aktif ✓';
-                } else if (Notification.permission === 'denied') {
-                    notifBtnLbl.textContent = 'Notif Diblokir Browser';
-                }
-            }
-        }
-
-        function setThemeMode(theme) {
-            screenLayoutState.themeMode = theme === 'dark' ? 'dark' : 'light';
-            saveScreenLayoutSettings();
-            applyScreenLayout();
-            showToast(theme === 'dark' ? 'Mode Gelap diaktifkan' : 'Mode Terang diaktifkan');
-        }
-
-        function handleCardOpacityChange(val) {
-            const num = Math.max(25, Math.min(100, Number(val) || 100));
-            screenLayoutState.cardOpacity = num / 100;
-            saveScreenLayoutSettings();
-            applyScreenLayout();
-        }
-
-        // ==================== PWA MANIFEST, SERVICE WORKER & PUSH NOTIFIKASI ANDROID / iOS ====================
-        function initPwaAndServiceWorker() {
-            try {
-                const iconUrl = new URL('logo.png', window.location.href).href;
-                const manifestObj = {
-                    name: 'Kas & Inventaris Media Sunan Muria',
-                    short_name: 'Media Sunan Muria',
-                    description: 'Aplikasi Kas, Inventaris & Pengingat Kegiatan Media Sunan Muria',
-                    start_url: window.location.href,
-                    display: 'standalone',
-                    background_color: '#064e3b',
-                    theme_color: '#064e3b',
-                    icons: [
-                        { src: iconUrl, sizes: '192x192', type: 'image/png' },
-                        { src: iconUrl, sizes: '512x512', type: 'image/png' }
-                    ]
-                };
-                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-                const manifestUrl = URL.createObjectURL(manifestBlob);
-                const linkEl = document.getElementById('pwa-manifest-link');
-                if (linkEl) linkEl.href = manifestUrl;
-
-                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                    const swCode = `
-                        self.addEventListener('install', (e) => self.skipWaiting());
-                        self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-                        self.addEventListener('fetch', (e) => {});
-                        self.addEventListener('notificationclick', (e) => {
-                            e.notification.close();
-                            e.waitUntil(clients.openWindow('/'));
-                        });
-                    `;
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    const swUrl = URL.createObjectURL(swBlob);
-                    navigator.serviceWorker.register(swUrl).catch(() => {});
-                }
-            } catch (e) {}
-
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                deferredPwaPrompt = e;
-                const lbl = document.getElementById('btn-install-pwa-label');
-                if (lbl) lbl.textContent = 'Install Aplikasi Sekarang';
-            });
-        }
-
-        async function triggerPwaInstallPrompt() {
-            if (deferredPwaPrompt) {
-                deferredPwaPrompt.prompt();
-                const choice = await deferredPwaPrompt.userChoice;
-                deferredPwaPrompt = null;
-                if (choice && choice.outcome === 'accepted') {
-                    showToast('Aplikasi Media Sunan Muria berhasil di-install!');
-                }
-                return;
-            }
-            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-            if (isIos) {
-                alert('Cara Install di iPhone / iPad (iOS):
-1. Ketuk tombol Bagikan (Share / kotak panah ke atas) di Safari.
-2. Gulir ke bawah lalu pilih "Tambahkan ke Layar Utama" (Add to Home Screen).');
-            } else {
-                alert('Cara Install Aplikasi (PWA):
-• Di Android Chrome: Ketuk titik tiga (⋮) di pojok kanan atas browser -> pilih "Install Aplikasi" atau "Tambahkan ke Layar Utama".
-• Di PC Chrome/Edge: Klik ikon Install di bilah alamat URL.');
-            }
-        }
-
-        async function requestDevicePushNotifications() {
-            if (!('Notification' in window)) {
-                showToast('Browser ini belum mendukung notifikasi perangkat.');
-                return;
-            }
-            try {
-                const permission = await Notification.requestPermission();
-                updateScreenLayoutModalUI();
-                if (permission === 'granted') {
-                    sendSystemNotification(
-                        'Notifikasi Media Sunan Muria Aktif!',
-                        'Pengingat H-7 & H-3 kegiatan akan muncul di notifikasi HP/PC Anda.'
-                    );
-                    showToast('Izin notifikasi Android/iOS berhasil diaktifkan!');
-                } else {
-                    showToast('Izin notifikasi belum diizinkan. Aktifkan lewat pengaturan browser.');
-                }
-            } catch (e) {
-                showToast('Gagal meminta izin notifikasi.');
-            }
-        }
-
-        function sendSystemNotification(title, body) {
-            if (!('Notification' in window) || Notification.permission !== 'granted') return;
-            try {
-                if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-                    navigator.serviceWorker.ready.then(reg => {
-                        reg.showNotification(title, {
-                            body,
-                            icon: 'logo.png',
-                            badge: 'logo.png',
-                            vibrate: [200, 100, 200]
-                        });
-                    });
-                } else {
-                    new Notification(title, { body, icon: 'logo.png' });
-                }
-            } catch (e) {}
         }
 
         function setScreenLayoutMode(mode) {
@@ -3241,31 +2658,21 @@
 
             const btnKas = document.getElementById('btn-switch-app-kas');
             const btnInv = document.getElementById('btn-switch-app-inv');
-            const btnRem = document.getElementById('btn-switch-app-rem');
             const badgeKas = document.getElementById('badge-app-kas-active');
             const badgeInv = document.getElementById('badge-app-inv-active');
-            const badgeRem = document.getElementById('badge-app-rem-active');
-
-            const inactiveCls = 'w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-400 text-left flex items-center justify-between gap-3 transition';
-            btnKas.className = inactiveCls;
-            btnInv.className = inactiveCls;
-            if (btnRem) btnRem.className = inactiveCls;
-            badgeKas.classList.add('hidden');
-            badgeInv.classList.add('hidden');
-            if (badgeRem) badgeRem.classList.add('hidden');
 
             if (activeAppModule === 'kas') {
-                btnKas.className = 'w-full p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-left flex items-center justify-between gap-3 transition';
+                btnKas.className = 'w-full p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-left flex items-center justify-between gap-3 transition';
+                btnInv.className = 'w-full p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-500 hover:bg-sky-50/60 text-left flex items-center justify-between gap-3 transition';
                 badgeKas.classList.remove('hidden');
-            } else if (activeAppModule === 'inventory') {
-                btnInv.className = 'w-full p-3.5 rounded-2xl border-2 border-sky-600 bg-sky-50 hover:bg-sky-100 text-left flex items-center justify-between gap-3 transition';
+                badgeInv.classList.add('hidden');
+            } else {
+                btnInv.className = 'w-full p-4 rounded-2xl border-2 border-sky-600 bg-sky-50 hover:bg-sky-100 text-left flex items-center justify-between gap-3 transition';
+                btnKas.className = 'w-full p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-500 hover:bg-emerald-50/60 text-left flex items-center justify-between gap-3 transition';
                 badgeInv.classList.remove('hidden');
-            } else if (activeAppModule === 'reminder' && btnRem) {
-                btnRem.className = 'w-full p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 hover:bg-indigo-100 text-left flex items-center justify-between gap-3 transition';
-                if (badgeRem) badgeRem.classList.remove('hidden');
+                badgeKas.classList.add('hidden');
             }
 
-            updateFloppyBadge();
             document.getElementById('logo-switcher-modal').classList.add('is-open');
         }
 
@@ -3284,17 +2691,8 @@
 
             const kasSub = document.getElementById('kas-header-subpanel');
             const invSub = document.getElementById('inv-header-subpanel');
-            const remSub = document.getElementById('rem-header-subpanel');
             const kasContent = document.getElementById('kas-app-content');
             const invContent = document.getElementById('inv-app-content');
-            const remContent = document.getElementById('rem-app-content');
-
-            kasSub.classList.add('hidden');
-            kasContent.classList.add('hidden');
-            invSub.classList.add('hidden');
-            invContent.classList.add('hidden');
-            if (remSub) remSub.classList.add('hidden');
-            if (remContent) remContent.classList.add('hidden');
 
             if (targetApp === 'inventory') {
                 header.className = 'bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-800 transition-colors duration-300';
@@ -3303,23 +2701,13 @@
                 pillEl.className = 'cursor-pointer text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-700 text-sky-100 border border-sky-400/50';
                 subEl.innerHTML = 'Manajemen aset &amp; unit alat per divisi • <span class="underline decoration-amber-300/70 cursor-pointer" onclick="openLogoSwitcherModal()">Ketuk logo untuk ganti aplikasi</span>';
 
+                kasSub.classList.add('hidden');
+                kasContent.classList.add('hidden');
                 invSub.classList.remove('hidden');
                 invContent.classList.remove('hidden');
 
                 renderInventoryPage();
                 showToast('Beralih ke Aplikasi Pencatatan Inventaris');
-            } else if (targetApp === 'reminder') {
-                header.className = 'bg-indigo-950 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-indigo-800 transition-colors duration-300';
-                titleEl.textContent = 'Pengingat Kegiatan Media Sunan Muria';
-                pillEl.textContent = 'App Pengingat';
-                pillEl.className = 'cursor-pointer text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-700 text-indigo-100 border border-indigo-400/50';
-                subEl.innerHTML = 'Jadwal agenda &amp; pengingat otomatis H-7 / H-3 • <span class="underline decoration-amber-300/70 cursor-pointer" onclick="openLogoSwitcherModal()">Ketuk logo untuk ganti aplikasi</span>';
-
-                if (remSub) remSub.classList.remove('hidden');
-                if (remContent) remContent.classList.remove('hidden');
-
-                renderReminderPage();
-                showToast('Beralih ke Aplikasi Pengingat Kegiatan');
             } else {
                 header.className = 'bg-emerald-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-emerald-800 transition-colors duration-300';
                 titleEl.textContent = 'Kas Media Sunan Muria';
@@ -3327,6 +2715,8 @@
                 pillEl.className = 'cursor-pointer text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-emerald-100 border border-emerald-500/50';
                 subEl.innerHTML = 'Pencatatan kas online real-time, transfer antar-akun &amp; arsip bukti JPG • <span class="underline decoration-amber-300/70 cursor-pointer" onclick="openLogoSwitcherModal()">Ketuk logo untuk ganti aplikasi</span>';
 
+                invSub.classList.add('hidden');
+                invContent.classList.add('hidden');
                 kasSub.classList.remove('hidden');
                 kasContent.classList.remove('hidden');
 
@@ -3339,8 +2729,6 @@
         function handleHeaderPrintButtonClick() {
             if (activeAppModule === 'inventory') {
                 openInvExportModal();
-            } else if (activeAppModule === 'reminder') {
-                printRemindersDirectly();
             } else {
                 openExportReportModal();
             }
@@ -3492,7 +2880,6 @@
             const badge = document.getElementById('lock-status-badge');
             const addTxWrap = document.getElementById('main-add-tx-wrapper');
             const addInvWrap = document.getElementById('inv-add-unit-wrapper');
-            const addRemWrap = document.getElementById('rem-add-event-wrapper');
             const memoInput = document.getElementById('monthly-memo-input');
             const memoStatus = document.getElementById('memo-save-status');
             const deskBtn = document.getElementById('pencil-btn-desktop');
@@ -3507,7 +2894,6 @@
                 `;
                 if (addTxWrap) addTxWrap.classList.remove('hidden');
                 if (addInvWrap) addInvWrap.classList.remove('hidden');
-                if (addRemWrap) addRemWrap.classList.remove('hidden');
                 if (memoInput) memoInput.disabled = false;
                 if (memoStatus) memoStatus.classList.remove('hidden');
                 if (deskBtn) deskBtn.className = 'hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition';
@@ -3521,7 +2907,6 @@
                 `;
                 if (addTxWrap) addTxWrap.classList.add('hidden');
                 if (addInvWrap) addInvWrap.classList.add('hidden');
-                if (addRemWrap) addRemWrap.classList.add('hidden');
                 if (memoInput) memoInput.disabled = true;
                 if (memoStatus) memoStatus.classList.add('hidden');
                 if (deskBtn) deskBtn.className = 'hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm transition';
@@ -3537,7 +2922,6 @@
                 updateEditModeUI();
                 renderAll();
                 renderInventoryPage();
-                renderReminderPage();
                 showToast('Aplikasi dikunci kembali ke Mode Baca');
             } else {
                 openLoginModal();
@@ -3568,7 +2952,6 @@
                 updateEditModeUI();
                 renderAll();
                 renderInventoryPage();
-                renderReminderPage();
                 showToast(`Mode Edit dibuka (${foundUser.name})`);
             } else {
                 document.getElementById('login-error-msg').classList.remove('hidden');
@@ -5937,49 +5320,15 @@
             showToast(`Kondisi "${target.label}" dihapus.`);
         }
 
-        function isAdminUtamaLoggedIn() {
-            if (!isEditMode || !currentLoggedInUser) return false;
-            return currentLoggedInUser.id === 'usr_admin' ||
-                (currentLoggedInUser.name || '').trim().toLowerCase() === 'admin utama';
-        }
-
-        function requireAdminUtama() {
-            if (!requireEditMode()) return false;
-            if (!isAdminUtamaLoggedIn()) {
-                showToast('Akses ditolak! Hanya Admin Utama yang dapat mengelola username & password.');
-                return false;
-            }
-            return true;
-        }
-
         function renderUsersList() {
             const container = document.getElementById('users-list-container');
             if (!container) return;
             const users = appState.users || [];
-            const isAdmin = isAdminUtamaLoggedIn();
-
-            const adminNotice = document.getElementById('admin-only-users-notice');
-            const addForm = document.getElementById('add-user-admin-form');
-            if (adminNotice && addForm) {
-                if (isAdmin) {
-                    adminNotice.classList.add('hidden');
-                    addForm.classList.remove('hidden');
-                } else {
-                    adminNotice.classList.remove('hidden');
-                    addForm.classList.add('hidden');
-                }
-            }
 
             container.innerHTML = users.map(u => {
                 const isLastEditor = appState.lastEditedBy === u.name;
-                const isPrimaryAdmin = u.id === 'usr_admin';
-                const actionBtns = isAdmin
-                    ? `<div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="openEditUserModal('${u.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold">Edit</button>
-                        ${(!isPrimaryAdmin && users.length > 1)
-                            ? `<button type="button" onclick="deleteUserAccount('${u.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>`
-                            : ''}
-                       </div>`
+                const deleteBtn = (isEditMode && users.length > 1)
+                    ? `<button type="button" onclick="deleteUserAccount('${u.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>`
                     : ``;
 
                 return `
@@ -5987,64 +5336,19 @@
                         <div>
                             <div class="flex items-center gap-1.5">
                                 <span class="font-bold text-xs sm:text-sm text-slate-900">${escapeHTML(u.name)}</span>
-                                ${isPrimaryAdmin ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">Admin Utama</span>` : ''}
                                 ${isLastEditor ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Penyunting Terakhir</span>` : ''}
                             </div>
-                            <span class="text-[11px] font-mono-num text-slate-500">Password: <strong>${isAdmin ? escapeHTML(u.password) : '••••••'}</strong></span>
+                            <span class="text-[11px] font-mono-num text-slate-500">Password: <strong>${isEditMode ? escapeHTML(u.password) : '••••••'}</strong></span>
                         </div>
-                        ${actionBtns}
+                        ${deleteBtn}
                     </div>
                 `;
             }).join('');
         }
 
-        function openEditUserModal(userId) {
-            if (!requireAdminUtama()) return;
-            const u = (appState.users || []).find(x => x.id === userId);
-            if (!u) return;
-            document.getElementById('edit-user-id').value = u.id;
-            document.getElementById('edit-user-name-input').value = u.name;
-            document.getElementById('edit-user-pass-input').value = u.password;
-            document.getElementById('edit-user-modal').classList.add('is-open');
-        }
-
-        function closeEditUserModal() {
-            document.getElementById('edit-user-modal').classList.remove('is-open');
-        }
-
-        function handleEditUserSubmit(e) {
-            e.preventDefault();
-            if (!requireAdminUtama()) return;
-            const userId = document.getElementById('edit-user-id').value;
-            const newName = document.getElementById('edit-user-name-input').value.trim();
-            const newPass = document.getElementById('edit-user-pass-input').value.trim();
-            if (!newName || !newPass) return;
-
-            const duplicate = (appState.users || []).some(u => u.id !== userId && u.password === newPass);
-            if (duplicate) {
-                showToast('Password tersebut sudah dipakai user lain! Gunakan password unik.');
-                return;
-            }
-
-            const target = (appState.users || []).find(u => u.id === userId);
-            if (!target) return;
-            target.name = newName;
-            target.password = newPass;
-
-            if (currentLoggedInUser && currentLoggedInUser.id === userId) {
-                currentLoggedInUser = target;
-                updateEditModeUI();
-            }
-
-            savePersistedData(false, `Admin Utama memperbarui akun pengurus "${newName}"`);
-            closeEditUserModal();
-            renderUsersList();
-            showToast(`Akun "${newName}" berhasil diperbarui!`);
-        }
-
         function handleAddUserSubmit(e) {
             e.preventDefault();
-            if (!requireAdminUtama()) return;
+            if (!requireEditMode()) return;
             const name = document.getElementById('new-user-name').value.trim();
             const pass = document.getElementById('new-user-pass').value.trim();
             if (!name || !pass) return;
@@ -6063,24 +5367,20 @@
             document.getElementById('new-user-name').value = '';
             document.getElementById('new-user-pass').value = '';
 
-            savePersistedData(false, `Admin Utama menambahkan akun pengurus baru "${name}"`);
+            savePersistedData(false, `Menambahkan akun pengurus baru "${name}"`);
             renderUsersList();
             showToast(`Pengguna "${name}" berhasil ditambahkan!`);
         }
 
         function deleteUserAccount(userId) {
-            if (!requireAdminUtama()) return;
-            if (userId === 'usr_admin') {
-                showToast('Akun Admin Utama tidak dapat dihapus.');
-                return;
-            }
+            if (!requireEditMode()) return;
             if ((appState.users || []).length <= 1) {
                 showToast('Minimal harus tersisa 1 pengguna.');
                 return;
             }
             const target = appState.users.find(u => u.id === userId);
             appState.users = appState.users.filter(u => u.id !== userId);
-            savePersistedData(false, `Admin Utama menghapus akun pengurus "${target ? target.name : ''}"`);
+            savePersistedData(false, `Menghapus akun pengurus "${target ? target.name : ''}"`);
             renderUsersList();
             showToast('Pengguna dihapus.');
         }
@@ -6881,18 +6181,6 @@
                 invState.divisions.map(d => `<option value="${d.id}">${escapeHTML(d.name)}</option>`).join('');
             divSelect.value = prevDiv;
 
-            const locSelect = document.getElementById('inv-filter-location');
-            if (locSelect) {
-                const prevLoc = locSelect.value || 'all';
-                const allLocsSet = new Set([...(invState.locations || [])]);
-                items.forEach(it => {
-                    if (it.note && it.note.trim()) allLocsSet.add(it.note.trim());
-                });
-                locSelect.innerHTML = `<option value="all">Semua Tempat Penyimpanan</option>` +
-                    Array.from(allLocsSet).map(loc => `<option value="${escapeHTML(loc)}">${escapeHTML(loc)}</option>`).join('');
-                locSelect.value = prevLoc;
-            }
-
             const statusSelect = document.getElementById('inv-filter-status');
             const prevStatus = statusSelect.value || 'all';
             statusSelect.innerHTML = `<option value="all">Semua Kondisi</option>` +
@@ -6901,12 +6189,10 @@
 
             const qText = (document.getElementById('inv-search-input').value || '').trim().toLowerCase();
             const fDiv = divSelect.value;
-            const fLoc = locSelect ? locSelect.value : 'all';
             const fStatus = statusSelect.value;
 
             const filteredItems = items.filter(it => {
                 if (fDiv !== 'all' && it.divisionId !== fDiv) return false;
-                if (fLoc !== 'all' && (it.note || '').trim() !== fLoc) return false;
                 if (fStatus !== 'all' && it.status !== fStatus) return false;
                 if (qText) {
                     const hay = `${it.code} ${it.name} ${getDivisionName(it.divisionId)} ${it.pic} ${it.note}`.toLowerCase();
@@ -7672,477 +6958,8 @@
             }, 120);
         }
 
-        // ==================== 22. APLIKASI KETIGA: PENGINGAT KEGIATAN & NOTIFIKASI ====================
-        function getDaysUntilEvent(eventDateStr) {
-            if (!eventDateStr) return 9999;
-            const [y, m, d] = eventDateStr.split('-').map(Number);
-            const target = new Date(y, (m || 1) - 1, d || 1);
-            const now = new Date();
-            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            return Math.round((target - today) / (1000 * 60 * 60 * 24));
-        }
-
-        function getActiveAlertsForEvent(ev) {
-            const daysLeft = getDaysUntilEvent(ev.date);
-            if (daysLeft < 0) return [];
-            const rules = Array.isArray(ev.rules) ? ev.rules : [];
-            const triggered = [];
-
-            rules.forEach((rule, idx) => {
-                const threshold = Math.max(0, Number(rule.daysBefore) || 0);
-                // Muncul saat tepat H-X atau dalam rentang peringatan menuju hari H
-                if (daysLeft === threshold || (daysLeft <= threshold && daysLeft >= 0)) {
-                    triggered.push({
-                        alertKey: `${ev.id}_rule_${idx}_${daysLeft}`,
-                        eventId: ev.id,
-                        eventTitle: ev.title,
-                        eventDate: ev.date,
-                        pic: ev.pic || '',
-                        daysLeft,
-                        threshold,
-                        isExactDay: daysLeft === threshold,
-                        message: rule.message || `Persiapan kegiatan "${ev.title}"`
-                    });
-                }
-            });
-
-            if (daysLeft === 0 && triggered.length === 0) {
-                triggered.push({
-                    alertKey: `${ev.id}_hari_h`,
-                    eventId: ev.id,
-                    eventTitle: ev.title,
-                    eventDate: ev.date,
-                    pic: ev.pic || '',
-                    daysLeft: 0,
-                    threshold: 0,
-                    isExactDay: true,
-                    message: `Hari ini pelaksanaan kegiatan "${ev.title}"!`
-                });
-            }
-            return triggered;
-        }
-
-        function evaluateAndShowReminderPopups(forceShowAll = false) {
-            const stackEl = document.getElementById('reminder-popup-stack');
-            if (!stackEl) return;
-
-            const events = remState.events || [];
-            const activeAlerts = [];
-
-            events.forEach(ev => {
-                const alerts = getActiveAlertsForEvent(ev);
-                // Prioritaskan pengingat yang paling mendekati daysLeft
-                const exactOrNearest = alerts.filter(a => a.isExactDay);
-                const chosenList = exactOrNearest.length > 0 ? exactOrNearest : (alerts.length > 0 ? [alerts[0]] : []);
-                chosenList.forEach(al => {
-                    if (forceShowAll || !dismissedReminderPopupIds.has(al.alertKey)) {
-                        activeAlerts.push(al);
-                    }
-                });
-            });
-
-            if (activeAlerts.length === 0) {
-                stackEl.innerHTML = '';
-                return;
-            }
-
-            stackEl.innerHTML = activeAlerts.slice(0, 4).map(al => {
-                const hTag = al.daysLeft === 0 ? 'HARI INI (H-0)' : `H-${al.daysLeft}`;
-                const badgeBg = al.daysLeft <= 3 ? 'bg-rose-500 text-white' : 'bg-amber-400 text-slate-950';
-                return `
-                    <div class="reminder-toast-card bg-slate-900/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-2xl border-2 border-amber-400/70 space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping shrink-0"></span>
-                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${badgeBg}">${hTag}</span>
-                                <span class="text-[11px] font-mono-num text-slate-300">${formatIndoDate(al.eventDate)}</span>
-                            </div>
-                            <button type="button" onclick="dismissReminderPopup('${al.alertKey}')" title="Tutup pengingat ini" class="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200">
-                                <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                            </button>
-                        </div>
-                        <div>
-                            <h4 class="font-extrabold text-sm text-amber-300 leading-snug">${escapeHTML(al.eventTitle)}</h4>
-                            <p class="text-xs sm:text-sm font-bold text-white mt-1 bg-white/10 px-3 py-2 rounded-xl border border-white/10">
-                                🔔 ${escapeHTML(al.message)}
-                            </p>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 pt-0.5">
-                            <span class="text-[10px] text-slate-400 truncate">${al.pic ? 'PJ: ' + escapeHTML(al.pic) : 'Pengingat Media Sunan Muria'}</span>
-                            <button type="button" onclick="switchActiveApp('reminder')" class="text-[11px] font-extrabold text-cyan-300 hover:underline shrink-0">
-                                Buka Jadwal &rarr;
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // Kirim juga ke notifikasi sistem Android / iOS / PC (sekali per sesi per alert)
-            activeAlerts.forEach(al => {
-                if (!window.__sentSysNotifKeys) window.__sentSysNotifKeys = new Set();
-                if (!window.__sentSysNotifKeys.has(al.alertKey)) {
-                    window.__sentSysNotifKeys.add(al.alertKey);
-                    const hTag = al.daysLeft === 0 ? 'Hari Ini' : `H-${al.daysLeft}`;
-                    sendSystemNotification(`[${hTag}] ${al.eventTitle}`, al.message);
-                }
-            });
-        }
-
-        function dismissReminderPopup(alertKey) {
-            dismissedReminderPopupIds.add(alertKey);
-            evaluateAndShowReminderPopups(false);
-        }
-
-        function testReminderPopupsNow() {
-            dismissedReminderPopupIds.clear();
-            const events = remState.events || [];
-            if (events.length === 0) {
-                showToast('Belum ada kegiatan terdaftar untuk diingatkan.');
-                return;
-            }
-            evaluateAndShowReminderPopups(true);
-            const stackEl = document.getElementById('reminder-popup-stack');
-            if (!stackEl || !stackEl.innerHTML.trim()) {
-                const nearest = [...events].sort((a, b) => a.date.localeCompare(b.date))[0];
-                const dLeft = getDaysUntilEvent(nearest.date);
-                const firstRule = (nearest.rules && nearest.rules[0]) ? nearest.rules[0].message : 'Persiapkan kebutuhan acara!';
-                stackEl.innerHTML = `
-                    <div class="reminder-toast-card bg-slate-900/95 text-white rounded-2xl p-4 shadow-2xl border-2 border-cyan-400 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-400 text-slate-950">Pratinjau Pengingat (H-${Math.max(0, dLeft)})</span>
-                            <button type="button" onclick="document.getElementById('reminder-popup-stack').innerHTML=''" class="p-1 rounded-lg bg-white/10 text-white text-xs">&times;</button>
-                        </div>
-                        <h4 class="font-extrabold text-sm text-amber-300">${escapeHTML(nearest.title)}</h4>
-                        <p class="text-xs font-bold text-white bg-white/10 px-3 py-2 rounded-xl">🔔 ${escapeHTML(firstRule)}</p>
-                    </div>
-                `;
-            }
-            showToast('Notifikasi pengingat ditampilkan di pojok kanan atas!');
-        }
-
-        function renderReminderPage() {
-            const events = remState.events || [];
-            let totalCount = events.length;
-            let alertingCount = 0;
-            let upcomingCount = 0;
-            let pastCount = 0;
-
-            events.forEach(ev => {
-                const dLeft = getDaysUntilEvent(ev.date);
-                const alerts = getActiveAlertsForEvent(ev);
-                if (dLeft < 0) pastCount++;
-                else upcomingCount++;
-                if (alerts.length > 0) alertingCount++;
-            });
-
-            const hdrTotal = document.getElementById('rem-header-total-events');
-            if (hdrTotal) hdrTotal.textContent = `${upcomingCount} Kegiatan Aktif`;
-
-            const summaryGrid = document.getElementById('rem-summary-cards-grid');
-            if (summaryGrid) {
-                summaryGrid.innerHTML = `
-                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200">
-                        <span class="text-[11px] font-bold text-slate-500 uppercase">Total Agenda</span>
-                        <div class="font-mono-num font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">${totalCount}</div>
-                        <span class="text-[11px] text-slate-400">Semua kegiatan tersimpan</span>
-                    </div>
-                    <div class="bg-amber-50/80 rounded-3xl p-4 shadow-sm border border-amber-200">
-                        <span class="text-[11px] font-bold text-amber-800 uppercase">Sedang Diingatkan</span>
-                        <div class="font-mono-num font-extrabold text-2xl sm:text-3xl text-amber-700 mt-1">${alertingCount}</div>
-                        <span class="text-[11px] text-amber-800/80">Masuk rentang H-7 / H-3 / Hari H</span>
-                    </div>
-                    <div class="bg-emerald-50/70 rounded-3xl p-4 shadow-sm border border-emerald-200">
-                        <span class="text-[11px] font-bold text-emerald-800 uppercase">Akan Datang</span>
-                        <div class="font-mono-num font-extrabold text-2xl sm:text-3xl text-emerald-700 mt-1">${upcomingCount}</div>
-                        <span class="text-[11px] text-emerald-800/80">Belum melewati tanggal acara</span>
-                    </div>
-                    <div class="bg-slate-100/80 rounded-3xl p-4 shadow-sm border border-slate-300">
-                        <span class="text-[11px] font-bold text-slate-700 uppercase">Selesai / Lewat</span>
-                        <div class="font-mono-num font-extrabold text-2xl sm:text-3xl text-slate-700 mt-1">${pastCount}</div>
-                        <span class="text-[11px] text-slate-500">Arsip kegiatan sebelumnya</span>
-                    </div>
-                `;
-            }
-
-            const searchInput = document.getElementById('rem-search-input');
-            const filterSel = document.getElementById('rem-filter-status');
-            const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-            const fMode = filterSel ? filterSel.value : 'upcoming';
-
-            const filtered = events.filter(ev => {
-                const dLeft = getDaysUntilEvent(ev.date);
-                const alerts = getActiveAlertsForEvent(ev);
-                if (fMode === 'upcoming' && dLeft < 0) return false;
-                if (fMode === 'alerting' && alerts.length === 0) return false;
-                if (fMode === 'past' && dLeft >= 0) return false;
-                if (q) {
-                    const rulesText = (ev.rules || []).map(r => r.message).join(' ');
-                    const hay = `${ev.title} ${ev.pic || ''} ${ev.note || ''} ${rulesText}`.toLowerCase();
-                    if (!hay.includes(q)) return false;
-                }
-                return true;
-            }).sort((a, b) => a.date.localeCompare(b.date));
-
-            const badgeEl = document.getElementById('rem-list-count-badge');
-            if (badgeEl) badgeEl.textContent = `Menampilkan ${filtered.length} Kegiatan`;
-
-            const cardsContainer = document.getElementById('rem-cards-container');
-            if (!cardsContainer) return;
-
-            if (filtered.length === 0) {
-                cardsContainer.innerHTML = `
-                    <div class="bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-sm">
-                        <p class="text-sm font-bold text-slate-700">Belum ada kegiatan pengingat pada filter ini.</p>
-                        <p class="text-xs text-slate-500 mt-1">Aktifkan Mode Edit (ikon Pensil) lalu klik "Catat Kegiatan &amp; Pengingat Baru".</p>
-                    </div>
-                `;
-                return;
-            }
-
-            cardsContainer.innerHTML = filtered.map(ev => {
-                const dLeft = getDaysUntilEvent(ev.date);
-                const alerts = getActiveAlertsForEvent(ev);
-                const isAlerting = alerts.length > 0;
-                const isPast = dLeft < 0;
-
-                let topColor = '#4f46e5';
-                let countdownBadge = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-900 font-mono-num">H-${dLeft}</span>`;
-                if (isPast) {
-                    topColor = '#64748b';
-                    countdownBadge = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700">Sudah Lewat (${Math.abs(dLeft)} hari lalu)</span>`;
-                } else if (dLeft === 0) {
-                    topColor = '#e11d48';
-                    countdownBadge = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white animate-pulse">HARI INI (H-0)</span>`;
-                } else if (isAlerting) {
-                    topColor = '#d97706';
-                    countdownBadge = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950 font-mono-num">⚠️ H-${dLeft} (Masa Pengingat)</span>`;
-                }
-
-                const rulesHtml = (ev.rules || []).map(r => {
-                    const hit = dLeft >= 0 && dLeft <= Number(r.daysBefore);
-                    return `
-                        <div class="p-3 rounded-2xl border ${hit ? 'bg-amber-50/80 border-amber-300' : 'bg-slate-50 border-slate-200'} flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="px-2.5 py-1 rounded-xl font-mono-num text-xs font-extrabold ${hit ? 'bg-amber-400 text-slate-950' : 'bg-indigo-900 text-white'} shrink-0">
-                                    H-${Number(r.daysBefore) || 0}
-                                </span>
-                                <span class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHTML(r.message)}</span>
-                            </div>
-                            ${hit ? `<span class="text-[10px] font-extrabold text-amber-900 bg-white px-2 py-0.5 rounded-full border border-amber-300 shrink-0">Aktif</span>` : ''}
-                        </div>
-                    `;
-                }).join('');
-
-                const editBtns = isEditMode
-                    ? `<div class="flex items-center gap-1.5">
-                        <button type="button" onclick="openReminderModal('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Edit</button>
-                        <button type="button" onclick="confirmDeleteReminderEvent('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>
-                       </div>`
-                    : '';
-
-                return `
-                    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden border-t-4" style="border-top-color: ${topColor};">
-                        <div class="p-5 sm:p-6 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="space-y-1">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-xs font-mono-num font-extrabold text-indigo-800 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-200">
-                                        📅 ${formatIndoDate(ev.date)}
-                                    </span>
-                                    ${countdownBadge}
-                                    ${ev.pic ? `<span class="text-xs font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200">PJ: ${escapeHTML(ev.pic)}</span>` : ''}
-                                </div>
-                                <h3 class="font-extrabold text-lg sm:text-xl text-slate-900">${escapeHTML(ev.title)}</h3>
-                                ${ev.note ? `<p class="text-xs text-slate-600">${escapeHTML(ev.note)}</p>` : ''}
-                            </div>
-                            ${editBtns}
-                        </div>
-                        <div class="p-5 sm:p-6 space-y-2">
-                            <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block">Daftar Pengingat Kustom (${(ev.rules || []).length} Pengingat):</span>
-                            ${rulesHtml || `<p class="text-xs text-slate-400 italic">Tidak ada aturan pengingat kustom.</p>`}
-                        </div>
-                    </section>
-                `;
-            }).join('');
-        }
-
-        function addReminderRuleRow(daysBefore = 7, message = '') {
-            const listEl = document.getElementById('rem-rules-editor-list');
-            if (!listEl) return;
-            const row = document.createElement('div');
-            row.className = 'rem-rule-row grid grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-xl border border-slate-200';
-            row.innerHTML = `
-                <div class="col-span-4 sm:col-span-3 flex items-center gap-1">
-                    <span class="text-xs font-extrabold text-indigo-900">H-</span>
-                    <input type="number" min="0" max="365" value="${Number(daysBefore) >= 0 ? Number(daysBefore) : 7}" class="rem-rule-days w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-mono-num font-extrabold text-center">
-                </div>
-                <div class="col-span-7 sm:col-span-8">
-                    <input type="text" value="${escapeHTML(message)}" required placeholder="Teks pengingat (misal: Sudah buat pamflet?)" class="rem-rule-msg w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">
-                </div>
-                <div class="col-span-1 text-right">
-                    <button type="button" onclick="this.closest('.rem-rule-row').remove()" title="Hapus baris pengingat" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs">&times;</button>
-                </div>
-            `;
-            listEl.appendChild(row);
-        }
-
-        function openReminderModal(editId) {
-            if (!requireEditMode()) return;
-            const listEl = document.getElementById('rem-rules-editor-list');
-            listEl.innerHTML = '';
-
-            if (editId) {
-                const ev = (remState.events || []).find(x => x.id === editId);
-                if (!ev) return;
-                document.getElementById('reminder-modal-title').textContent = 'Edit Kegiatan & Pengingat';
-                document.getElementById('rem-submit-btn').textContent = 'Simpan Perubahan Kegiatan';
-                document.getElementById('rem-event-id').value = ev.id;
-                document.getElementById('rem-event-title').value = ev.title || '';
-                document.getElementById('rem-event-date').value = ev.date || getFutureDateStr(7);
-                document.getElementById('rem-event-pic').value = ev.pic || '';
-                document.getElementById('rem-event-note').value = ev.note || '';
-
-                if (Array.isArray(ev.rules) && ev.rules.length > 0) {
-                    ev.rules.forEach(r => addReminderRuleRow(r.daysBefore, r.message));
-                } else {
-                    addReminderRuleRow(7, 'Sudah buat pamflet?');
-                    addReminderRuleRow(3, 'Cek kesiapan alat & tim liputan!');
-                }
-            } else {
-                document.getElementById('reminder-modal-title').textContent = 'Catat Kegiatan & Pengingat Baru';
-                document.getElementById('rem-submit-btn').textContent = 'Simpan Kegiatan & Pengingat';
-                document.getElementById('rem-event-id').value = '';
-                document.getElementById('rem-event-title').value = '';
-                document.getElementById('rem-event-date').value = getFutureDateStr(7);
-                document.getElementById('rem-event-pic').value = '';
-                document.getElementById('rem-event-note').value = '';
-
-                // Default pengingat H-7 & H-3 yang bisa diedit bebas
-                addReminderRuleRow(7, 'Sudah buat pamflet?');
-                addReminderRuleRow(3, 'Cek peralatan & jadwal kru liputan!');
-            }
-
-            document.getElementById('reminder-modal').classList.add('is-open');
-        }
-
-        function closeReminderModal() {
-            document.getElementById('reminder-modal').classList.remove('is-open');
-        }
-
-        function handleReminderSubmit(e) {
-            e.preventDefault();
-            if (!requireEditMode()) return;
-
-            const editId = document.getElementById('rem-event-id').value;
-            const title = document.getElementById('rem-event-title').value.trim();
-            const date = document.getElementById('rem-event-date').value;
-            const pic = document.getElementById('rem-event-pic').value.trim();
-            const note = document.getElementById('rem-event-note').value.trim();
-
-            if (!title || !date) return;
-
-            const rules = [];
-            document.querySelectorAll('#rem-rules-editor-list .rem-rule-row').forEach(row => {
-                const daysVal = Math.max(0, parseInt(row.querySelector('.rem-rule-days').value, 10) || 0);
-                const msgVal = (row.querySelector('.rem-rule-msg').value || '').trim();
-                if (msgVal) {
-                    rules.push({ daysBefore: daysVal, message: msgVal });
-                }
-            });
-
-            if (!Array.isArray(remState.events)) remState.events = [];
-
-            const eventObj = {
-                id: editId || ('rem_' + Date.now()),
-                title,
-                date,
-                pic,
-                note,
-                rules: rules.sort((a, b) => b.daysBefore - a.daysBefore),
-                createdAt: Date.now()
-            };
-
-            if (editId) {
-                const idx = remState.events.findIndex(x => x.id === editId);
-                if (idx !== -1) remState.events[idx] = eventObj;
-            } else {
-                remState.events.push(eventObj);
-            }
-
-            dismissedReminderPopupIds.clear();
-            savePersistedData(false, `${editId ? 'Mengedit' : 'Menambah'} kegiatan pengingat: "${title}" (${formatIndoDate(date)})`);
-            closeReminderModal();
-            renderReminderPage();
-            evaluateAndShowReminderPopups(false);
-            showToast(editId ? 'Jadwal pengingat diperbarui!' : 'Kegiatan & pengingat berhasil disimpan!');
-        }
-
-        function confirmDeleteReminderEvent(eventId) {
-            if (!requireEditMode()) return;
-            const ev = (remState.events || []).find(x => x.id === eventId);
-            if (!ev) return;
-
-            document.getElementById('confirm-title').textContent = 'Hapus Kegiatan Pengingat?';
-            document.getElementById('confirm-message').textContent = `"${ev.title}" (${formatIndoDate(ev.date)}) akan dihapus permanen.`;
-
-            const yesBtn = document.getElementById('confirm-yes-btn');
-            yesBtn.onclick = () => {
-                remState.events = remState.events.filter(x => x.id !== eventId);
-                savePersistedData(false, `Menghapus kegiatan pengingat: "${ev.title}"`);
-                closeConfirmModal();
-                renderReminderPage();
-                evaluateAndShowReminderPopups(false);
-                showToast('Kegiatan pengingat dihapus.');
-            };
-            document.getElementById('confirm-modal').classList.add('is-open');
-        }
-
-        function printRemindersDirectly() {
-            const events = [...(remState.events || [])].sort((a, b) => a.date.localeCompare(b.date));
-            const sheet = document.getElementById('dedicated-print-sheet');
-            const rowsHtml = events.map((ev, idx) => {
-                const rulesStr = (ev.rules || []).map(r => `H-${r.daysBefore}: ${r.message}`).join(' | ');
-                return `
-                    <tr class="border-b border-slate-200 text-xs">
-                        <td class="py-2 px-2.5 font-mono-num">${idx + 1}</td>
-                        <td class="py-2 px-2.5 font-mono-num font-bold whitespace-nowrap">${formatIndoDate(ev.date)}</td>
-                        <td class="py-2 px-2.5 font-bold">${escapeHTML(ev.title)}</td>
-                        <td class="py-2 px-2.5">${escapeHTML(ev.pic || '-')}</td>
-                        <td class="py-2 px-2.5">${escapeHTML(rulesStr || '-')}</td>
-                    </tr>
-                `;
-            }).join('');
-
-            sheet.innerHTML = `
-                <div class="space-y-4">
-                    <div class="border-b-2 border-indigo-950 pb-3 flex items-center justify-between">
-                        <div>
-                            <h1 class="text-xl font-extrabold text-indigo-950">JADWAL & PENGINGAT KEGIATAN MEDIA SUNAN MURIA</h1>
-                            <p class="text-xs text-slate-600">Total Agenda Terdaftar: <strong>${events.length} Kegiatan</strong></p>
-                        </div>
-                        <span class="text-xs font-mono-num text-slate-500">Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}</span>
-                    </div>
-                    <table class="w-full text-left border-collapse border border-slate-300">
-                        <thead>
-                            <tr class="bg-indigo-950 text-white text-xs">
-                                <th class="py-2 px-2.5">No</th>
-                                <th class="py-2 px-2.5">Tanggal</th>
-                                <th class="py-2 px-2.5">Nama Kegiatan</th>
-                                <th class="py-2 px-2.5">Penanggung Jawab</th>
-                                <th class="py-2 px-2.5">Pengingat Kustom</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${rowsHtml || `<tr><td colspan="5" class="p-4 text-center text-xs text-slate-500">Belum ada kegiatan terdaftar.</td></tr>`}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-            setTimeout(() => { window.print(); }, 120);
-        }
-
-        // ==================== 23. INISIALISASI SAAT HALAMAN DIMUAT ====================
+        // ==================== 22. INISIALISASI SAAT HALAMAN DIMUAT ====================
         window.addEventListener('DOMContentLoaded', async () => {
-            initPwaAndServiceWorker();
             await loadPersistedData();
             applyScreenLayout();
             updateFloppyBadge();
@@ -8150,8 +6967,6 @@
             updateEditModeUI();
             refreshAllAfterDataSync();
             initFirebaseCloudSync();
-            // Periksa pengingat kegiatan berkala setiap 60 detik
-            setInterval(() => evaluateAndShowReminderPopups(false), 60000);
         });
     </script>
 </body>
