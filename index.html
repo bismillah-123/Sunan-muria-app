@@ -152,6 +152,15 @@
         .app-card-subsurface {
             background-color: rgba(248, 250, 252, calc(var(--card-alpha) * 0.92)) !important;
         }
+        /* Kotak isi di dalam kartu akun/gabungan ikut transparan */
+        .app-card-inner {
+            background-color: rgba(255, 255, 255, calc(var(--card-alpha) * 0.85)) !important;
+        }
+        body.dark-mode .app-card-inner {
+            background-color: rgba(30, 41, 59, calc(var(--card-alpha) * 0.85)) !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
         /* Mode Gelap / Dark Mode (Poin 8) */
         body.dark-mode {
             background-color: #090d16 !important;
@@ -745,7 +754,7 @@
                                     <h3 class="font-extrabold text-lg sm:text-xl text-slate-900">Transaksi Campuran (Semua Akun)</h3>
                                 </div>
                             </div>
-                            <div class="bg-white px-4 py-2 rounded-2xl border border-slate-200 self-start sm:self-auto">
+                            <div class="bg-white app-card-inner px-4 py-2 rounded-2xl border border-slate-200 self-start sm:self-auto">
                                 <span class="text-[11px] font-semibold text-slate-400 block">Jumlah Transaksi Terjadi</span>
                                 <span id="combined-tx-count" class="font-extrabold text-sm sm:text-base text-slate-800">0 Transaksi</span>
                             </div>
@@ -1503,6 +1512,19 @@
                     </div>
                 </div>
 
+                <div class="space-y-2.5 pt-2 border-t border-slate-200">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold text-slate-800 uppercase">3. Transparansi Kartu Ini</label>
+                        <span id="card-style-opacity-label" class="font-mono-num text-xs font-extrabold text-emerald-800">Ikut Global</span>
+                    </div>
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800">
+                        <input type="checkbox" id="card-style-opacity-follow" checked onchange="handleCardStyleOpacityFollow(this.checked)" class="accent-emerald-700">
+                        <span>Ikuti pengaturan transparansi global</span>
+                    </label>
+                    <input type="range" id="card-style-opacity-slider" min="25" max="100" step="5" value="100" oninput="handleCardStyleOpacityInput(this.value)" onchange="handleCardStyleOpacityCommit(this.value)" class="w-full accent-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed">
+                    <p class="text-[11px] text-slate-500">Hilangkan centang untuk mengatur transparansi khusus kartu ini (25&ndash;100%). Berlaku di semua akun &amp; perangkat. Header app tidak ikut transparan.</p>
+                </div>
+
                 <div class="flex justify-end pt-1">
                     <button type="button" onclick="closeCardStyleModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">Selesai</button>
                 </div>
@@ -1706,35 +1728,39 @@
             <div class="p-5 overflow-y-auto space-y-6">
                 <!-- Pemberitahuan Jika Masih Mode Baca -->
                 <div id="settings-readonly-notice" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-center justify-between gap-2">
-                    <span>Beberapa pengaturan terkunci di <strong>Mode Baca</strong> (kecuali Ukuran Layar &amp; Foto Latar yang bebas diatur).</span>
+                    <span>Beberapa pengaturan admin terkunci di <strong>Mode Baca</strong> (kecuali Foto Latar yang bebas diatur). Pengaturan Pengunjung selalu bebas.</span>
                     <button type="button" onclick="closeSettingsModal(); openLoginModal();" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold shrink-0">
                         Login Edit
                     </button>
                 </div>
 
-                <!-- PENGATURAN TAMPILAN TEMA (GELAP/TERANG), TRANSPARANSI KARTU, PWA & NOTIF HP (POIN 7 & 8) -->
+                <!-- TAB PEMISAH: PENGATURAN PENGUNJUNG vs ADMIN/PENGEDIT -->
+                <div class="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200 sticky top-0 z-10">
+                    <button type="button" id="settings-tab-visitor" onclick="showSettingsTab('visitor')" class="flex-1 px-3 py-2.5 rounded-xl text-xs font-extrabold transition">
+                        &#128100; Pengaturan Pengunjung
+                    </button>
+                    <button type="button" id="settings-tab-admin" onclick="showSettingsTab('admin')" class="flex-1 px-3 py-2.5 rounded-xl text-xs font-extrabold transition">
+                        &#128272; Pengaturan Admin / Pengedit
+                    </button>
+                </div>
+
+                <!-- ===== GRUP PENGATURAN PENGUNJUNG (tersimpan di perangkat masing-masing) ===== -->
+                <div id="settings-group-visitor" class="space-y-6">
+                    <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-[11px] text-sky-900">
+                        Pengaturan di tab ini <strong>hanya berlaku di perangkat ini</strong> dan tidak memengaruhi pengunjung lain. Bisa diubah siapa saja tanpa login.
+                    </div>
+                    <!-- PENGATURAN TAMPILAN TEMA (GELAP/TERANG), TRANSPARANSI KARTU, PWA & NOTIF HP (POIN 7 & 8) -->
                 <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-indigo-500/40 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan, Aplikasi PWA &amp; Notifikasi HP</span>
-                            <h4 class="text-sm font-extrabold text-white mt-0.5">Mode Gelap/Terang, Transparansi Kartu &amp; Notifikasi</h4>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Khusus Perangkat Ini</span>
+                            <h4 class="text-sm font-extrabold text-white mt-0.5">Mode Gelap/Terang &amp; Notifikasi HP</h4>
                         </div>
                         <!-- Tombol Mode Gelap / Terang -->
                         <button type="button" onclick="toggleDarkMode()" id="btn-toggle-dark-mode" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
                             <span id="dark-mode-btn-icon">🌙</span>
                             <span id="dark-mode-btn-label">Mode Gelap</span>
                         </button>
-                    </div>
-
-                    <!-- Slider Transparansi Semua Kolom Kartu (Poin 7) -->
-                    <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-700 space-y-1.5">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-200">Transparansi Semua Kolom Kartu (Kas, Inv &amp; Pengingat):</span>
-                            <span id="card-opacity-value-label" class="font-mono-num font-extrabold text-cyan-300">100%</span>
-                        </div>
-                        <input type="range" id="card-opacity-slider" min="25" max="100" value="100" oninput="handleCardOpacityChange(this.value)" onchange="commitCardOpacityChange(this.value)" class="w-full accent-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed">
-                        <p class="text-[10px] text-slate-400">Geser ke kiri agar background foto terlihat menembus di balik kartu-kartu data. Header di setiap app tidak ikut transparan.</p>
-                        <p id="card-opacity-shared-note" class="text-[10px] font-bold text-cyan-300">Pengaturan ini dibagikan ke semua akun &amp; perangkat. Hanya yang login Mode Edit yang bisa mengubahnya.</p>
                     </div>
 
                     <!-- Tombol Aktifkan Notifikasi Android / iOS & Instal PWA (Poin 5 & 8) -->
@@ -1757,7 +1783,7 @@
                 <!-- 0. MENU UKURAN LAYAR PC & FOTO RANDOM LATAR -->
                 <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-slate-700 space-y-4">
                     <div>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan Layar PC (Bebas Diatur Kapan Saja)</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan Layar PC (Hanya di Perangkat Ini)</span>
                         <h4 class="text-sm font-extrabold text-white mt-0.5">Mode Lebar, Sedang &amp; Setengah Layar PC</h4>
                     </div>
 
@@ -1788,7 +1814,42 @@
                         </div>
                     </div>
 
-                    <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-700 space-y-3">
+                    </div>
+                </div>
+
+                <!-- ===== GRUP PENGATURAN ADMIN / PENGEDIT (dibagikan ke semua perangkat) ===== -->
+                <div id="settings-group-admin" class="hidden space-y-6">
+                    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900">
+                        Pengaturan di tab ini <strong>dibagikan ke semua akun &amp; perangkat</strong> (tersimpan di Cloud). Sebagian besar hanya bisa diubah setelah login Mode Edit.
+                    </div>
+
+                    <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-indigo-500/40 space-y-3">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan Bersama</span>
+                            <h4 class="text-sm font-extrabold text-white mt-0.5">Transparansi Kartu</h4>
+                            <p class="text-[10px] text-slate-300 mt-0.5">Untuk transparansi khusus satu kartu (BSI Santri, BSI, Bendahara, dst.), buka tombol Warna &amp; Logo pada kartunya.</p>
+                        </div>
+                        <!-- Slider Transparansi Semua Kolom Kartu (Poin 7) -->
+                    <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-700 space-y-1.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-200">Transparansi Semua Kolom Kartu (Kas, Inv &amp; Pengingat):</span>
+                            <span id="card-opacity-value-label" class="font-mono-num font-extrabold text-cyan-300">100%</span>
+                        </div>
+                        <input type="range" id="card-opacity-slider" min="25" max="100" value="100" oninput="handleCardOpacityChange(this.value)" onchange="commitCardOpacityChange(this.value)" class="w-full accent-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <p class="text-[10px] text-slate-400">Geser ke kiri agar background foto terlihat menembus di balik kartu-kartu data. Header di setiap app tidak ikut transparan.</p>
+                        <p id="card-opacity-shared-note" class="text-[10px] font-bold text-cyan-300">Pengaturan ini dibagikan ke semua akun &amp; perangkat. Hanya yang login Mode Edit yang bisa mengubahnya.</p>
+                    </div>
+
+                    
+                    </div>
+
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-slate-700 space-y-3">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan Bersama</span>
+                            <h4 class="text-sm font-extrabold text-white mt-0.5">Foto Latar &amp; Kejelasannya</h4>
+                            <p class="text-[10px] text-slate-300 mt-0.5">Foto yang diunggah tampil di semua perangkat (pada Mode Sedang &amp; Setengah Layar).</p>
+                        </div>
+                        <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-700 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
                                 <span class="text-xs font-extrabold text-white block">Foto Random Ruang Kosong (Mode Sedang &amp; Setengah Layar)</span>
@@ -1816,9 +1877,9 @@
                             <input type="range" id="bg-opacity-slider" min="0" max="100" value="35" oninput="handleBgOpacityChange(this.value)" class="w-full accent-amber-400">
                         </div>
                     </div>
-                </div>
+                    </div>
 
-                <!-- PENGATURAN KHUSUS APLIKASI INVENTARIS: TEMPAT BARANG, PENANGGUNG JAWAB & KONDISI UNIT -->
+                    <!-- PENGATURAN KHUSUS APLIKASI INVENTARIS: TEMPAT BARANG, PENANGGUNG JAWAB & KONDISI UNIT -->
                 <div class="bg-sky-50/70 p-4 rounded-2xl border-2 border-sky-200 space-y-4">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 block">Pengaturan Aplikasi Inventaris</span>
@@ -2031,6 +2092,7 @@
                     <h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">6. Daftar Tempat Kas Aktif</h4>
                     <div id="settings-accounts-list" class="space-y-2"></div>
                 </div>
+                </div>
             </div>
         </div>
     </div>
@@ -2151,6 +2213,7 @@
                     <div class="sm:col-span-5">
                         <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Kegiatan / Mulai *</label>
                         <input type="date" id="rem-event-date" required onchange="updateReminderRepeatUI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                        <p id="rem-event-date-weton" class="text-[11px] font-bold text-amber-700 mt-1"></p>
                     </div>
                 </div>
 
@@ -2167,6 +2230,7 @@
                         <option value="none">Sekali saja (tidak berulang)</option>
                         <option value="date">Berulang tiap tanggal yang sama (pilih bulan &amp; tahun)</option>
                         <option value="weekly">Berulang tiap hari dalam seminggu (misal setiap Senin)</option>
+                        <option value="weton">Berulang tiap weton Jawa (misal Jumat Legi / Jumat Wage)</option>
                     </select>
 
                     <!-- Mode: tiap tanggal -->
@@ -2214,10 +2278,24 @@
                         <p class="text-[11px] text-amber-900">Pengingat aktif pada hari-hari yang dipilih, mulai dari Tanggal Kegiatan di atas.</p>
                     </div>
 
+                    <!-- Mode: tiap weton Jawa (hari + pasaran) -->
+                    <div id="rem-repeat-weton-box" class="hidden space-y-2.5">
+                        <span class="text-[11px] font-extrabold text-amber-950 uppercase block">Weton yang Ditandai</span>
+                        <div class="flex flex-wrap gap-1.5" id="rem-weton-presets"></div>
+                        <div id="rem-weton-rows" class="space-y-2"></div>
+                        <button type="button" onclick="addWetonRow(); updateWetonPreview();" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold">
+                            + Tambah Weton Lain
+                        </button>
+                        <p class="text-[11px] text-amber-900">
+                            Pilih <strong>Hari</strong> dan <strong>Pasaran</strong>. Contoh <strong>Jumat + Legi</strong> muncul tiap 35 hari. Pilih <strong>Semua hari</strong> untuk menandai tiap pasaran saja (tiap 5 hari). Boleh menambah beberapa weton sekaligus (mis. Jumat Legi dan Jumat Wage); acara muncul bila salah satunya cocok.
+                        </p>
+                        <div id="rem-weton-preview" class="text-[11px] font-bold text-amber-950 bg-white/70 border border-amber-200 rounded-lg px-2.5 py-1.5"></div>
+                    </div>
+
                     <!-- Batas akhir (opsional) untuk semua jenis pengulangan -->
                     <div id="rem-repeat-end-box" class="hidden space-y-1">
                         <label class="block text-[11px] font-extrabold text-amber-950 uppercase">Berhenti berulang setelah tanggal (opsional)</label>
-                        <input type="date" id="rem-repeat-end" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <input type="date" id="rem-repeat-end" onchange="updateWetonPreview()" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
                 </div>
 
@@ -3662,6 +3740,7 @@
                 titleEl.textContent = `Warna & Logo — ${acc.name}`;
                 colorPicker.value = acc.themeColor || (acc.type === 'bank' ? '#0284c7' : '#059669');
             }
+            updateCardStyleOpacityUI(targetId);
             updateCardStylePreview();
             document.getElementById('card-style-modal').classList.add('is-open');
         }
@@ -4715,7 +4794,12 @@
             const themeColor = appState.combinedThemeColor || '#1e293b';
 
             const cardEl = document.getElementById('combined-section-card');
-            if (cardEl) cardEl.style.borderTopColor = themeColor;
+            if (cardEl) {
+                cardEl.style.borderTopColor = themeColor;
+                const ov = getCardOpacityOverride('combined');
+                if (ov === null) cardEl.style.removeProperty('--card-alpha');
+                else cardEl.style.setProperty('--card-alpha', String(ov / 100));
+            }
 
             const iconBox = document.getElementById('combined-icon-box');
             if (iconBox) {
@@ -4731,7 +4815,7 @@
             document.getElementById('combined-tx-count').textContent = `${report.monthTransactions.length} Transaksi`;
 
             document.getElementById('combined-summary-grid').innerHTML = `
-                <div class="bg-white p-3 rounded-2xl border border-slate-200">
+                <div class="bg-white app-card-inner p-3 rounded-2xl border border-slate-200">
                     <span class="text-[11px] font-semibold text-slate-400 block">Total Kas Gabungan</span>
                     <span class="font-extrabold text-sm sm:text-base text-slate-800 font-mono-num">${formatRupiah(report.totalEndBalance)}</span>
                 </div>
@@ -4769,6 +4853,85 @@
             document.getElementById('combined-tx-body').innerHTML = renderTransactionListHTML(filtered, 'combined');
         }
 
+        // Transparansi khusus per kartu (null = ikut pengaturan global)
+        function getCardAlphaStyle(raw) {
+            if (raw === null || raw === undefined || raw === '') return '';
+            const n = Number(raw);
+            if (!Number.isFinite(n)) return '';
+            return ` --card-alpha: ${Math.max(25, Math.min(100, n)) / 100};`;
+        }
+
+        function getCardOpacityOverride(targetId) {
+            let raw;
+            if (targetId === 'combined') raw = appState.combinedCardOpacity;
+            else {
+                const acc = (appState.accounts || []).find(a => a.id === targetId);
+                raw = acc ? acc.cardOpacity : null;
+            }
+            if (raw === null || raw === undefined || raw === '') return null;
+            const n = Number(raw);
+            return Number.isFinite(n) ? Math.max(25, Math.min(100, n)) : null;
+        }
+
+        function setCardOpacityOverride(targetId, value) {
+            if (targetId === 'combined') {
+                appState.combinedCardOpacity = value;
+            } else {
+                const acc = (appState.accounts || []).find(a => a.id === targetId);
+                if (acc) acc.cardOpacity = value;
+            }
+        }
+
+        function applyCardOpacityLive(targetId) {
+            const ov = getCardOpacityOverride(targetId);
+            const el = targetId === 'combined'
+                ? document.getElementById('combined-section-card')
+                : document.querySelector(`[data-acc-card="${targetId}"]`);
+            if (!el) return;
+            if (ov === null) el.style.removeProperty('--card-alpha');
+            else el.style.setProperty('--card-alpha', String(ov / 100));
+        }
+
+        function updateCardStyleOpacityUI(targetId) {
+            const follow = document.getElementById('card-style-opacity-follow');
+            const slider = document.getElementById('card-style-opacity-slider');
+            const label = document.getElementById('card-style-opacity-label');
+            if (!follow || !slider || !label) return;
+            const ov = getCardOpacityOverride(targetId);
+            follow.checked = (ov === null);
+            slider.disabled = (ov === null);
+            slider.value = ov === null ? getSharedCardOpacity() : ov;
+            label.textContent = ov === null ? `Ikut Global (${getSharedCardOpacity()}%)` : `${ov}%`;
+        }
+
+        function handleCardStyleOpacityFollow(checked) {
+            if (!requireEditMode()) { updateCardStyleOpacityUI(document.getElementById('style-target-id').value); return; }
+            const targetId = document.getElementById('style-target-id').value;
+            setCardOpacityOverride(targetId, checked ? null : getSharedCardOpacity());
+            savePersistedData(false, checked ? 'Transparansi kartu kembali ikut global' : 'Mengatur transparansi khusus kartu');
+            updateCardStyleOpacityUI(targetId);
+            applyCardOpacityLive(targetId);
+        }
+
+        function handleCardStyleOpacityInput(val) {
+            if (!isEditMode) return;
+            const targetId = document.getElementById('style-target-id').value;
+            const v = Math.max(25, Math.min(100, Math.round(Number(val) || 100)));
+            setCardOpacityOverride(targetId, v);
+            const label = document.getElementById('card-style-opacity-label');
+            if (label) label.textContent = `${v}%`;
+            applyCardOpacityLive(targetId);
+        }
+
+        function handleCardStyleOpacityCommit(val) {
+            if (!requireEditMode()) return;
+            const targetId = document.getElementById('style-target-id').value;
+            const v = Math.max(25, Math.min(100, Math.round(Number(val) || 100)));
+            setCardOpacityOverride(targetId, v);
+            savePersistedData(false, `Mengubah transparansi kartu menjadi ${v}% (berlaku untuk semua perangkat)`);
+            showToast(`Transparansi kartu ${v}% disimpan untuk semua perangkat`);
+        }
+
         function renderAccountsSections(report) {
             const container = document.getElementById('accounts-sections-container');
 
@@ -4798,7 +4961,7 @@
                     : `px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 shrink-0 transition`;
 
                 return `
-                    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden border-t-4" style="border-top-color: ${themeColor};">
+                    <section data-acc-card="${acc.id}" class="bg-white app-card-surface rounded-3xl shadow-sm border border-slate-200 overflow-hidden border-t-4" style="border-top-color: ${themeColor};${getCardAlphaStyle(acc.cardOpacity)}">
                         <div class="p-5 sm:p-6 bg-slate-50 app-card-subsurface border-b border-slate-200 space-y-4">
                             <!-- Perubahan 2: Baris atas hanya memuat Nama Akun & Kotak Jumlah Transaksi di kanan -->
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -4812,7 +4975,7 @@
                                     </div>
                                 </div>
 
-                                <div class="bg-white px-4 py-2 rounded-2xl border border-slate-200 self-start sm:self-auto">
+                                <div class="bg-white app-card-inner px-4 py-2 rounded-2xl border border-slate-200 self-start sm:self-auto">
                                     <span class="text-[11px] font-semibold text-slate-400 block">Jumlah Transaksi</span>
                                     <span class="font-extrabold text-sm sm:text-base text-slate-800">${accTransactions.length} Transaksi</span>
                                 </div>
@@ -4820,7 +4983,7 @@
 
                             <!-- Perubahan 2: Saldo Akhir Bulan Ini dipindahkan ke grid 4 kolom bersebelahan dengan Saldo Awal, Masuk & Keluar -->
                             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-                                <div class="bg-white p-3 rounded-2xl border border-slate-200">
+                                <div class="bg-white app-card-inner p-3 rounded-2xl border border-slate-200">
                                     <span class="text-[11px] font-semibold text-slate-400 block">Saldo Awal Bulan</span>
                                     <span class="font-extrabold text-sm sm:text-base text-slate-800 font-mono-num">${formatRupiah(acc.opening)}</span>
                                 </div>
@@ -4838,7 +5001,7 @@
                                     </div>
                                     <button type="button" onclick="openCategoryInfoModal('${acc.id}', 'out')" title="Rincian pengeluaran ${escapeHTML(acc.name)}" class="w-6 h-6 rounded-full border-2 border-rose-600 text-rose-700 hover:bg-rose-600 hover:text-white flex items-center justify-center text-xs font-serif font-extrabold transition shrink-0">i</button>
                                 </div>
-                                <div class="bg-white p-3 rounded-2xl border-2 border-slate-200 shadow-xs">
+                                <div class="bg-white app-card-inner p-3 rounded-2xl border-2 border-slate-200 shadow-xs">
                                     <span class="text-[11px] font-bold text-slate-500 block">Saldo Akhir Bulan Ini</span>
                                     <span class="font-extrabold text-sm sm:text-base font-mono-num" style="color: ${themeColor};">${formatRupiah(acc.closing)}</span>
                                 </div>
@@ -5612,9 +5775,6 @@
 
         // ==================== 18. MODAL PENGATURAN LENGKAP (IKON RODA GIGI) ====================
         function openSettingsModal() {
-            const notice = document.getElementById('settings-readonly-notice');
-            if (isEditMode) notice.classList.add('hidden');
-            else notice.classList.remove('hidden');
 
             document.getElementById('setting-chart-enabled').checked = appState.chartEnabled !== false;
             document.getElementById('setting-json-folder-name').value = appState.jsonFolderName || 'json';
@@ -5628,7 +5788,28 @@
             renderInvSettingsManagers();
             renderUsersList();
             renderSettingsAccountsList();
+            showSettingsTab(isEditMode ? 'admin' : 'visitor');
             document.getElementById('settings-modal').classList.add('is-open');
+        }
+
+        // Pemisah pengaturan: 'visitor' (per perangkat) dan 'admin' (dibagikan ke semua)
+        function showSettingsTab(tab) {
+            const isAdminTab = (tab === 'admin');
+            const gv = document.getElementById('settings-group-visitor');
+            const ga = document.getElementById('settings-group-admin');
+            if (gv) gv.classList.toggle('hidden', isAdminTab);
+            if (ga) ga.classList.toggle('hidden', !isAdminTab);
+            const activeCls = ['bg-emerald-800', 'text-white', 'shadow'];
+            const idleCls = ['text-slate-600', 'hover:bg-white'];
+            [['visitor', 'settings-tab-visitor'], ['admin', 'settings-tab-admin']].forEach(([name, id]) => {
+                const b = document.getElementById(id);
+                if (!b) return;
+                const on = (name === tab);
+                activeCls.forEach(c => b.classList.toggle(c, on));
+                idleCls.forEach(c => b.classList.toggle(c, !on));
+            });
+            const notice = document.getElementById('settings-readonly-notice');
+            if (notice) notice.classList.toggle('hidden', !(isAdminTab && !isEditMode));
         }
 
         function closeSettingsModal() {
@@ -7579,6 +7760,40 @@
         ];
         let remLastRepeatType = 'none';
 
+        // ---------- Weton Jawa (pasaran 5 harian: Legi, Pahing, Pon, Wage, Kliwon) ----------
+        // Titik acuan: 1 Januari 1970 = Kamis Wage. Siklus pasaran 5 hari berjalan tetap, tidak terpengaruh bulan/tahun.
+        const REM_PASARAN = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
+        const REM_WETON_PRESETS = [
+            { day: 5, pasaran: 0 }, { day: 5, pasaran: 3 }, { day: 5, pasaran: 2 },
+            { day: 5, pasaran: 1 }, { day: 5, pasaran: 4 }, { day: 2, pasaran: 4 }
+        ];
+
+        function remDayNumber(d) {
+            return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+        }
+
+        function remPasaranIndex(d) {
+            return (((remDayNumber(d) + 3) % 5) + 5) % 5;
+        }
+
+        function remWetonLabel(input) {
+            const d = (typeof input === 'string') ? remParseYMD(input) : input;
+            if (!d) return '';
+            return `${REM_WEEKDAY_NAMES[d.getDay()]} ${REM_PASARAN[remPasaranIndex(d)]}`;
+        }
+
+        function remWetonComboLabel(w) {
+            const dayTxt = w.day === -1 ? '' : REM_WEEKDAY_NAMES[w.day];
+            const pasTxt = w.pasaran === -1 ? '' : REM_PASARAN[w.pasaran];
+            return `${dayTxt} ${pasTxt}`.trim();
+        }
+
+        function remWetonMatches(d, wetons) {
+            const wd = d.getDay();
+            const pi = remPasaranIndex(d);
+            return wetons.some(w => (w.day === -1 || w.day === wd) && (w.pasaran === -1 || w.pasaran === pi));
+        }
+
         function remToArray(x) {
             if (Array.isArray(x)) return x;
             if (x && typeof x === 'object') return Object.values(x); // Firebase kadang mengubah array menjadi objek
@@ -7616,7 +7831,7 @@
 
         function remNormalizeRepeat(ev) {
             const r = (ev && ev.repeat && typeof ev.repeat === 'object') ? ev.repeat : {};
-            const type = (r.type === 'date' || r.type === 'weekly') ? r.type : 'none';
+            const type = (r.type === 'date' || r.type === 'weekly' || r.type === 'weton') ? r.type : 'none';
             return {
                 type,
                 monthsMode: r.monthsMode === 'all' ? 'all' : 'specific',
@@ -7624,6 +7839,11 @@
                 yearsMode: r.yearsMode === 'specific' ? 'specific' : 'every',
                 yearsText: r.yearsText || '',
                 weekdays: remToArray(r.weekdays).map(Number).filter(d => d >= 0 && d <= 6),
+                wetons: remToArray(r.wetons)
+                    .map(w => ({ day: Number(w && w.day), pasaran: Number(w && w.pasaran) }))
+                    .filter(w => Number.isInteger(w.day) && w.day >= -1 && w.day <= 6
+                        && Number.isInteger(w.pasaran) && w.pasaran >= -1 && w.pasaran <= 4
+                        && !(w.day === -1 && w.pasaran === -1)),
                 endDate: r.endDate || ''
             };
         }
@@ -7646,6 +7866,12 @@
                 for (let i = 0; i < 7; i++) {
                     const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
                     if (rep.weekdays.includes(d.getDay())) { found = d; break; }
+                }
+            } else if (rep.type === 'weton') {
+                if (rep.wetons.length === 0) return null;
+                for (let i = 0; i < 35; i++) {
+                    const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
+                    if (remWetonMatches(d, rep.wetons)) { found = d; break; }
                 }
             } else {
                 const day = start.getDate();
@@ -7689,7 +7915,7 @@
         function isRuleTriggered(info, rule) {
             if (info.finished) return false;
             const n = Number(rule.daysBefore);
-            return info.rep.type === 'weekly' ? info.diff === n : info.diff <= n;
+            return (info.rep.type === 'weekly' || info.rep.type === 'weton') ? info.diff === n : info.diff <= n;
         }
 
         function describeReminderRepeat(ev) {
@@ -7697,6 +7923,11 @@
             if (rep.type === 'weekly') {
                 const names = REM_WEEKDAY_ORDER.filter(d => rep.weekdays.includes(d)).map(d => REM_WEEKDAY_NAMES[d]);
                 let t = names.length === 7 ? 'Setiap hari' : 'Setiap ' + names.join(', ');
+                if (rep.endDate) t += ` • sampai ${formatIndoDate(rep.endDate)}`;
+                return t;
+            }
+            if (rep.type === 'weton') {
+                let t = 'Tiap ' + rep.wetons.map(remWetonComboLabel).join(' / ');
                 if (rep.endDate) t += ` • sampai ${formatIndoDate(rep.endDate)}`;
                 return t;
             }
@@ -7719,7 +7950,7 @@
             if (info.finished) return [];
             const rules = Array.isArray(ev.rules) && ev.rules.length > 0
                 ? ev.rules
-                : (info.rep.type === 'weekly' ? REM_WEEKLY_DEFAULT_RULES : [{ daysBefore: 7, message: 'Sudah buat pamflet?' }, { daysBefore: 3, message: 'Persiapkan peralatan!' }]);
+                : ((info.rep.type === 'weekly' || info.rep.type === 'weton') ? REM_WEEKLY_DEFAULT_RULES : [{ daysBefore: 7, message: 'Sudah buat pamflet?' }, { daysBefore: 3, message: 'Persiapkan peralatan!' }]);
 
             // Urutkan dari hari terkecil ke terbesar agar aturan paling dekat/spesifik tertangkap
             const sortedRules = [...rules].sort((a, b) => Number(a.daysBefore) - Number(b.daysBefore));
@@ -7783,7 +8014,7 @@
                 if (fStatus === 'past' && diff >= 0) return false;
                 if (q) {
                     const rulesStr = (ev.rules || []).map(r => r.message).join(' ');
-                    const hay = `${ev.title} ${ev.description || ''} ${rulesStr} ${formatIndoDate(getReminderInfo(ev).nextDate || ev.date)} ${describeReminderRepeat(ev)}`.toLowerCase();
+                    const hay = `${ev.title} ${ev.description || ''} ${rulesStr} ${formatIndoDate(getReminderInfo(ev).nextDate || ev.date)} ${remWetonLabel(getReminderInfo(ev).nextDate || ev.date)} ${describeReminderRepeat(ev)}`.toLowerCase();
                     if (!hay.includes(q)) return false;
                 }
                 return true;
@@ -7847,7 +8078,7 @@
                     <div class="bg-white app-card-surface rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 border-t-4 flex flex-col justify-between gap-3" style="border-top-color: ${topBorderColor};">
                         <div class="space-y-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-xl bg-indigo-950 text-amber-300">${formatIndoDate(info.nextDate || ev.date)}</span>
+                                <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-xl bg-indigo-950 text-amber-300">${remWetonLabel(info.nextDate || ev.date)}, ${formatIndoDate(info.nextDate || ev.date)}</span>
                                 ${statusBadge}
                             </div>
                             <h4 class="font-extrabold text-base text-slate-900 leading-snug">${escapeHTML(ev.title)}</h4>
@@ -7948,6 +8179,9 @@
             document.querySelectorAll('.rem-repeat-weekday-chk').forEach(c => { c.checked = rep.weekdays.includes(Number(c.value)); });
             document.getElementById('rem-repeat-years-text').value = rep.yearsText;
             document.getElementById('rem-repeat-end').value = rep.endDate;
+            buildWetonPresets();
+            const wRows = document.getElementById('rem-weton-rows');
+            if (wRows) { wRows.innerHTML = ''; rep.wetons.forEach(w => addWetonRow(w.day, w.pasaran)); }
             remLastRepeatType = rep.type; // supaya membuka form edit tidak memicu penyesuaian otomatis
             updateReminderRepeatUI();
         }
@@ -7979,10 +8213,14 @@
             const endBox = document.getElementById('rem-repeat-end-box');
             dateBox.classList.toggle('hidden', type !== 'date');
             weeklyBox.classList.toggle('hidden', type !== 'weekly');
+            const wetonBox = document.getElementById('rem-repeat-weton-box');
+            if (wetonBox) wetonBox.classList.toggle('hidden', type !== 'weton');
             endBox.classList.toggle('hidden', type === 'none');
 
             const startDate = remParseYMD(document.getElementById('rem-event-date').value);
             document.getElementById('rem-repeat-day-label').textContent = startDate ? String(startDate.getDate()) : '-';
+            const wetonInfoEl = document.getElementById('rem-event-date-weton');
+            if (wetonInfoEl) wetonInfoEl.textContent = startDate ? 'Weton tanggal ini: ' + remWetonLabel(startDate) : '';
 
             const monthsMode = (document.querySelector('input[name="rem-repeat-months-mode"]:checked') || {}).value || 'specific';
             const yearsMode = (document.querySelector('input[name="rem-repeat-years-mode"]:checked') || {}).value || 'every';
@@ -7993,13 +8231,15 @@
 
             // Penyesuaian otomatis hanya saat jenis pengulangan baru saja diganti
             if (type !== remLastRepeatType) {
+                if (type === 'weton' && document.querySelectorAll('#rem-weton-rows .rem-weton-row').length === 0) addWetonRow();
                 if (type === 'date' && monthsMode === 'specific' && startDate && !Array.from(monthChecks).some(c => c.checked)) {
                     monthChecks.forEach(c => { c.checked = (Number(c.value) === startDate.getMonth() + 1); });
                 }
                 const rows = remReadRuleRows();
-                if (type === 'weekly' && remRulesEqual(rows, REM_DEFAULT_RULES)) {
+                const periodic = (type === 'weekly' || type === 'weton');
+                if (periodic && remRulesEqual(rows, REM_DEFAULT_RULES)) {
                     remSetRuleRows(REM_WEEKLY_DEFAULT_RULES);
-                } else if (type !== 'weekly' && remRulesEqual(rows, REM_WEEKLY_DEFAULT_RULES)) {
+                } else if (!periodic && remRulesEqual(rows, REM_WEEKLY_DEFAULT_RULES)) {
                     remSetRuleRows(REM_DEFAULT_RULES);
                 }
                 remLastRepeatType = type;
@@ -8007,10 +8247,90 @@
 
             const hint = document.getElementById('rem-rule-hint');
             if (hint) {
-                hint.innerHTML = type === 'weekly'
-                    ? 'Untuk jadwal mingguan, isi <strong>0</strong> agar notifikasi muncul tepat pada hari yang dipilih, atau <strong>1</strong> untuk sehari sebelumnya (H-1).'
+                hint.innerHTML = (type === 'weekly' || type === 'weton')
+                    ? 'Untuk jadwal mingguan / weton, isi <strong>0</strong> agar notifikasi muncul tepat pada hari yang dipilih, atau <strong>1</strong> untuk sehari sebelumnya (H-1).'
                     : 'Isi <strong>7</strong> untuk H-7 (kurang 7 hari), <strong>3</strong> untuk H-3, atau <strong>0</strong> untuk tepat hari H.';
             }
+            updateWetonPreview();
+        }
+
+        // ---------- Baris weton (hari + pasaran) ----------
+        function buildWetonPresets() {
+            const box = document.getElementById('rem-weton-presets');
+            if (!box || box.dataset.built) return;
+            box.innerHTML = REM_WETON_PRESETS.map(w => `
+                <button type="button" onclick="addWetonRow(${w.day}, ${w.pasaran}, true); updateWetonPreview();" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[11px] font-bold text-slate-800">
+                    + ${remWetonComboLabel(w)}
+                </button>`).join('');
+            box.dataset.built = '1';
+        }
+
+        function addWetonRow(day, pasaran, skipDuplicate) {
+            const list = document.getElementById('rem-weton-rows');
+            if (!list) return;
+            if (day === undefined) {
+                const sd = remParseYMD(document.getElementById('rem-event-date').value);
+                day = sd ? sd.getDay() : 5;
+                pasaran = sd ? remPasaranIndex(sd) : 0;
+            }
+            if (skipDuplicate) {
+                const dup = Array.from(list.querySelectorAll('.rem-weton-row')).some(r =>
+                    Number(r.querySelector('.rem-weton-day').value) === day && Number(r.querySelector('.rem-weton-pasaran').value) === pasaran);
+                if (dup) return;
+            }
+            const dayOpts = [`<option value="-1">Semua hari</option>`]
+                .concat(REM_WEEKDAY_ORDER.map(d => `<option value="${d}">${REM_WEEKDAY_NAMES[d]}</option>`)).join('');
+            const pasOpts = [`<option value="-1">Semua pasaran</option>`]
+                .concat(REM_PASARAN.map((p, i) => `<option value="${i}">${p}</option>`)).join('');
+            const row = document.createElement('div');
+            row.className = 'rem-weton-row grid grid-cols-12 gap-2 items-center bg-white p-2 rounded-xl border border-amber-300';
+            row.innerHTML = `
+                <div class="col-span-5"><select onchange="updateWetonPreview()" class="rem-weton-day w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900">${dayOpts}</select></div>
+                <div class="col-span-5"><select onchange="updateWetonPreview()" class="rem-weton-pasaran w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900">${pasOpts}</select></div>
+                <div class="col-span-2 text-right"><button type="button" onclick="this.closest('.rem-weton-row').remove(); updateWetonPreview();" title="Hapus weton ini" class="text-rose-600 hover:text-rose-800 font-extrabold text-base leading-none">&times;</button></div>
+            `;
+            row.querySelector('.rem-weton-day').value = String(day);
+            row.querySelector('.rem-weton-pasaran').value = String(pasaran);
+            list.appendChild(row);
+        }
+
+        function readWetonRows() {
+            const seen = new Set();
+            const out = [];
+            document.querySelectorAll('#rem-weton-rows .rem-weton-row').forEach(row => {
+                const w = {
+                    day: Number(row.querySelector('.rem-weton-day').value),
+                    pasaran: Number(row.querySelector('.rem-weton-pasaran').value)
+                };
+                const key = `${w.day}_${w.pasaran}`;
+                if (!seen.has(key)) { seen.add(key); out.push(w); }
+            });
+            return out;
+        }
+
+        // Pratinjau 3 jadwal terdekat supaya mudah dicocokkan dengan kalender Jawa
+        function updateWetonPreview() {
+            const el = document.getElementById('rem-weton-preview');
+            const typeEl = document.getElementById('rem-repeat-type');
+            if (!el || !typeEl || typeEl.value !== 'weton') return;
+            const wetons = readWetonRows();
+            if (wetons.length === 0) { el.textContent = 'Tambahkan minimal 1 weton.'; return; }
+            if (wetons.some(w => w.day === -1 && w.pasaran === -1)) {
+                el.textContent = 'Satu baris tidak boleh "Semua hari" dan "Semua pasaran" sekaligus.';
+                return;
+            }
+            const start = remParseYMD(document.getElementById('rem-event-date').value);
+            const today = new Date(); today.setHours(0, 0, 0, 0);
+            const from = (start && start.getTime() > today.getTime()) ? start : today;
+            const endStr = document.getElementById('rem-repeat-end').value;
+            const end = endStr ? remParseYMD(endStr) : null;
+            const hits = [];
+            for (let i = 0; i < 400 && hits.length < 3; i++) {
+                const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
+                if (end && d.getTime() > end.getTime()) break;
+                if (remWetonMatches(d, wetons)) hits.push(`${remWetonLabel(d)}, ${formatIndoDate(remToYMD(d))}`);
+            }
+            el.textContent = hits.length ? 'Jadwal terdekat: ' + hits.join('  •  ') : 'Tidak ada jadwal pada rentang ini.';
         }
 
         // Baca & validasi form pengulangan -> { repeat } atau { error }
@@ -8028,6 +8348,15 @@
                 const weekdays = Array.from(document.querySelectorAll('.rem-repeat-weekday-chk:checked')).map(c => Number(c.value));
                 if (weekdays.length === 0) return { error: 'Pilih minimal 1 hari untuk pengulangan mingguan.' };
                 return { repeat: { type: 'weekly', weekdays, endDate } };
+            }
+
+            if (type === 'weton') {
+                const wetons = readWetonRows();
+                if (wetons.length === 0) return { error: 'Tambahkan minimal 1 weton (hari + pasaran).' };
+                if (wetons.some(w => w.day === -1 && w.pasaran === -1)) {
+                    return { error: 'Satu weton tidak boleh "Semua hari" sekaligus "Semua pasaran". Pilih salah satunya.' };
+                }
+                return { repeat: { type: 'weton', wetons, endDate } };
             }
 
             const monthsMode = (document.querySelector('input[name="rem-repeat-months-mode"]:checked') || {}).value || 'specific';
@@ -8185,7 +8514,7 @@
                             "${escapeHTML(topRule.message)}"
                         </div>
                         <div class="mt-2 flex items-center justify-between text-[11px] text-slate-300">
-                            <span>Tanggal: <strong class="font-mono-num text-white">${formatIndoDate(nextDate || ev.date)}</strong></span>
+                            <span>Tanggal: <strong class="font-mono-num text-white">${remWetonLabel(nextDate || ev.date)}, ${formatIndoDate(nextDate || ev.date)}</strong></span>
                             <button type="button" onclick="switchActiveApp('reminder'); dismissReminderPopup('${popupKey}');" class="text-cyan-300 hover:underline font-bold">
                                 Buka Pengingat &rarr;
                             </button>
@@ -8212,7 +8541,7 @@
                         : `Pengingat H-${diff}: ${ev.title}`;
                     try {
                         showSystemNotification(title, {
-                            body: `${topRule.message} (${formatIndoDate(nextDate || ev.date)})`,
+                            body: `${topRule.message} (${remWetonLabel(nextDate || ev.date)}, ${formatIndoDate(nextDate || ev.date)})`,
                             icon: 'logo.png',
                             tag: popupKey
                         }).catch(err => console.error('Notifikasi gagal:', err));
