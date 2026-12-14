@@ -356,16 +356,16 @@
                     <div class="flex items-start sm:items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
                             <!-- LOGO KLIKABLE -> POPUP LOGO + SWITCH 2 APLIKASI -->
-                            <button type="button" onclick="openLogoSwitcherModal()" id="header-logo-container" title="Klik untuk Pop-up Logo & Ganti Aplikasi (Kas / Inventaris)" class="w-12 h-12 rounded-2xl bg-amber-400/20 hover:bg-amber-400/35 active:scale-95 border border-amber-300/50 flex items-center justify-center text-amber-300 shrink-0 overflow-hidden transition shadow-sm ring-2 ring-transparent hover:ring-amber-300/60">
+                            <div id="header-logo-container" class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center text-amber-300 shrink-0 overflow-hidden shadow-sm ring-2 ring-transparent">
                                 <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 7v13h16V7l-8-5z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 20v-6h6v6"/>
                                 </svg>
-                            </button>
+                            </div>
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h1 id="header-main-title" onclick="openLogoSwitcherModal()" class="font-extrabold text-xl sm:text-2xl tracking-tight text-white cursor-pointer hover:text-amber-200 transition">Kas Media Sunan Muria</h1>
-                                    <span id="active-app-pill" onclick="openLogoSwitcherModal()" title="Klik untuk pindah aplikasi" class="cursor-pointer text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-emerald-100 border border-emerald-500/50">
+                                    <h1 id="header-main-title" class="font-extrabold text-xl sm:text-2xl tracking-tight text-white">Kas Media Sunan Muria</h1>
+                                    <span id="active-app-pill" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-emerald-100 border border-emerald-500/50">
                                         App Kas
                                     </span>
                                     <span id="lock-status-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-amber-400/40 flex items-center gap-1">
@@ -379,7 +379,7 @@
                                     </span>
                                 </div>
                                 <p id="header-main-subtitle" class="text-xs sm:text-sm text-emerald-200 mt-0.5">
-                                    Pencatatan kas online real-time, transfer antar-akun &amp; arsip bukti JPG • <span class="underline decoration-amber-300/70 cursor-pointer" onclick="openLogoSwitcherModal()">-</span>
+                                    Pencatatan kas online real-time, transfer antar-akun &amp; arsip bukti JPG
                                 </p>
                             </div>
                         </div>
@@ -1046,106 +1046,6 @@
                 <button type="button" onclick="closeEditHistoryModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
                     Tutup
                 </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL POP-UP LOGO & SWITCH 2 APLIKASI (KAS / INVENTARIS) ==================== -->
-    <div id="logo-switcher-modal" class="modal-overlay" onclick="if(event.target === this) closeLogoSwitcherModal()">
-        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden text-center">
-            <div class="p-6 bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 text-white relative">
-                <button type="button" onclick="closeLogoSwitcherModal()" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white">
-                    <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-
-                <!-- Foto / Logo Pop-up Besar -->
-                <div id="popup-big-logo-box" class="w-28 h-28 mx-auto rounded-3xl bg-amber-400/20 border-2 border-amber-300/60 flex items-center justify-center text-amber-300 overflow-hidden shadow-lg mb-3">
-                    <svg class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 7v13h16V7l-8-5z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 20v-6h6v6"/>
-                    </svg>
-                </div>
-                <h3 class="font-extrabold text-xl tracking-tight text-white">Media Sunan Muria</h3>
-                <p class="text-xs text-emerald-200 mt-1">Pilih modul aplikasi yang ingin Anda buka</p>
-            </div>
-
-            <div class="p-5 space-y-3 bg-slate-50 max-h-[68vh] overflow-y-auto">
-                <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block">Switch Aplikasi</span>
-
-                <!-- Tombol Switch 1: Aplikasi Pencatatan Kas -->
-                <button type="button" onclick="switchActiveApp('kas')" id="btn-switch-app-kas" class="w-full p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-left flex items-center justify-between gap-3 transition">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-emerald-800 text-amber-300 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-extrabold text-sm text-slate-900">Aplikasi Pencatatan Kas</h4>
-                            <p class="text-[11px] text-slate-600">Arus kas, Rekening BSI, Bendahara &amp; grafik saldo</p>
-                        </div>
-                    </div>
-                    <span id="badge-app-kas-active" class="px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold shrink-0">Aktif</span>
-                </button>
-
-                <!-- Tombol Switch 2: Aplikasi Pencatatan Inventaris -->
-                <button type="button" onclick="switchActiveApp('inventory')" id="btn-switch-app-inv" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-500 hover:bg-sky-50/60 text-left flex items-center justify-between gap-3 transition">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-slate-900 text-cyan-300 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-extrabold text-sm text-slate-900">Aplikasi Pencatatan Inventaris</h4>
-                            <p class="text-[11px] text-slate-600">Data unit alat per divisi &amp; tempat penyimpanan</p>
-                        </div>
-                    </div>
-                    <span id="badge-app-inv-active" class="hidden px-2.5 py-1 rounded-full bg-sky-700 text-white text-[10px] font-extrabold shrink-0">Aktif</span>
-                </button>
-
-                <!-- Tombol Switch 3: Aplikasi Pengingat Kegiatan -->
-                <button type="button" onclick="switchActiveApp('reminder')" id="btn-switch-app-rem" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/60 text-left flex items-center justify-between gap-3 transition">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-indigo-900 text-amber-300 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                        </div>
-                        <div>
-                            <h4 class="font-extrabold text-sm text-slate-900">Aplikasi Pengingat Kegiatan</h4>
-                            <p class="text-[11px] text-slate-600">Jadwal kegiatan &amp; pop-up pengingat H-7 / H-3</p>
-                        </div>
-                    </div>
-                    <span id="badge-app-rem-active" class="hidden px-2.5 py-1 rounded-full bg-indigo-700 text-white text-[10px] font-extrabold shrink-0">Aktif</span>
-                </button>
-
-                <!-- Poin 2: Tombol Disket, Sync & Pengaturan di bawah menu Switch App -->
-                <div class="pt-3 border-t border-slate-200">
-                    <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-2">Utilitas Sistem &amp; Pengaturan</span>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="closeLogoSwitcherModal(); handleFloppySaveClick();" class="p-2.5 rounded-2xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-400 flex flex-col items-center justify-center gap-1 text-slate-800 shadow-xs transition">
-                            <div class="flex items-center gap-1">
-                                <svg class="w-4 h-4 text-amber-600 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
-                                    <polyline points="17 21 17 13 7 13 7 21"/>
-                                    <polyline points="7 3 7 8 15 8"/>
-                                </svg>
-                                <span id="floppy-next-badge" class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono-num text-[10px]">#1</span>
-                            </div>
-                            <span class="text-[11px] font-extrabold">Simpan JSON</span>
-                        </button>
-
-                        <button type="button" onclick="closeLogoSwitcherModal(); handleAutoLoadClick();" class="p-2.5 rounded-2xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 flex flex-col items-center justify-center gap-1 text-slate-800 shadow-xs transition">
-                            <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                            </svg>
-                            <span class="text-[11px] font-extrabold">Sync Cloud</span>
-                        </button>
-
-                        <button type="button" onclick="closeLogoSwitcherModal(); openSettingsModal();" class="p-2.5 rounded-2xl bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-400 flex flex-col items-center justify-center gap-1 text-slate-800 shadow-xs transition">
-                            <svg class="w-4 h-4 text-sky-600 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                            <span class="text-[11px] font-extrabold">Pengaturan</span>
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
@@ -2072,6 +1972,24 @@
                                 <span>Pilih Lokasi Folder Utama (PC)</span>
                             </button>
                         </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="handleFloppySaveClick()" class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                            <svg class="w-4 h-4 text-amber-600 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            <span id="floppy-next-badge" class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono-num text-[10px]">#1</span>
+                            <span>Simpan JSON</span>
+                        </button>
+                        <button type="button" onclick="handleAutoLoadClick()" class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 hover:border-emerald-400 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                            <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            <span>Sync Cloud</span>
+                        </button>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-600">
@@ -3222,58 +3140,9 @@
             showToast('Semua foto latar dihapus permanen');
         }
 
-        // ==================== 6. POP-UP LOGO & SWITCH APLIKASI (KAS <-> INVENTARIS) ====================
-        function openLogoSwitcherModal() {
-            const bigBox = document.getElementById('popup-big-logo-box');
-            if (bigBox) {
-                if (appState.customLogo) {
-                    bigBox.innerHTML = `<img src="${appState.customLogo}" alt="Logo Media Sunan Muria" class="w-full h-full object-cover">`;
-                } else {
-                    bigBox.innerHTML = `
-                        <svg class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 7v13h16V7l-8-5z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20v-6h6v6"/>
-                        </svg>`;
-                }
-            }
-
-            const btnKas = document.getElementById('btn-switch-app-kas');
-            const btnInv = document.getElementById('btn-switch-app-inv');
-            const btnRem = document.getElementById('btn-switch-app-rem');
-            const badgeKas = document.getElementById('badge-app-kas-active');
-            const badgeInv = document.getElementById('badge-app-inv-active');
-            const badgeRem = document.getElementById('badge-app-rem-active');
-
-            const inactiveCls = 'w-full p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-400 text-left flex items-center justify-between gap-3 transition';
-            btnKas.className = inactiveCls;
-            btnInv.className = inactiveCls;
-            if (btnRem) btnRem.className = inactiveCls;
-            badgeKas.classList.add('hidden');
-            badgeInv.classList.add('hidden');
-            if (badgeRem) badgeRem.classList.add('hidden');
-
-            if (activeAppModule === 'kas') {
-                btnKas.className = 'w-full p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-left flex items-center justify-between gap-3 transition';
-                badgeKas.classList.remove('hidden');
-            } else if (activeAppModule === 'inventory') {
-                btnInv.className = 'w-full p-3.5 rounded-2xl border-2 border-sky-600 bg-sky-50 hover:bg-sky-100 text-left flex items-center justify-between gap-3 transition';
-                badgeInv.classList.remove('hidden');
-            } else if (activeAppModule === 'reminder' && btnRem) {
-                btnRem.className = 'w-full p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 hover:bg-indigo-100 text-left flex items-center justify-between gap-3 transition';
-                if (badgeRem) badgeRem.classList.remove('hidden');
-            }
-
-            updateFloppyBadge();
-            document.getElementById('logo-switcher-modal').classList.add('is-open');
-        }
-
-        function closeLogoSwitcherModal() {
-            document.getElementById('logo-switcher-modal').classList.remove('is-open');
-        }
-
+        // ==================== 6. SWITCH APLIKASI (KAS <-> INVENTARIS <-> PENGINGAT) ====================
         function switchActiveApp(targetApp) {
             activeAppModule = targetApp;
-            closeLogoSwitcherModal();
 
             const header = document.getElementById('main-app-header');
             const titleEl = document.getElementById('header-main-title');
@@ -3298,8 +3167,8 @@
                 header.className = 'bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-800 transition-colors duration-300';
                 titleEl.textContent = 'Inventaris Media Sunan Muria';
                 pillEl.textContent = 'App Inventaris';
-                pillEl.className = 'cursor-pointer text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-700 text-sky-100 border border-sky-400/50';
-                subEl.innerHTML = 'Manajemen aset &amp; unit alat per divisi • <span class="underline decoration-amber-300/70 cursor-pointer" onclick="openLogoSwitcherModal()">Ketuk logo untuk ganti aplikasi</span>';
+                pillEl.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-700 text-sky-100 border border-sky-400/50';
+                subEl.innerHTML = 'Manajemen aset &amp; unit alat per divisi';
 
                 invSub.classList.remove('hidden');
                 invContent.classList.remove('hidden');
@@ -3309,8 +3178,8 @@
                 header.className = 'bg-indigo-950 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-indigo-800 transition-colors duration-300';
                 titleEl.textContent = 'Pengingat Kegiatan Media Sunan Muria';
                 pillEl.textContent = 'App Pengingat';
-                pillEl.className = 'cursor-pointer text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-700 text-indigo-100 border border-indigo-400/50';
-                subEl.innerHTML = 'Agenda kegiatan &amp; notifikasi peringatan H-7 / H-3 • <span class="underline decoration-amber-300/70 cursor-pointer" onclick="openLogoSwitcherModal()">Ketuk logo untuk ganti aplikasi</span>';
+                pillEl.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-700 text-indigo-100 border border-indigo-400/50';
+                subEl.innerHTML = 'Agenda kegiatan &amp; notifikasi peringatan H-7 / H-3';
 
                 if (remSub) remSub.classList.remove('hidden');
                 if (remContent) remContent.classList.remove('hidden');
@@ -3320,8 +3189,8 @@
                 header.className = 'bg-emerald-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-emerald-800 transition-colors duration-300';
                 titleEl.textContent = 'Kas Media Sunan Muria';
                 pillEl.textContent = 'App Kas';
-                pillEl.className = 'cursor-pointer text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-emerald-100 border border-emerald-500/50';
-                subEl.innerHTML = 'Pencatatan kas online real-time, transfer antar-akun &amp; arsip bukti JPG • <span class="underline decoration-amber-300/70 cursor-pointer" onclick="openLogoSwitcherModal()">Ketuk logo untuk ganti aplikasi</span>';
+                pillEl.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-emerald-100 border border-emerald-500/50';
+                subEl.innerHTML = 'Pencatatan kas online real-time, transfer antar-akun &amp; arsip bukti JPG';
 
                 kasSub.classList.remove('hidden');
                 kasContent.classList.remove('hidden');
@@ -5163,12 +5032,12 @@
                         <td class="py-3.5 px-4 text-xs sm:text-sm font-semibold text-slate-600 whitespace-nowrap font-mono-num">${formatIndoDate(t.date)}</td>
                         <td class="py-3.5 px-4 whitespace-nowrap">${badgeHtml}</td>
                         <td class="py-3.5 px-4">
-                            <div class="font-semibold text-sm text-slate-900">${escapeHTML(t.description)}</div>
-                            <div class="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-1.5">
+                            <div class="text-xs text-slate-500 mb-0.5 flex flex-wrap items-center gap-1.5">
                                 <span class="bg-slate-100 px-2 py-0.5 rounded-md font-medium">${escapeHTML(t.category || 'Umum')}</span>
                                 <span>&bull;</span>
                                 <span class="font-semibold text-slate-700">${escapeHTML(accountLabel)}</span>
                             </div>
+                            <div class="font-semibold text-sm text-slate-900">${escapeHTML(t.description)}</div>
                         </td>
                         <td class="py-3.5 px-4 text-right font-extrabold text-sm sm:text-base whitespace-nowrap font-mono-num ${amountColor}">${amountDisplay}</td>
                         <td class="py-3.5 px-4 text-center whitespace-nowrap">${receiptBtn}</td>
@@ -5229,8 +5098,8 @@
                             <span class="font-extrabold text-base font-mono-num ${amountColor}">${amountDisplay}</span>
                         </div>
                         <div>
+                            <div class="text-xs text-slate-500 mb-0.5">${escapeHTML(t.category || 'Umum')} &bull; <strong>${escapeHTML(accountLabel)}</strong></div>
                             <div class="font-semibold text-sm text-slate-900">${escapeHTML(t.description)}</div>
-                            <div class="text-xs text-slate-500 mt-0.5">${escapeHTML(t.category || 'Umum')} &bull; <strong>${escapeHTML(accountLabel)}</strong></div>
                         </div>
                         ${(receiptBtn || editDeleteMob) ? `
                             <div class="flex items-center justify-end gap-2 pt-1">
@@ -5860,6 +5729,7 @@
 
             updateScreenLayoutModalUI();
             updateRootDirDisplay();
+            updateFloppyBadge();
             renderHeaderLogo();
             updateAuditDisplays();
             renderHardiskQuickStats();
@@ -5876,7 +5746,7 @@
             const gv = document.getElementById('settings-group-visitor');
             const ga = document.getElementById('settings-group-admin');
             if (gv) gv.classList.toggle('hidden', isAdminTab);
-            if (ga) ga.classList.toggle('hidden', !isAdminTab);
+            if (ga) ga.classList.toggle('hidden', !isAdminTab || !isEditMode);
             const activeCls = ['bg-emerald-800', 'text-white', 'shadow'];
             const idleCls = ['text-slate-600', 'hover:bg-white'];
             [['visitor', 'settings-tab-visitor'], ['admin', 'settings-tab-admin']].forEach(([name, id]) => {
@@ -5887,7 +5757,7 @@
                 idleCls.forEach(c => b.classList.toggle(c, !on));
             });
             const notice = document.getElementById('settings-readonly-notice');
-            if (notice) notice.classList.toggle('hidden', !(isAdminTab && !isEditMode));
+            if (notice) notice.classList.add('hidden');
         }
 
         function closeSettingsModal() {
@@ -6672,7 +6542,7 @@
                 ctx.font = 'bold 12px Inter, sans-serif';
                 ctx.fillText('TANGGAL', 64, curY + 24, 125);
                 ctx.fillText('JENIS', 195, curY + 24, 105);
-                ctx.fillText('KETERANGAN & KATEGORI', 310, curY + 24, 460);
+                ctx.fillText('KATEGORI & KETERANGAN', 310, curY + 24, 460);
                 ctx.fillText('AKUN KAS', 780, curY + 24, 240);
                 ctx.fillText('NOMINAL', 1030, curY + 24, 160);
 
@@ -6725,7 +6595,7 @@
 
                         ctx.fillStyle = '#0f172a';
                         ctx.font = '12px Inter, sans-serif';
-                        const descTrunc = (`${t.description} (${t.category || 'Umum'})`).slice(0, 48);
+                        const descTrunc = (`${t.category || 'Umum'} - ${t.description}`).slice(0, 48);
                         ctx.fillText(descTrunc, 310, curY + 22, 460);
 
                         ctx.fillStyle = '#475569';
