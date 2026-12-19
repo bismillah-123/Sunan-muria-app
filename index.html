@@ -20,6 +20,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
+    <script>try{var _p=JSON.parse(localStorage.getItem('media_sunan_muria_ui_prefs_v1')||'{}');if(_p.darkMode)document.documentElement.classList.add('lg-dark-boot');}catch(e){}</script>
     <style>
         * {
             box-sizing: border-box;
@@ -334,11 +335,273 @@
         @media print{#ui-nav{display:none!important;}}
         /* Cetak tetap bersih */
         @media print{body{background-image:none!important;}}
+
+        /* ==================================================================== */
+        /* ==================== TEMA LIQUID GLASS (lapisan baru) ============== */
+        /* ==================================================================== */
+        @property --lg-glow { syntax: '<number>'; inherits: false; initial-value: 0; }
+        :root{
+            --lg-ease: cubic-bezier(.16,1,.3,1);
+            --lg-spring: cubic-bezier(.34,1.56,.64,1);
+            --lg-glass-light: rgba(255,255,255,.62);
+            --lg-edge-light: rgba(255,255,255,.72);
+            --lg-drawer-w: clamp(300px, 33.333vw, 420px); /* ubah ke 33.333vw agar persis sepertiga layar di HP */
+        }
+        html{background:#dfe9f5;}
+        html:has(body.dark-mode){background:#060a13;}
+        body{background-color:transparent!important;background-image:none!important;}
+        body.dark-mode{background-color:transparent!important;}
+
+        /* Latar cair: tiga gumpalan warna yang bergerak pelan */
+        #lg-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+            background:linear-gradient(160deg,#e6f4ee 0%,#dbe8f7 48%,#ece4f7 100%);}
+        #lg-bg i{position:absolute;border-radius:50%;will-change:transform;}
+        #lg-bg i:nth-child(1){width:70vmax;height:70vmax;left:-22vmax;top:-26vmax;background:radial-gradient(circle at 40% 40%,rgba(16,185,129,.55),rgba(16,185,129,0) 62%);animation:lgDrift1 26s ease-in-out infinite alternate;}
+        #lg-bg i:nth-child(2){width:62vmax;height:62vmax;right:-24vmax;top:6vmax;background:radial-gradient(circle at 50% 50%,rgba(56,189,248,.50),rgba(56,189,248,0) 62%);animation:lgDrift2 31s ease-in-out infinite alternate;}
+        #lg-bg i:nth-child(3){width:58vmax;height:58vmax;left:12vmax;bottom:-30vmax;background:radial-gradient(circle at 50% 50%,rgba(167,139,250,.42),rgba(167,139,250,0) 62%);animation:lgDrift3 36s ease-in-out infinite alternate;}
+        @keyframes lgDrift1{to{transform:translate(14vmax,10vmax) scale(1.12);}}
+        @keyframes lgDrift2{to{transform:translate(-12vmax,14vmax) scale(.92);}}
+        @keyframes lgDrift3{to{transform:translate(10vmax,-12vmax) scale(1.1);}}
+        body.dark-mode #lg-bg{background:linear-gradient(160deg,#07111c 0%,#0a1424 50%,#120d24 100%);}
+        body.dark-mode #lg-bg i:nth-child(1){background:radial-gradient(circle at 40% 40%,rgba(16,185,129,.30),rgba(16,185,129,0) 62%);}
+        body.dark-mode #lg-bg i:nth-child(2){background:radial-gradient(circle at 50% 50%,rgba(14,165,233,.26),rgba(14,165,233,0) 62%);}
+        body.dark-mode #lg-bg i:nth-child(3){background:radial-gradient(circle at 50% 50%,rgba(139,92,246,.26),rgba(139,92,246,0) 62%);}
+
+        /* Kartu kaca. Transparansi tetap mengikuti slider (--card-alpha), termasuk per kartu. */
+        .app-card-surface,#trend-chart-section{
+            --mx:50%;--my:0%;
+            background:
+                radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,calc(var(--lg-glow) * .55)),rgba(255,255,255,0) 55%),
+                linear-gradient(140deg,rgba(255,255,255,calc(var(--card-alpha) * .78)),rgba(255,255,255,calc(var(--card-alpha) * .50))) !important;
+            -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+            border:1px solid rgba(255,255,255,calc(.25 + var(--card-alpha) * .45))!important;
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.22),0 10px 34px -12px rgba(30,58,138,.20)!important;
+            transition:--lg-glow .35s ease,box-shadow .3s ease,transform .3s var(--lg-ease);
+        }
+        .app-card-surface:hover{--lg-glow:1;}
+        .app-card-subsurface{background-color:rgba(255,255,255,calc(var(--card-alpha) * .42))!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.55)!important;}
+        .app-card-inner{background-color:rgba(255,255,255,calc(var(--card-alpha) * .45))!important;border-color:rgba(255,255,255,.6)!important;}
+        .app-card-surface .bg-white,.app-card-surface .bg-slate-50{background-color:rgba(255,255,255,.5)!important;}
+        body.dark-mode .app-card-surface,body.dark-mode #trend-chart-section{
+            background:
+                radial-gradient(420px circle at var(--mx) var(--my),rgba(148,197,255,calc(var(--lg-glow) * .16)),rgba(148,197,255,0) 55%),
+                linear-gradient(140deg,rgba(30,41,59,calc(var(--card-alpha) * .72)),rgba(15,23,42,calc(var(--card-alpha) * .55))) !important;
+            border-color:rgba(255,255,255,calc(.05 + var(--card-alpha) * .10))!important;
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 34px -12px rgba(0,0,0,.6)!important;
+        }
+        body.dark-mode .app-card-subsurface{background-color:rgba(30,41,59,calc(var(--card-alpha) * .5))!important;border-color:rgba(255,255,255,.08)!important;}
+        body.dark-mode .app-card-inner{background-color:rgba(30,41,59,calc(var(--card-alpha) * .5))!important;border-color:rgba(255,255,255,.08)!important;}
+        body.dark-mode .app-card-surface .bg-white,body.dark-mode .app-card-surface .bg-slate-50{background-color:rgba(30,41,59,.55)!important;}
+
+        /* Header tetap solid (aturan sebelumnya), dibuat mengilap seperti kaca tebal */
+        #main-app-header{border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(0,0,0,.18),0 16px 40px -14px rgba(6,78,59,.6)!important;}
+        #main-app-header::before{background:radial-gradient(520px 200px at 82% -30%,rgba(255,255,255,.26),transparent 62%),linear-gradient(120deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%)!important;}
+
+        /* Dock navigasi */
+        #ui-nav{background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 44px -12px rgba(15,23,42,.35)!important;}
+        body.dark-mode #ui-nav{background:rgba(15,23,42,.55)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 44px -12px rgba(0,0,0,.7)!important;}
+        .ui-nav-item{transition:transform .35s var(--lg-spring),background-color .2s ease,color .2s ease,box-shadow .25s ease;}
+        .ui-nav-item:not(.is-active):hover{transform:translateY(-2px);}
+        .ui-nav-item.is-active{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -6px rgba(4,120,87,.75);}
+        .ui-nav-item svg line{transition:transform .4s var(--lg-spring);transform-origin:center;}
+        .ui-nav-item[data-nav="settings"]:hover svg line:nth-child(1){transform:translateX(-2px);}
+        .ui-nav-item[data-nav="settings"]:hover svg line:nth-child(3){transform:translateX(2px);}
+        body.lg-drawer-open .ui-nav-item[data-nav="settings"]{color:#fff;background:#334155;}
+
+        /* Panel modal biasa jadi kaca */
+        .modal-overlay{background-color:rgba(15,23,42,.42)!important;-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);}
+        .modal-overlay>div.bg-white{background-color:rgba(255,255,255,.84)!important;-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 80px -20px rgba(15,23,42,.5)!important;}
+        body.dark-mode .modal-overlay>div.bg-white{background-color:rgba(15,23,42,.82)!important;border-color:rgba(255,255,255,.1);color:#e2e8f0;}
+        #toast{background:rgba(15,23,42,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.18)!important;}
+        .reminder-popup-card{-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);background:rgba(15,23,42,.78)!important;}
+
+        /* Input kaca */
+        input[type="text"],input[type="number"],input[type="date"],input[type="time"],input[type="password"],select,textarea{background-color:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(148,163,184,.45);}
+        input[type="time"]{cursor:text;}
+        body.dark-mode input[type="time"]{background-color:#1e293b!important;color:#f8fafc!important;border-color:#475569!important;}
+
+        /* Tombol: pantulan pegas saat ditekan */
+        button{transition:transform .35s var(--lg-spring),filter .2s ease,background-color .2s ease,box-shadow .2s ease,border-color .2s ease;}
+        button:not(:disabled):active{transform:scale(.95);transition-duration:.08s;}
+        @media (hover:hover){button:not(:disabled):not(.ui-nav-item):hover{transform:translateY(-1px);}}
+
+        /* Riak cair di titik sentuhan */
+        .lg-ripple{position:fixed;z-index:20000;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none;
+            border:2px solid rgba(255,255,255,.9);background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);
+            box-shadow:0 0 0 1px rgba(16,185,129,.28),0 0 22px rgba(56,189,248,.35);animation:lgRipple .62s var(--lg-ease) forwards;}
+        @keyframes lgRipple{from{transform:scale(.4);opacity:.95;}to{transform:scale(9);opacity:0;}}
+
+        /* Bar sinkron di atas layar */
+        #lg-syncbar{position:fixed;left:0;right:0;top:0;height:3px;z-index:20001;pointer-events:none;opacity:0;transition:opacity .3s ease;}
+        #lg-syncbar::after{content:"";position:absolute;inset:0;width:38%;background:linear-gradient(90deg,transparent,#34d399,#38bdf8,transparent);border-radius:99px;animation:lgSync 1.1s ease-in-out infinite;}
+        #lg-syncbar.on{opacity:1;}
+        @keyframes lgSync{from{transform:translateX(-100%);}to{transform:translateX(280%);}}
+
+        /* ===== Animasi loading: tetesan cair ===== */
+        #lg-loader{position:fixed;inset:0;z-index:30000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+            background:linear-gradient(160deg,#e6f4ee,#dbe8f7 50%,#ece4f7);transition:opacity .6s ease,transform .6s var(--lg-ease),filter .6s ease;}
+        #lg-loader::before,#lg-loader::after{content:"";position:absolute;border-radius:50%;pointer-events:none;}
+        #lg-loader::before{width:70vmax;height:70vmax;left:-20vmax;top:-24vmax;background:radial-gradient(circle,rgba(16,185,129,.5),transparent 62%);}
+        #lg-loader::after{width:60vmax;height:60vmax;right:-22vmax;bottom:-26vmax;background:radial-gradient(circle,rgba(56,189,248,.45),transparent 62%);}
+        body.dark-mode #lg-loader{background:linear-gradient(160deg,#07111c,#0a1424 50%,#120d24);}
+        #lg-loader.is-leaving{opacity:0;transform:scale(1.04);filter:blur(10px);pointer-events:none;}
+        .lg-lens{position:relative;width:132px;height:132px;display:grid;place-items:center;border-radius:42px;
+            background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.85);
+            box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -10px 24px rgba(255,255,255,.2),0 24px 60px -18px rgba(15,23,42,.45);
+            -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);animation:lgFloat 3.2s ease-in-out infinite;}
+        body.dark-mode .lg-lens{background:linear-gradient(145deg,rgba(51,65,85,.7),rgba(15,23,42,.45));border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px -18px rgba(0,0,0,.8);}
+        @keyframes lgFloat{50%{transform:translateY(-7px);}}
+        .lg-goo{position:absolute;inset:0;filter:url(#lg-goo-filter);}
+        .lg-goo b{position:absolute;left:50%;top:50%;border-radius:50%;background:linear-gradient(135deg,#10b981,#38bdf8);}
+        .lg-goo b:nth-child(1){width:44px;height:44px;margin:-22px 0 0 -22px;animation:lgPulse 2.4s ease-in-out infinite;}
+        .lg-goo b:nth-child(2){width:24px;height:24px;margin:-12px 0 0 -12px;animation:lgOrbit 2.2s linear infinite;}
+        .lg-goo b:nth-child(3){width:18px;height:18px;margin:-9px 0 0 -9px;animation:lgOrbit 3.1s linear infinite reverse;background:linear-gradient(135deg,#38bdf8,#a78bfa);}
+        .lg-goo b:nth-child(4){width:14px;height:14px;margin:-7px 0 0 -7px;animation:lgOrbit 1.7s linear infinite;animation-delay:-.8s;}
+        @keyframes lgOrbit{from{transform:rotate(0) translateX(40px) rotate(0);}to{transform:rotate(360deg) translateX(40px) rotate(-360deg);}}
+        @keyframes lgPulse{50%{transform:scale(1.25);}}
+        .lg-loader-title{font-weight:800;font-size:18px;letter-spacing:-.01em;color:#064e3b;text-align:center;}
+        .lg-loader-sub{font-size:12px;font-weight:600;color:#475569;text-align:center;margin-top:4px;min-height:16px;}
+        body.dark-mode .lg-loader-title{color:#a7f3d0;} body.dark-mode .lg-loader-sub{color:#94a3b8;}
+        .lg-loader-track{width:150px;height:5px;border-radius:99px;background:rgba(100,116,139,.22);overflow:hidden;margin:0 auto;}
+        .lg-loader-track::after{content:"";display:block;width:45%;height:100%;border-radius:99px;background:linear-gradient(90deg,#10b981,#38bdf8);animation:lgSync 1.2s ease-in-out infinite;}
+
+        /* ===== Drawer pengaturan (geser dari kiri) ===== */
+        #settings-modal.modal-overlay{justify-content:flex-start!important;align-items:stretch!important;padding:0!important;}
+        #settings-modal.modal-overlay.is-open{animation:lgFadeOnly .28s ease-out;}
+        @keyframes lgFadeOnly{from{opacity:0;}to{opacity:1;}}
+        #settings-modal.is-closing{opacity:0;transition:opacity .26s ease;pointer-events:none;}
+        #settings-modal.is-open>#settings-drawer{
+            width:var(--lg-drawer-w)!important;max-width:100%!important;height:100%;max-height:100dvh!important;
+            border-radius:0 28px 28px 0!important;margin:0;display:flex;flex-direction:column;overflow:hidden;
+            animation:lgDrawerIn .46s var(--lg-ease) both!important;
+            background:linear-gradient(160deg,rgba(255,255,255,.80),rgba(255,255,255,.58))!important;
+            -webkit-backdrop-filter:blur(34px) saturate(190%);backdrop-filter:blur(34px) saturate(190%);
+            border:1px solid rgba(255,255,255,.75);border-left:0;
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.95),24px 0 70px -20px rgba(15,23,42,.5)!important;
+            padding-top:env(safe-area-inset-top);}
+        body.dark-mode #settings-modal.is-open>#settings-drawer{background:linear-gradient(160deg,rgba(15,23,42,.84),rgba(15,23,42,.66))!important;border-color:rgba(255,255,255,.1);color:#e2e8f0;}
+        #settings-modal.is-open>#settings-drawer.is-settled{animation:none!important;}
+        #settings-modal.is-closing>#settings-drawer,#settings-modal.is-closing>#settings-drawer.is-settled{animation:lgDrawerOut .28s cubic-bezier(.5,0,.75,0) forwards!important;}
+        #settings-drawer.is-dragging{transition:none!important;}
+        @keyframes lgDrawerIn{from{transform:translateX(-104%);opacity:.4;}to{transform:none;opacity:1;}}
+        @keyframes lgDrawerOut{to{transform:translateX(-104%);}}
+        @media (max-width:640px){
+            #settings-modal.is-open>#settings-drawer{border-radius:0 24px 24px 0!important;max-height:100dvh!important;}
+        }
+        .lg-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 8px;flex:none;}
+        .lg-drawer-head h3{font-weight:800;font-size:18px;letter-spacing:-.02em;color:#0f172a;}
+        body.dark-mode .lg-drawer-head h3{color:#f1f5f9;}
+        .lg-icon-btn{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);color:#334155;box-shadow:inset 0 1px 0 #fff;}
+        body.dark-mode .lg-icon-btn{background:rgba(51,65,85,.6);border-color:rgba(255,255,255,.12);color:#e2e8f0;box-shadow:none;}
+        .lg-drawer-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;scrollbar-width:none;}
+        .lg-drawer-scroll::-webkit-scrollbar{display:none;}
+        .lg-glass-card{border-radius:20px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 18px -10px rgba(30,58,138,.25);}
+        body.dark-mode .lg-glass-card{background:rgba(30,41,59,.55);border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+        .lg-profile{padding:14px;display:flex;flex-direction:column;gap:12px;}
+        .lg-profile-top{display:flex;align-items:center;gap:12px;}
+        #lg-drawer-logo{width:56px;height:56px;border-radius:18px;overflow:hidden;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#065f46,#047857);color:#fcd34d;border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 20px -8px rgba(4,120,87,.7);}
+        #lg-drawer-logo img{width:100%;height:100%;object-fit:cover;}
+        #lg-drawer-logo svg{width:28px;height:28px;}
+        .lg-org{font-weight:800;font-size:15px;line-height:1.2;color:#0f172a;} body.dark-mode .lg-org{color:#f1f5f9;}
+        .lg-org-sub{font-size:11px;color:#64748b;margin-top:2px;font-weight:600;}
+        .lg-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;font-size:11px;font-weight:800;border:1px solid transparent;}
+        .lg-pill i{width:8px;height:8px;border-radius:50%;display:block;}
+        #lg-cloud[data-status="connected"]{background:rgba(16,185,129,.16);color:#047857;border-color:rgba(16,185,129,.4);}
+        #lg-cloud[data-status="connected"] i{background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.2);}
+        #lg-cloud[data-status="syncing"]{background:rgba(245,158,11,.16);color:#b45309;border-color:rgba(245,158,11,.4);}
+        #lg-cloud[data-status="syncing"] i{background:#f59e0b;animation:lgBlink .9s ease-in-out infinite;}
+        #lg-cloud[data-status="offline"]{background:rgba(244,63,94,.14);color:#be123c;border-color:rgba(244,63,94,.4);}
+        #lg-cloud[data-status="offline"] i{background:#f43f5e;}
+        @keyframes lgBlink{50%{opacity:.25;transform:scale(.7);}}
+        body.dark-mode #lg-cloud[data-status="connected"]{color:#6ee7b7;} body.dark-mode #lg-cloud[data-status="syncing"]{color:#fcd34d;} body.dark-mode #lg-cloud[data-status="offline"]{color:#fda4af;}
+        .lg-mode{padding:12px;display:flex;flex-direction:column;gap:8px;}
+        .lg-mode-row{display:flex;align-items:center;gap:10px;}
+        .lg-mode-ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(251,191,36,.25);color:#b45309;}
+        .lg-mode[data-edit="1"] .lg-mode-ico{background:rgba(16,185,129,.2);color:#047857;}
+        .lg-mode-title{font-weight:800;font-size:13px;color:#0f172a;} body.dark-mode .lg-mode-title{color:#f1f5f9;}
+        .lg-mode-desc{font-size:11px;color:#64748b;line-height:1.4;margin-top:1px;}
+        .lg-btn{width:100%;padding:10px 12px;border-radius:14px;font-weight:800;font-size:12px;color:#fff;background:linear-gradient(135deg,#059669,#0d9488);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(5,150,105,.8);}
+        .lg-btn.is-warn{background:linear-gradient(135deg,#e11d48,#f43f5e);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(225,29,72,.7);}
+        .lg-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;}
+        .lg-app-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;border-radius:15px;font-size:10.5px;font-weight:800;color:#475569;background:transparent;line-height:1.1;text-align:center;}
+        .lg-app-btn svg{width:21px;height:21px;}
+        .lg-app-btn.is-on{color:#fff;background:linear-gradient(135deg,#059669,#0d9488);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -8px rgba(5,150,105,.9);}
+        .lg-app-btn[data-lgapp="inventory"].is-on{background:linear-gradient(135deg,#0369a1,#0ea5e9);}
+        .lg-app-btn[data-lgapp="reminder"].is-on{background:linear-gradient(135deg,#4338ca,#7c3aed);}
+        body.dark-mode .lg-app-btn{color:#94a3b8;} body.dark-mode .lg-app-btn.is-on{color:#fff;}
+        .lg-link-card{width:100%;display:flex;align-items:center;gap:11px;padding:12px;text-align:left;}
+        .lg-link-card .lg-card-ico{background:rgba(14,165,233,.18);color:#0369a1;}
+        .lg-card-ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(16,185,129,.18);color:#047857;}
+        .lg-card-ico svg{width:19px;height:19px;}
+        .lg-card-title{font-weight:800;font-size:13px;color:#0f172a;line-height:1.2;} body.dark-mode .lg-card-title{color:#f1f5f9;}
+        .lg-card-sub{font-size:11px;color:#64748b;margin-top:2px;line-height:1.3;}
+        .lg-chev{margin-left:auto;width:18px;height:18px;flex:none;color:#64748b;transition:transform .35s var(--lg-spring);}
+        .lg-sec-label{font-size:11px;font-weight:800;color:#64748b;letter-spacing:.02em;padding:6px 4px 0;}
+        /* Akordeon: hanya judul tampil, isi muncul saat dipencet */
+        .lg-acc-head{width:100%;display:flex;align-items:center;gap:11px;padding:12px;text-align:left;background:transparent;border-radius:20px;}
+        .lg-acc.is-open .lg-chev{transform:rotate(90deg);}
+        .lg-acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--lg-ease);}
+        .lg-acc.is-open .lg-acc-body{grid-template-rows:1fr;}
+        .lg-acc-inner{overflow:hidden;min-height:0;}
+        .lg-acc-pad{padding:2px 12px 14px;display:flex;flex-direction:column;gap:10px;}
+        .lg-acc:not(.is-open) .lg-acc-inner{visibility:hidden;transition:visibility 0s .42s;}
+        .lg-acc-pad .bg-white,.lg-acc-pad .bg-slate-50{background-color:rgba(255,255,255,.55)!important;}
+        body.dark-mode .lg-acc-pad .bg-white,body.dark-mode .lg-acc-pad .bg-slate-50,body.dark-mode .lg-acc-pad .bg-sky-50\/70{background-color:rgba(30,41,59,.6)!important;}
+        .lg-acc-pad h4,.lg-acc-pad label{color:inherit;}
+        body.dark-mode .lg-acc-pad .text-teal-900,body.dark-mode .lg-acc-pad .text-emerald-900,body.dark-mode .lg-acc-pad .text-sky-700{color:#a7f3d0!important;}
+        .lg-note{font-size:11px;line-height:1.45;color:#64748b;}
+        .lg-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+        .lg-opt{padding:9px 6px;border-radius:14px;text-align:center;border:1px solid rgba(148,163,184,.4);background:rgba(255,255,255,.5);color:#334155;transition:transform .35s var(--lg-spring),background-color .2s,border-color .2s;}
+        .lg-opt.is-on{border:1.5px solid #10b981;background:rgba(16,185,129,.18);color:#065f46;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
+        body.dark-mode .lg-opt{background:rgba(30,41,59,.6);color:#cbd5e1;border-color:rgba(255,255,255,.12);} body.dark-mode .lg-opt.is-on{color:#a7f3d0;background:rgba(16,185,129,.2);}
+        .lg-opt-title{display:block;font-weight:800;font-size:11.5px;} .lg-opt-sub{display:block;font-size:9.5px;opacity:.75;margin-top:1px;}
+        .lg-chip{padding:7px 12px;border-radius:12px;font-size:11px;font-weight:800;background:rgba(255,255,255,.55);border:1px solid rgba(148,163,184,.4);color:#334155;}
+        .lg-chip.is-on{background:#10b981;color:#fff;border-color:#10b981;}
+        body.dark-mode .lg-chip{background:rgba(30,41,59,.6);color:#cbd5e1;border-color:rgba(255,255,255,.12);}
+        .lg-toggle-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:14px;font-weight:800;font-size:12px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1e293b;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 16px -8px rgba(245,158,11,.8);}
+        .lg-action{width:100%;padding:11px 12px;border-radius:14px;font-weight:800;font-size:12px;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);}
+        .lg-action.notif{background:linear-gradient(135deg,#059669,#0d9488);} .lg-action.pwa{background:linear-gradient(135deg,#0284c7,#6366f1);}
+
+        /* Kolom jam di form pengingat + label jam di kartu */
+        .rem-time-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:10px;background:rgba(79,70,229,.12);color:#3730a3;border:1px solid rgba(79,70,229,.25);}
+        body.dark-mode .rem-time-chip{color:#c7d2fe;background:rgba(99,102,241,.2);}
+
+        @media (prefers-reduced-motion:reduce){
+            #lg-bg i,.lg-goo b,.lg-lens,#lg-syncbar::after,.lg-loader-track::after{animation:none!important;}
+            .lg-ripple{display:none!important;}
+        }
+        @media print{#lg-bg,#lg-loader,#lg-syncbar,.lg-ripple,#settings-modal{display:none!important;}}
+
+        .lg-action.bad{background:linear-gradient(135deg,#e11d48,#f43f5e);}
+        body.dark-mode .lg-acc-pad .text-emerald-700{color:#6ee7b7!important;}
+        body.dark-mode .lg-note{color:#94a3b8;}
+        /* Tampilan awal saat mode gelap (sebelum JS menerapkan kelas dark-mode) */
+        html.lg-dark-boot #lg-loader{background:linear-gradient(160deg,#07111c,#0a1424 50%,#120d24);}
+        html.lg-dark-boot .lg-lens{background:linear-gradient(145deg,rgba(51,65,85,.7),rgba(15,23,42,.45));border-color:rgba(255,255,255,.16);}
+        html.lg-dark-boot .lg-loader-title{color:#a7f3d0;} html.lg-dark-boot .lg-loader-sub{color:#94a3b8;}
+        @media (max-width:640px){
+            .app-card-surface,#trend-chart-section{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);}
+        }
     </style>
 </head>
 <body class="pb-16">
 
-    <nav id="ui-nav" aria-label="Navigasi aplikasi"><button type="button" class="ui-nav-item" data-nav="kas" onclick="switchActiveApp('kas')" aria-label="Kas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h3"/></svg><span>Kas</span></button><button type="button" class="ui-nav-item" data-nav="inventory" onclick="switchActiveApp('inventory')" aria-label="Inventaris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Inventaris</span></button><button type="button" class="ui-nav-item" data-nav="reminder" onclick="switchActiveApp('reminder')" aria-label="Pengingat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 20a2 2 0 01-3.4 0"/></svg><span>Pengingat</span></button><button type="button" class="ui-nav-item" data-nav="settings" onclick="openSettingsModal()" aria-label="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Pengaturan</span></button></nav>
+    <!-- Latar cair, bar sinkron & animasi loading (Liquid Glass) -->
+    <div id="lg-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="lg-syncbar" aria-hidden="true"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+        <filter id="lg-goo-filter" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter>
+    </defs></svg>
+    <div id="lg-loader" role="status" aria-live="polite">
+        <div class="lg-lens"><div class="lg-goo"><b></b><b></b><b></b><b></b></div></div>
+        <div style="position:relative">
+            <div class="lg-loader-title">Media Sunan Muria</div>
+            <div class="lg-loader-sub" id="lg-loader-sub">Menyiapkan data...</div>
+        </div>
+        <div class="lg-loader-track" style="position:relative"></div>
+    </div>
+
+    <nav id="ui-nav" aria-label="Navigasi aplikasi"><button type="button" class="ui-nav-item" data-nav="kas" onclick="switchActiveApp('kas')" aria-label="Kas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h3"/></svg><span>Kas</span></button><button type="button" class="ui-nav-item" data-nav="inventory" onclick="switchActiveApp('inventory')" aria-label="Inventaris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Inventaris</span></button><button type="button" class="ui-nav-item" data-nav="reminder" onclick="switchActiveApp('reminder')" aria-label="Pengingat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 20a2 2 0 01-3.4 0"/></svg><span>Pengingat</span></button><button type="button" class="ui-nav-item" data-nav="settings" onclick="openSettingsModal()" aria-label="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17.5" x2="14" y2="17.5"/></svg><span>Pengaturan</span></button></nav>
 
     <!-- LAPISAN FOTO RANDOM LATAR BELAKANG (UNTUK MODE SEDANG & SETENGAH LAYAR) -->
     <div id="bg-random-photo-layer" style="opacity: 0; display: none;"></div>
@@ -391,11 +654,6 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                                 </svg>
                             </button>
-                            <button type="button" onclick="openEditHistoryModal()" title="Riwayat Edit (Siapa & Kapan)" class="p-2.5 rounded-2xl bg-white/10 active:bg-white/20 border border-white/20 text-cyan-300">
-                                <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                            </button>
                         </div>
                     </div>
 
@@ -405,14 +663,6 @@
                         <button type="button" onclick="handleHeaderPrintButtonClick()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 border border-white/15 transition">
                             <svg class="w-4 h-4 text-sky-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                             <span>Cetak</span>
-                        </button>
-
-                        <!-- TOMBOL RIWAYAT EDIT -->
-                        <button type="button" onclick="openEditHistoryModal()" title="Riwayat Edit (Lihat Siapa & Kapan Menyunting)" class="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-cyan-300 text-xs font-bold transition">
-                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                            <span>Riwayat</span>
                         </button>
 
                         <!-- TOMBOL MODE EDIT (PENSIL) -->
@@ -525,7 +775,7 @@
                         <div class="md:col-span-6 bg-white/10 rounded-2xl p-4 border border-white/15 flex flex-col justify-between">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Pengingat Kustom & Notifikasi HP</span>
-                                <button type="button" onclick="openSettingsModal()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold transition">
+                                <button type="button" onclick="openSettingsModal('notif')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold transition">
                                     Atur Notif HP
                                 </button>
                             </div>
@@ -1177,7 +1427,7 @@
                 <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <label class="block text-xs font-bold text-slate-800">Penanggung Jawab / Peminjam</label>
-                        <button type="button" onclick="closeInvUnitModal(); openSettingsModal();" class="text-[10px] font-bold text-sky-700 hover:underline">+ Atur daftar di Pengaturan</button>
+                        <button type="button" onclick="closeInvUnitModal(); openSettingsModal('inv');" class="text-[10px] font-bold text-sky-700 hover:underline">+ Atur daftar di Pengaturan</button>
                     </div>
                     <input type="text" id="inv-item-pic" placeholder="Ketik manual atau pencet pilihan cepat di bawah..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-600">
                     <div>
@@ -1190,7 +1440,7 @@
                 <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <label class="block text-xs font-bold text-slate-800">Tempat Barang / Lokasi Penyimpanan</label>
-                        <button type="button" onclick="closeInvUnitModal(); openSettingsModal();" class="text-[10px] font-bold text-sky-700 hover:underline">+ Atur daftar di Pengaturan</button>
+                        <button type="button" onclick="closeInvUnitModal(); openSettingsModal('inv');" class="text-[10px] font-bold text-sky-700 hover:underline">+ Atur daftar di Pengaturan</button>
                     </div>
                     <input type="text" id="inv-item-note" placeholder="Ketik manual atau pencet pilihan cepat tempat barang..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-600">
                     <div>
@@ -1684,190 +1934,176 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL PENGATURAN LENGKAP (IKON RODA GIGI) ==================== -->
+    <!-- ==================== DRAWER PENGATURAN (geser dari kiri) ==================== -->
     <div id="settings-modal" class="modal-overlay" onclick="if(event.target === this) closeSettingsModal()">
-        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-xl overflow-hidden max-h-[92vh] flex flex-col">
-            <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-2">
-                    <svg class="w-5 h-5 text-amber-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    <div>
-                        <h3 class="font-bold text-base sm:text-lg">Pengaturan Aplikasi</h3>
-                        <p class="text-xs text-emerald-200">Layar, Inventaris (Tempat, PJ, Kondisi), Hardisk, Kas &amp; Pengguna</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeSettingsModal()" class="p-2 rounded-full bg-emerald-800 hover:bg-emerald-700 text-white">
-                    <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+        <aside id="settings-drawer" class="lg-drawer" role="dialog" aria-modal="true" aria-label="Pengaturan">
+            <div class="lg-drawer-head">
+                <h3>Pengaturan</h3>
+                <button type="button" onclick="closeSettingsModal()" class="lg-icon-btn" aria-label="Tutup pengaturan"><span style="width:20px;height:20px;display:block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 18L18 6M6 6l12 12"/></svg></span></button>
             </div>
 
-            <div class="p-5 overflow-y-auto space-y-6">
-                <!-- Pemberitahuan Jika Masih Mode Baca -->
-                <div id="settings-readonly-notice" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-center justify-between gap-2">
-                    <span>Beberapa pengaturan admin terkunci di <strong>Mode Baca</strong> (kecuali Foto Latar yang bebas diatur). Pengaturan Pengunjung selalu bebas.</span>
-                    <button type="button" onclick="closeSettingsModal(); openLoginModal();" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold shrink-0">
-                        Login Edit
-                    </button>
-                </div>
+            <div class="lg-drawer-scroll" id="lg-drawer-scroll">
 
-                <!-- TAB PEMISAH: PENGATURAN PENGUNJUNG vs ADMIN/PENGEDIT -->
-                <div class="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200 sticky top-0 z-10">
-                    <button type="button" id="settings-tab-visitor" onclick="showSettingsTab('visitor')" class="flex-1 px-3 py-2.5 rounded-xl text-xs font-extrabold transition">
-                        &#128100; Pengaturan Pengunjung
-                    </button>
-                    <button type="button" id="settings-tab-admin" onclick="showSettingsTab('admin')" class="flex-1 px-3 py-2.5 rounded-xl text-xs font-extrabold transition">
-                        &#128272; Pengaturan Admin / Pengedit
-                    </button>
-                </div>
-
-                <!-- ===== GRUP PENGATURAN PENGUNJUNG (tersimpan di perangkat masing-masing) ===== -->
-                <div id="settings-group-visitor" class="space-y-6">
-                    <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-[11px] text-sky-900">
-                        Pengaturan di tab ini <strong>hanya berlaku di perangkat ini</strong> dan tidak memengaruhi pengunjung lain. Bisa diubah siapa saja tanpa login.
-                    </div>
-                    <!-- PENGATURAN TAMPILAN TEMA (GELAP/TERANG), TRANSPARANSI KARTU, PWA & NOTIF HP (POIN 7 & 8) -->
-                <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-indigo-500/40 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Khusus Perangkat Ini</span>
-                            <h4 class="text-sm font-extrabold text-white mt-0.5">Mode Gelap/Terang &amp; Notifikasi HP</h4>
+                <!-- Lembaga, status cloud, keterangan mode -->
+                <section class="lg-glass-card lg-profile">
+                    <div class="lg-profile-top">
+                        <div id="lg-drawer-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2L4 7v13h16V7l-8-5z"/><path d="M9 20v-6h6v6"/></svg></div>
+                        <div class="min-w-0">
+                            <div class="lg-org">Media Sunan Muria</div>
+                            <div class="lg-org-sub">Kas, Inventaris &amp; Pengingat</div>
                         </div>
-                        <!-- Tombol Mode Gelap / Terang -->
-                        <button type="button" onclick="toggleDarkMode()" id="btn-toggle-dark-mode" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
-                            <span id="dark-mode-btn-icon">🌙</span>
-                            <span id="dark-mode-btn-label">Mode Gelap</span>
-                        </button>
                     </div>
+                    <div id="lg-cloud" class="lg-pill" data-status="syncing"><i></i><span id="lg-cloud-text">Menghubungkan...</span></div>
+                </section>
 
-                    <!-- Tombol Aktifkan Notifikasi Android / iOS & Instal PWA (Poin 5 & 8) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <button type="button" onclick="requestMobileNotificationPermission()" id="btn-enable-mobile-notif" class="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
-                            <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                            <span id="mobile-notif-btn-label">Aktifkan Notif Android / iOS</span>
-                        </button>
-
-                        <button type="button" onclick="triggerPwaInstall()" id="btn-install-pwa" class="p-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
-                            <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                            <span>Instal Aplikasi (PWA)</span>
-                        </button>
+                <section class="lg-glass-card lg-mode" id="lg-mode" data-edit="0">
+                    <div class="lg-mode-row">
+                        <span class="lg-mode-ico"><svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="lg-mode-ico-lock"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="lg-mode-ico-pen" class="hidden"><path d="M15.2 5.2l3.6 3.6M16.7 3.7a2.5 2.5 0 113.6 3.6L6.5 21H3v-3.5L16.7 3.7z"/></svg></span>
+                        <div class="min-w-0">
+                            <div class="lg-mode-title" id="lg-mode-title">Mode Baca</div>
+                            <div class="lg-mode-desc" id="lg-mode-desc"></div>
+                        </div>
                     </div>
-                    <p id="ios-pwa-hint" class="text-[10px] text-slate-300 leading-relaxed">
-                        * Untuk <strong>iPhone / iOS (Safari)</strong>: ketuk ikon <strong>Bagikan (Share)</strong> lalu pilih <strong>"Tambah ke Layar Utama (Add to Home Screen)"</strong> terlebih dahulu agar notifikasi push iOS aktif.
-                    </p>
-                </div>
+                    <button type="button" class="lg-btn" id="lg-mode-btn" onclick="lgModeAction()">Masuk Mode Edit</button>
+                </section>
 
-                <!-- 0. MENU UKURAN LAYAR PC & FOTO RANDOM LATAR -->
-                <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-slate-700 space-y-4">
-                    <div>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan Layar PC (Hanya di Perangkat Ini)</span>
-                        <h4 class="text-sm font-extrabold text-white mt-0.5">Mode Lebar, Sedang &amp; Setengah Layar PC</h4>
-                    </div>
+                <!-- Pindah app -->
+                <section class="lg-glass-card lg-apps" aria-label="Pilih app">
+                    <button type="button" class="lg-app-btn" data-lgapp="kas" onclick="lgGoApp('kas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h3"/></svg><span>App Kas</span></button>
+                    <button type="button" class="lg-app-btn" data-lgapp="inventory" onclick="lgGoApp('inventory')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>App Inventaris</span></button>
+                    <button type="button" class="lg-app-btn" data-lgapp="reminder" onclick="lgGoApp('reminder')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 20a2 2 0 01-3.4 0"/></svg><span>App Pengingat</span></button>
+                </section>
 
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="setScreenLayoutMode('wide')" id="btn-layout-wide" class="p-2.5 rounded-xl border-2 border-amber-400 bg-amber-400/20 text-left transition">
-                            <span class="font-extrabold text-xs text-white block">1. Lebar</span>
-                            <span class="text-[10px] text-slate-300">Full layar 14 inch</span>
-                        </button>
-                        <button type="button" onclick="setScreenLayoutMode('medium')" id="btn-layout-medium" class="p-2.5 rounded-xl border border-slate-600 bg-slate-800/80 hover:bg-slate-700 text-left transition">
-                            <span class="font-extrabold text-xs text-white block">2. Sedang</span>
-                            <span class="text-[10px] text-slate-300">Menciut di tengah</span>
-                        </button>
-                        <button type="button" onclick="setScreenLayoutMode('half')" id="btn-layout-half" class="p-2.5 rounded-xl border border-slate-600 bg-slate-800/80 hover:bg-slate-700 text-left transition">
-                            <span class="font-extrabold text-xs text-white block">3. Setengah Layar</span>
-                            <span class="text-[10px] text-slate-300">Kiri atau Kanan PC</span>
-                        </button>
-                    </div>
+                <!-- Riwayat (tampil di Mode Baca maupun Mode Edit) -->
+                <button type="button" class="lg-glass-card lg-link-card" onclick="lgOpenHistory()">
+                    <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                    <span class="min-w-0 flex-1">
+                        <span class="lg-card-title block">Riwayat Edit</span>
+                        <span id="lg-history-last" class="lg-card-sub block truncate">Belum ada riwayat</span>
+                    </span>
+                    <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
 
-                    <div id="half-screen-side-box" class="hidden bg-slate-950/60 p-3 rounded-xl border border-slate-700 flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-cyan-300">Posisi Web di Mode Setengah Layar:</span>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="setHalfScreenSide('left')" id="btn-half-left" class="px-3 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-xs font-extrabold">
-                                Rata Kiri (Kosong Kanan)
+                <!-- Perangkat ini: selalu tampil -->
+                <div id="settings-group-visitor" class="flex flex-col gap-2.5">
+                    <div class="lg-sec-label">Perangkat ini</div>
+                <div class="lg-acc lg-glass-card" id="acc-notif">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-notif-body" onclick="lgToggleAcc('notif')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 20a2 2 0 01-3.4 0"/></svg></span>
+                        <span class="lg-card-title">Notifikasi Android / iOS</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-notif-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <button type="button" onclick="requestMobileNotificationPermission()" id="btn-enable-mobile-notif" class="lg-action notif">
+                                <span style="width:18px;height:18px;display:inline-block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 20a2 2 0 01-3.4 0"/></svg></span>
+                                <span id="mobile-notif-btn-label">Aktifkan Notif Android / iOS</span>
                             </button>
-                            <button type="button" onclick="setHalfScreenSide('right')" id="btn-half-right" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">
-                                Rata Kanan (Kosong Kiri)
-                            </button>
-                        </div>
-                    </div>
-
+                            <p id="ios-pwa-hint" class="lg-note">Untuk <strong>iPhone / iOS (Safari)</strong>: ketuk ikon <strong>Bagikan</strong>, pilih <strong>Tambah ke Layar Utama</strong> dulu, baru notifikasi bisa diaktifkan.</p>
+                        </div></div>
                     </div>
                 </div>
-
-                <!-- ===== GRUP PENGATURAN ADMIN / PENGEDIT (dibagikan ke semua perangkat) ===== -->
-                <div id="settings-group-admin" class="hidden space-y-6">
-                    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900">
-                        Pengaturan di tab ini <strong>dibagikan ke semua akun &amp; perangkat</strong> (tersimpan di Cloud). Sebagian besar hanya bisa diubah setelah login Mode Edit.
+                <div class="lg-acc lg-glass-card" id="acc-pwa">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-pwa-body" onclick="lgToggleAcc('pwa')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg></span>
+                        <span class="lg-card-title">Instal Aplikasi (PWA)</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-pwa-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <button type="button" onclick="triggerPwaInstall()" id="btn-install-pwa" class="lg-action pwa">
+                                <span style="width:18px;height:18px;display:inline-block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg></span>
+                                <span id="pwa-btn-label">Instal Aplikasi (PWA)</span>
+                            </button>
+                            <p class="lg-note">Pasang di layar utama supaya terbuka seperti aplikasi biasa. Bila tombol tidak memunculkan jendela pemasangan, pakai menu browser: <strong>Instal Aplikasi</strong> (Android/PC).</p>
+                        </div></div>
                     </div>
-
-                    <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-indigo-500/40 space-y-3">
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan Bersama</span>
-                            <h4 class="text-sm font-extrabold text-white mt-0.5">Transparansi Kartu</h4>
-                            <p class="text-[10px] text-slate-300 mt-0.5">Untuk transparansi khusus satu kartu (BSI Santri, BSI, Bendahara, dst.), buka tombol Warna &amp; Logo pada kartunya.</p>
-                        </div>
-                        <!-- Slider Transparansi Semua Kolom Kartu (Poin 7) -->
-                    <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-700 space-y-1.5">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-200">Transparansi Semua Kolom Kartu (Kas, Inv &amp; Pengingat):</span>
-                            <span id="card-opacity-value-label" class="font-mono-num font-extrabold text-cyan-300">100%</span>
-                        </div>
-                        <input type="range" id="card-opacity-slider" min="25" max="100" value="100" oninput="handleCardOpacityChange(this.value)" onchange="commitCardOpacityChange(this.value)" class="w-full accent-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed">
-                        <p class="text-[10px] text-slate-400">Geser ke kiri agar background foto terlihat menembus di balik kartu-kartu data. Header di setiap app tidak ikut transparan.</p>
-                        <p id="card-opacity-shared-note" class="text-[10px] font-bold text-cyan-300">Pengaturan ini dibagikan ke semua akun &amp; perangkat. Hanya yang login Mode Edit yang bisa mengubahnya.</p>
-                    </div>
-
-                    
-                    </div>
-
-                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-4 rounded-2xl border border-slate-700 space-y-3">
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Tampilan Bersama</span>
-                            <h4 class="text-sm font-extrabold text-white mt-0.5">Foto Latar &amp; Kejelasannya</h4>
-                            <p class="text-[10px] text-slate-300 mt-0.5">Foto yang diunggah tampil di semua perangkat (pada Mode Sedang &amp; Setengah Layar).</p>
-                        </div>
-                        <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-700 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <span class="text-xs font-extrabold text-white block">Foto Random Ruang Kosong (Mode Sedang &amp; Setengah Layar)</span>
-                                <span id="bg-photos-count-label" class="text-[11px] text-slate-400">0 foto tersimpan di galeri latar</span>
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <label class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">
-                                    + Tambah Foto
-                                    <input type="file" accept="image/*" multiple onchange="handleBgRandomPhotosUpload(this)" class="hidden">
-                                </label>
-                                <button type="button" onclick="pickNextRandomBgPhoto()" title="Acak ulang foto latar sekarang" class="px-2.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">
-                                    Acak
+                </div>
+                <div class="lg-acc lg-glass-card" id="acc-layar">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-layar-body" onclick="lgToggleAcc('layar')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></span>
+                        <span class="lg-card-title">Tampilan Layar</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-layar-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <div class="lg-opts">
+                                <button type="button" onclick="setScreenLayoutMode('wide')" id="btn-layout-wide" class="lg-opt is-on">
+                                    <span class="lg-opt-title">Penuh</span><span class="lg-opt-sub">Lebar layar</span>
                                 </button>
-                                <button type="button" onclick="clearAllBgRandomPhotos()" title="Hapus semua foto latar" class="px-2.5 py-1.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white text-xs font-bold">
-                                    Hapus
+                                <button type="button" onclick="setScreenLayoutMode('medium')" id="btn-layout-medium" class="lg-opt">
+                                    <span class="lg-opt-title">Sebagian</span><span class="lg-opt-sub">Menciut di tengah</span>
+                                </button>
+                                <button type="button" onclick="setScreenLayoutMode('half')" id="btn-layout-half" class="lg-opt">
+                                    <span class="lg-opt-title">Setengah</span><span class="lg-opt-sub">Kiri / kanan PC</span>
                                 </button>
                             </div>
-                        </div>
-
-                        <div class="space-y-1">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="font-bold text-slate-300">Opacity (Kejelasan Foto Latar):</span>
-                                <span id="bg-opacity-value-label" class="font-mono-num font-extrabold text-amber-300">35%</span>
+                            <div id="half-screen-side-box" class="hidden lg-glass-card p-2.5 flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold">Posisi di Setengah Layar:</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="setHalfScreenSide('left')" id="btn-half-left" class="lg-chip is-on">Kiri</button>
+                                    <button type="button" onclick="setHalfScreenSide('right')" id="btn-half-right" class="lg-chip">Kanan</button>
+                                </div>
                             </div>
-                            <input type="range" id="bg-opacity-slider" min="0" max="100" value="35" oninput="handleBgOpacityChange(this.value)" class="w-full accent-amber-400">
+                            <p class="lg-note">Mode layar berlaku di PC dan hanya di perangkat ini. Di HP tampilan selalu penuh.</p>
+                            <button type="button" onclick="toggleDarkMode()" id="btn-toggle-dark-mode" class="lg-toggle-btn">
+                                <span id="dark-mode-btn-icon">🌙</span>
+                                <span id="dark-mode-btn-label">Mode Gelap</span>
+                            </button>
+                        </div></div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Khusus Mode Edit: dibagikan ke semua perangkat -->
+                <div id="settings-group-admin" class="hidden flex flex-col gap-2.5">
+                    <div class="lg-sec-label">Pengaturan admin (berlaku di semua perangkat)</div>
+                <div class="lg-acc lg-glass-card" id="acc-kas">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-kas-body" onclick="lgToggleAcc('kas')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h3"/></svg></span>
+                        <span class="lg-card-title">Tempat Kas</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-kas-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                    <form onsubmit="handleAddAccount(event)" class="grid grid-cols-1 gap-2.5">
+                        <div class="">
+                            <input type="text" id="new-acc-name" required placeholder="Nama (misal: Bendahara 2)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs bg-white">
                         </div>
+                        <div class="">
+                            <select id="new-acc-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+                                <option value="cash">Uang Tunai</option>
+                                <option value="bank">Rekening Bank</option>
+                            </select>
+                        </div>
+                        <div class="">
+                            <input type="text" id="new-acc-balance" oninput="formatCurrencyField(this)" inputmode="numeric" placeholder="Saldo Awal (Rp 0)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-mono-num font-bold bg-white">
+                        </div>
+                        <div class="">
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
+                                + Tambahkan Tempat Kas Baru
+                            </button>
+                        </div>
+                    </form>
+                            <div class="space-y-2 pt-1">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block">Daftar tempat kas aktif</span>
+                                <div id="settings-accounts-list" class="space-y-2"></div>
+                            </div>
+                        </div></div>
                     </div>
-                    </div>
-
-                    <!-- PENGATURAN KHUSUS APLIKASI INVENTARIS: TEMPAT BARANG, PENANGGUNG JAWAB & KONDISI UNIT -->
-                <div class="bg-sky-50/70 p-4 rounded-2xl border-2 border-sky-200 space-y-4">
-                    <div>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 block">Pengaturan Aplikasi Inventaris</span>
-                        <h4 class="text-sm font-extrabold text-slate-900 mt-0.5">Kelola Tempat Barang, Penanggung Jawab &amp; Kondisi Unit</h4>
-                        <p class="text-[11px] text-slate-600 mt-0.5">Pilihan yang ditambahkan di sini akan muncul sebagai tombol pencet langsung saat mencatat unit inventaris.</p>
-                    </div>
-
+                </div>
+                <div class="lg-acc lg-glass-card" id="acc-inv">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-inv-body" onclick="lgToggleAcc('inv')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
+                        <span class="lg-card-title">Inventaris: Tempat, PJ &amp; Kondisi</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-inv-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <p class="lg-note">Pilihan yang ditambahkan di sini muncul sebagai tombol saat mencatat unit inventaris.</p>
                     <!-- A. Daftar Pilihan Tempat Barang (Lokasi) -->
                     <div class="bg-white p-3.5 rounded-2xl border border-sky-200 space-y-2.5">
-                        <label class="block text-xs font-extrabold text-slate-800 uppercase">A. Pilihan Tempat Barang / Lokasi</label>
+                        <label class="block text-xs font-extrabold text-slate-800 ">Tempat barang</label>
                         <form onsubmit="handleAddInvLocationSubmit(event)" class="flex gap-2">
                             <input type="text" id="new-inv-location-input" required placeholder="Tambah tempat barang (misal: Lemari Studio Lt.2)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-600">
                             <button type="submit" class="px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold shrink-0">
@@ -1879,7 +2115,7 @@
 
                     <!-- B. Daftar Pilihan Penanggung Jawab (PIC) -->
                     <div class="bg-white p-3.5 rounded-2xl border border-sky-200 space-y-2.5">
-                        <label class="block text-xs font-extrabold text-slate-800 uppercase">B. Pilihan Penanggung Jawab / Peminjam</label>
+                        <label class="block text-xs font-extrabold text-slate-800 ">Penanggung jawab / peminjam</label>
                         <form onsubmit="handleAddInvPicSubmit(event)" class="flex gap-2">
                             <input type="text" id="new-inv-pic-input" required placeholder="Tambah penanggung jawab (misal: Koordinator Foto)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-600">
                             <button type="submit" class="px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold shrink-0">
@@ -1891,10 +2127,10 @@
 
                     <!-- C. Custom Kondisi Unit (Tambah & Kurang Kondisi) -->
                     <div class="bg-white p-3.5 rounded-2xl border border-sky-200 space-y-2.5">
-                        <label class="block text-xs font-extrabold text-slate-800 uppercase">C. Custom Kondisi Unit Inventaris</label>
-                        <form onsubmit="handleAddInvConditionSubmit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                            <input type="text" id="new-inv-cond-label" required placeholder="Nama kondisi (misal: Servis / Dipinjam)..." class="sm:col-span-6 px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-600">
-                            <select id="new-inv-cond-theme" class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                        <label class="block text-xs font-extrabold text-slate-800 ">Kondisi unit</label>
+                        <form onsubmit="handleAddInvConditionSubmit(event)" class="grid grid-cols-1 gap-2">
+                            <input type="text" id="new-inv-cond-label" required placeholder="Nama kondisi (misal: Servis / Dipinjam)..." class=" px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-600">
+                            <select id="new-inv-cond-theme" class=" px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
                                 <option value="emerald">Hijau (Baik)</option>
                                 <option value="rose">Merah (Rusak)</option>
                                 <option value="amber">Kuning (Peringatan)</option>
@@ -1902,58 +2138,42 @@
                                 <option value="purple">Ungu</option>
                                 <option value="slate">Abu-abu</option>
                             </select>
-                            <button type="submit" class="sm:col-span-3 py-2 px-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold">
+                            <button type="submit" class=" py-2 px-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold">
                                 + Kondisi
                             </button>
                         </form>
                         <div id="settings-inv-conditions-list" class="space-y-1.5"></div>
                     </div>
-                </div>
-
-                <!-- TOMBOL BERLOGO HARDISK -->
-                <div class="bg-slate-900 text-white p-4 rounded-2xl border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <line x1="22" y1="12" x2="2" y2="12"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/>
-                                <line x1="6" y1="16" x2="6.01" y2="16"/>
-                                <line x1="10" y1="16" x2="10.01" y2="16"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4 class="text-xs sm:text-sm font-extrabold text-white">Hardisk Penyimpanan Kwitansi</h4>
-                            <p id="settings-hdd-quick-info" class="text-[11px] text-slate-300 mt-0.5">Terpakai: 0.00 MB &bull; 0 Kwitansi JPG</p>
-                        </div>
+                        </div></div>
                     </div>
-                    <button type="button" onclick="openHardiskStorageModal()" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 shrink-0 transition">
-                        <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <line x1="22" y1="12" x2="2" y2="12"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/>
-                            <line x1="6" y1="16" x2="6.01" y2="16"/>
-                            <line x1="10" y1="16" x2="10.01" y2="16"/>
-                        </svg>
-                        <span>Buka Hardisk & Folder</span>
+                </div>
+                <div class="lg-acc lg-glass-card" id="acc-hdd">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-hdd-body" onclick="lgToggleAcc('hdd')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 13l3-8h12l3 8v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5z"/><path d="M3 13h18M7 17h.01M11 17h.01"/></svg></span>
+                        <span class="lg-card-title">Hardisk Kwitansi</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
                     </button>
-                </div>
-
-                <!-- 1. SAKLAR AKTIF/NONAKTIF GRAFIK -->
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
-                    <div>
-                        <h4 class="text-xs font-extrabold text-teal-900 uppercase tracking-wider">1. Tampilkan Grafik Saldo Kas</h4>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Sembunyikan atau tampilkan terminal grafik di halaman utama</p>
+                    <div class="lg-acc-body" id="acc-hdd-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <div class="flex items-center gap-3">
+                                <div class="lg-card-ico" style="background:rgba(14,165,233,.18);color:#0369a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 13l3-8h12l3 8v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5z"/><path d="M3 13h18M7 17h.01M11 17h.01"/></svg></div>
+                                <p id="settings-hdd-quick-info" class="lg-note flex-1">Terpakai: 0.00 MB &bull; 0 Kwitansi JPG</p>
+                            </div>
+                            <button type="button" onclick="openHardiskStorageModal()" class="lg-action pwa"><span>Buka Hardisk &amp; Folder</span></button>
+                        </div></div>
                     </div>
-                    <label class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-300">
-                        <input type="checkbox" id="setting-chart-enabled" onchange="handleChartSettingChange()" class="w-4 h-4 accent-emerald-700">
-                        <span class="text-xs font-extrabold text-slate-800">Aktifkan Grafik</span>
-                    </label>
                 </div>
-
-                <!-- 2. PENGATURAN CADANGAN FILE JSON MANUAL -->
-                <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <div class="lg-acc lg-glass-card" id="acc-json">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-json-body" onclick="lgToggleAcc('json')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 3H5a2 2 0 00-2 2v4a2 2 0 01-2 2 2 2 0 012 2v4a2 2 0 002 2h2M17 3h2a2 2 0 012 2v4a2 2 0 002 2 2 2 0 00-2 2v4a2 2 0 01-2 2h-2"/></svg></span>
+                        <span class="lg-card-title">Cadangan JSON &amp; Sinkron</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-json-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider">2. Cadangan File JSON Lokal (Kas + Inventaris)</h4>
+                            
                             <p class="text-[11px] text-slate-500 mt-0.5">Data sudah tersinkron otomatis ke Cloud. Gunakan ini jika ingin arsip file <code class="font-mono-num">.json</code> offline</p>
                         </div>
                         <span id="fs-api-support-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
@@ -1961,12 +2181,12 @@
                         </span>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                        <div class="sm:col-span-6">
+                    <div class="grid grid-cols-1 gap-3 items-end">
+                        <div class="">
                             <label class="block text-xs font-bold text-slate-700 mb-1">Nama Sub-Folder Penyimpanan (PC)</label>
                             <input type="text" id="setting-json-folder-name" oninput="handleSubfolderNameChange(this.value)" placeholder="json" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono-num font-bold bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
                         </div>
-                        <div class="sm:col-span-6">
+                        <div class="">
                             <button type="button" id="btn-pick-root-dir" onclick="pickRootDirectory()" class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
                                 <svg class="w-4 h-4 text-amber-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
                                 <span>Pilih Lokasi Folder Utama (PC)</span>
@@ -1974,7 +2194,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 gap-3">
                         <button type="button" onclick="handleFloppySaveClick()" class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
                             <svg class="w-4 h-4 text-amber-600 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
@@ -1999,11 +2219,59 @@
                             <input type="file" accept=".json" onchange="handleManualFallbackLoad(this)" class="hidden">
                         </label>
                     </div>
+                        </div></div>
+                    </div>
                 </div>
+                <div class="lg-acc lg-glass-card" id="acc-users">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-users-body" onclick="lgToggleAcc('users')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></span>
+                        <span class="lg-card-title">Pengguna &amp; Password</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-users-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                <div id="admin-users-management-card" class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-xs font-extrabold text-emerald-900  tracking-wider">Kelola Pengguna &amp; Password (Khusus Admin Utama)</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Hanya <strong>Admin Utama</strong> yang dapat menambah pengguna atau mengubah username &amp; password</p>
+                        </div>
+                        <span id="last-editor-summary-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700">
+                            Terakhir: -
+                        </span>
+                    </div>
 
-                <!-- 3. GANTI LOGO ORGANISASI CUSTOM -->
-                <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                    <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider">3. Logo Custom Organisasi (Header Atas)</h4>
+                    <div id="non-admin-user-lock-notice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold">
+                        Anda login bukan sebagai <strong>Admin Utama</strong>. Penambahan &amp; pengeditan akun pengguna dikunci.
+                    </div>
+
+                    <form id="add-user-form" onsubmit="handleAddUserSubmit(event)" class="grid grid-cols-1 gap-2.5 bg-white p-3 rounded-xl border border-slate-200">
+                        <div class="">
+                            <input type="text" id="new-user-name" required placeholder="Nama Pengurus (misal: Mas Ahmad)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
+                        </div>
+                        <div class="">
+                            <input type="text" id="new-user-pass" required placeholder="Password Unik" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono-num font-bold">
+                        </div>
+                        <div class="">
+                            <button type="submit" class="w-full py-2 px-3 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
+                                + Tambah User
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="users-list-container" class="space-y-2"></div>
+                </div>
+                        </div></div>
+                    </div>
+                </div>
+                <div class="lg-acc lg-glass-card" id="acc-logo">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-logo-body" onclick="lgToggleAcc('logo')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2L4 7v13h16V7l-8-5z"/><path d="M9 20v-6h6v6"/></svg></span>
+                        <span class="lg-card-title">Logo Lembaga</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-logo-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
                             <div id="settings-logo-preview" class="w-12 h-12 rounded-2xl bg-emerald-900 text-amber-300 flex items-center justify-center overflow-hidden border border-emerald-700 shrink-0">
@@ -2024,73 +2292,76 @@
                             </button>
                         </div>
                     </div>
-                </div>
-
-                <!-- 4. KELOLA PENGGUNA & PASSWORD UNIK (HANYA ADMIN UTAMA - POIN 3) -->
-                <div id="admin-users-management-card" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider">4. Kelola Pengguna &amp; Password (Khusus Admin Utama)</h4>
-                            <p class="text-[11px] text-slate-500 mt-0.5">Hanya <strong>Admin Utama</strong> yang dapat menambah pengguna atau mengubah username &amp; password</p>
-                        </div>
-                        <span id="last-editor-summary-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700">
-                            Terakhir: -
-                        </span>
+                        </div></div>
                     </div>
-
-                    <div id="non-admin-user-lock-notice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold">
-                        Anda login bukan sebagai <strong>Admin Utama</strong>. Penambahan &amp; pengeditan akun pengguna dikunci.
+                </div>
+                <div class="lg-acc lg-glass-card" id="acc-foto">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-foto-body" onclick="lgToggleAcc('foto')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg></span>
+                        <span class="lg-card-title">Foto Latar</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-foto-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <div>
+                                <span class="text-xs font-extrabold block">Foto latar (Mode Sebagian &amp; Setengah Layar)</span>
+                                <span id="bg-photos-count-label" class="lg-note">0 foto tersimpan di galeri latar</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="lg-action notif cursor-pointer">
+                                    + Tambah
+                                    <input type="file" accept="image/*" multiple onchange="handleBgRandomPhotosUpload(this)" class="hidden">
+                                </label>
+                                <button type="button" onclick="pickNextRandomBgPhoto()" title="Acak ulang foto latar sekarang" class="lg-action pwa">Acak</button>
+                                <button type="button" onclick="clearAllBgRandomPhotos()" title="Hapus semua foto latar" class="lg-action bad">Hapus</button>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-bold">Kejelasan foto latar</span>
+                                    <span id="bg-opacity-value-label" class="font-mono-num font-extrabold text-emerald-700">35%</span>
+                                </div>
+                                <input type="range" id="bg-opacity-slider" min="0" max="100" value="35" oninput="handleBgOpacityChange(this.value)" class="w-full accent-emerald-600">
+                            </div>
+                            <p class="lg-note">Foto yang diunggah tampil di semua perangkat.</p>
+                        </div></div>
                     </div>
-
-                    <form id="add-user-form" onsubmit="handleAddUserSubmit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white p-3 rounded-xl border border-slate-200">
-                        <div class="sm:col-span-5">
-                            <input type="text" id="new-user-name" required placeholder="Nama Pengurus (misal: Mas Ahmad)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
-                        </div>
-                        <div class="sm:col-span-4">
-                            <input type="text" id="new-user-pass" required placeholder="Password Unik" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono-num font-bold">
-                        </div>
-                        <div class="sm:col-span-3">
-                            <button type="submit" class="w-full py-2 px-3 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
-                                + Tambah User
-                            </button>
-                        </div>
-                    </form>
-
-                    <div id="users-list-container" class="space-y-2"></div>
                 </div>
-
-                <!-- 5. TAMBAH TEMPAT KAS BARU -->
-                <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                    <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider">5. Tambah Tempat Kas Baru</h4>
-                    <form onsubmit="handleAddAccount(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                        <div class="sm:col-span-5">
-                            <input type="text" id="new-acc-name" required placeholder="Nama (misal: Bendahara 2)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
-                        </div>
-                        <div class="sm:col-span-3">
-                            <select id="new-acc-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white font-semibold">
-                                <option value="cash">Uang Tunai</option>
-                                <option value="bank">Rekening Bank</option>
-                            </select>
-                        </div>
-                        <div class="sm:col-span-4">
-                            <input type="text" id="new-acc-balance" oninput="formatCurrencyField(this)" inputmode="numeric" placeholder="Saldo Awal (Rp 0)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono-num font-bold bg-white">
-                        </div>
-                        <div class="sm:col-span-12">
-                            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
-                                + Tambahkan Tempat Kas Baru
-                            </button>
-                        </div>
-                    </form>
+                <div class="lg-acc lg-glass-card" id="acc-alpha">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-alpha-body" onclick="lgToggleAcc('alpha')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 3s6 6.2 6 10.5A6 6 0 016 13.5C6 9.2 12 3 12 3z"/></svg></span>
+                        <span class="lg-card-title">Transparansi Kartu</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-alpha-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold">Transparansi semua kartu (Kas, Inventaris, Pengingat)</span>
+                                <span id="card-opacity-value-label" class="font-mono-num font-extrabold text-emerald-700">100%</span>
+                            </div>
+                            <input type="range" id="card-opacity-slider" min="25" max="100" value="100" oninput="handleCardOpacityChange(this.value)" onchange="commitCardOpacityChange(this.value)" class="w-full accent-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <p class="lg-note">Geser ke kiri agar latar tembus di balik kartu. Header setiap app tidak ikut transparan. Untuk satu kartu saja, pakai tombol Warna &amp; Logo pada kartunya.</p>
+                            <p id="card-opacity-shared-note" class="lg-note font-bold text-emerald-700">Berlaku untuk semua akun dan perangkat.</p>
+                        </div></div>
+                    </div>
                 </div>
-
-                <!-- 6. DAFTAR TEMPAT KAS AKTIF -->
-                <div class="space-y-2.5">
-                    <h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">6. Daftar Tempat Kas Aktif</h4>
-                    <div id="settings-accounts-list" class="space-y-2"></div>
+                <div class="lg-acc lg-glass-card" id="acc-chart">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-chart-body" onclick="lgToggleAcc('chart')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span>
+                        <span class="lg-card-title">Grafik Saldo Kas</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-chart-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/50 border border-slate-300/50">
+                                <span class="text-xs font-extrabold">Tampilkan grafik saldo kas di halaman utama</span>
+                                <input type="checkbox" id="setting-chart-enabled" onchange="handleChartSettingChange()" class="w-5 h-5 accent-emerald-700 shrink-0">
+                            </label>
+                        </div></div>
+                    </div>
                 </div>
                 </div>
             </div>
-        </div>
+        </aside>
     </div>
 
     <!-- ==================== MODAL HARDISK PENYIMPANAN KWITANSI ==================== -->
@@ -2213,9 +2484,16 @@
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Lokasi Kegiatan</label>
-                    <input type="text" id="rem-event-desc" placeholder="Contoh: Halaman Masjid Sunan Muria — Jam 19.30 WIB" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-8">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Lokasi Kegiatan</label>
+                        <input type="text" id="rem-event-desc" placeholder="Contoh: Halaman Masjid Sunan Muria" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                    </div>
+                    <div class="sm:col-span-4">
+                        <label for="rem-event-time" class="block text-xs font-bold text-slate-700 mb-1">Jam Kegiatan (WIB)</label>
+                        <input type="time" id="rem-event-time" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold font-mono-num focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                        <p class="text-[10px] text-slate-500 mt-1">Opsional. Tampil di kartu dan notifikasi.</p>
+                    </div>
                 </div>
 
 
@@ -2977,8 +3255,8 @@
             const btnLeft = document.getElementById('btn-half-left');
             const btnRight = document.getElementById('btn-half-right');
 
-            const activeCls = 'p-2.5 rounded-xl border-2 border-amber-400 bg-amber-400/20 text-left transition';
-            const inactiveCls = 'p-2.5 rounded-xl border border-slate-600 bg-slate-800/80 hover:bg-slate-700 text-left transition';
+            const activeCls = 'lg-opt is-on';
+            const inactiveCls = 'lg-opt';
 
             if (btnWide) btnWide.className = screenLayoutState.mode === 'wide' ? activeCls : inactiveCls;
             if (btnMed) btnMed.className = screenLayoutState.mode === 'medium' ? activeCls : inactiveCls;
@@ -2991,11 +3269,11 @@
 
             if (btnLeft && btnRight) {
                 btnLeft.className = screenLayoutState.halfSide === 'left'
-                    ? 'px-3 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-xs font-extrabold'
-                    : 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold';
+                    ? 'lg-chip is-on'
+                    : 'lg-chip';
                 btnRight.className = screenLayoutState.halfSide === 'right'
-                    ? 'px-3 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-xs font-extrabold'
-                    : 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold';
+                    ? 'lg-chip is-on'
+                    : 'lg-chip';
             }
 
             const countLbl = document.getElementById('bg-photos-count-label');
@@ -7962,11 +8240,11 @@
                 if (fStatus === 'past' && diff >= 0) return false;
                 if (q) {
                     const rulesStr = (ev.rules || []).map(r => r.message).join(' ');
-                    const hay = `${ev.title} ${ev.description || ''} ${rulesStr} ${formatIndoDate(getReminderInfo(ev).nextDate || ev.date)} ${remWetonLabel(getReminderInfo(ev).nextDate || ev.date)} ${describeReminderRepeat(ev)}`.toLowerCase();
+                    const hay = `${ev.title} ${ev.description || ''} ${rulesStr} ${formatIndoDate(getReminderInfo(ev).nextDate || ev.date)} ${remWetonLabel(getReminderInfo(ev).nextDate || ev.date)} ${describeReminderRepeat(ev)} ${ev.time ? remTimeText(ev.time) : ''}`.toLowerCase();
                     if (!hay.includes(q)) return false;
                 }
                 return true;
-            }).sort((a, b) => (getReminderInfo(a).nextDate || a.date || '').localeCompare(getReminderInfo(b).nextDate || b.date || ''));
+            }).sort((a, b) => (getReminderInfo(a).nextDate || a.date || '').localeCompare(getReminderInfo(b).nextDate || b.date || '') || (a.time || '99:99').localeCompare(b.time || '99:99'));
 
             const container = document.getElementById('rem-cards-container');
             if (!container) return;
@@ -8030,6 +8308,7 @@
                                 ${statusBadge}
                             </div>
                             <h4 class="font-extrabold text-base text-slate-900 leading-snug">${escapeHTML(ev.title)}</h4>
+                            ${remTimeText(ev.time) ? `<div><span class="rem-time-chip">&#128337; Pukul ${remTimeText(ev.time)}</span></div>` : ''}
                             ${ev.description ? `<p class="text-xs text-slate-600">${escapeHTML(ev.description)}</p>` : ''}
                             ${repeatText ? `<p class="text-[11px] font-bold text-amber-800 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1 inline-block">&#128257; ${escapeHTML(repeatText)}</p>` : ''}
                             <div class="space-y-1.5 pt-1">
@@ -8063,6 +8342,12 @@
             container.appendChild(row);
         }
 
+        // Teks jam kegiatan, mis. "19.30 WIB" (kosong bila jam tidak diisi)
+        function remTimeText(t) {
+            const m = /^(\d{1,2}):(\d{2})/.exec(t || '');
+            return m ? `${m[1].padStart(2, '0')}.${m[2]} WIB` : '';
+        }
+
         function openReminderModal(editId) {
             if (!requireEditMode()) return;
             const rulesList = document.getElementById('rem-rules-editor-list');
@@ -8077,6 +8362,7 @@
                 document.getElementById('rem-event-title').value = ev.title || '';
                 document.getElementById('rem-event-date').value = ev.date || '';
                 document.getElementById('rem-event-desc').value = ev.description || '';
+                document.getElementById('rem-event-time').value = ev.time || '';
                 (ev.rules || []).forEach(r => addReminderRuleRow(r.daysBefore, r.message));
                 fillReminderRepeatForm(ev);
             } else {
@@ -8087,6 +8373,7 @@
                 const defaultDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
                 document.getElementById('rem-event-date').value = defaultDate;
                 document.getElementById('rem-event-desc').value = '';
+                document.getElementById('rem-event-time').value = '';
                 addReminderRuleRow(7, 'Sudah buat pamflet?');
                 addReminderRuleRow(3, 'Sudah siapkan peralatan & konsumsi?');
                 addReminderRuleRow(0, 'Hari-H Kegiatan! Semangat bertugas.');
@@ -8337,6 +8624,7 @@
             const title = document.getElementById('rem-event-title').value.trim();
             const date = document.getElementById('rem-event-date').value;
             const description = document.getElementById('rem-event-desc').value.trim();
+            const time = (document.getElementById('rem-event-time').value || '').trim();
 
             const ruleRows = document.querySelectorAll('#rem-rules-editor-list .rem-rule-row');
             const rules = [];
@@ -8364,6 +8652,7 @@
                 id: editId || ('rem_' + Date.now()),
                 title,
                 date,
+                time,
                 description,
                 rules,
                 repeat: repeatResult.repeat
@@ -8462,7 +8751,7 @@
                             "${escapeHTML(topRule.message)}"
                         </div>
                         <div class="mt-2 flex items-center justify-between text-[11px] text-slate-300">
-                            <span>Tanggal: <strong class="font-mono-num text-white">${remWetonLabel(nextDate || ev.date)}, ${formatIndoDate(nextDate || ev.date)}</strong></span>
+                            <span>Tanggal: <strong class="font-mono-num text-white">${remWetonLabel(nextDate || ev.date)}, ${formatIndoDate(nextDate || ev.date)}${remTimeText(ev.time) ? ' &bull; ' + remTimeText(ev.time) : ''}</strong></span>
                             <button type="button" onclick="switchActiveApp('reminder'); dismissReminderPopup('${popupKey}');" class="text-cyan-300 hover:underline font-bold">
                                 Buka Pengingat &rarr;
                             </button>
@@ -8489,7 +8778,7 @@
                         : `Pengingat H-${diff}: ${ev.title}`;
                     try {
                         showSystemNotification(title, {
-                            body: `${topRule.message} (${remWetonLabel(nextDate || ev.date)}, ${formatIndoDate(nextDate || ev.date)})`,
+                            body: `${topRule.message} (${remWetonLabel(nextDate || ev.date)}, ${formatIndoDate(nextDate || ev.date)}${remTimeText(ev.time) ? ', pukul ' + remTimeText(ev.time) : ''})`,
                             icon: 'logo.png',
                             tag: popupKey
                         }).catch(err => console.error('Notifikasi gagal:', err));
@@ -8603,10 +8892,10 @@
                 return;
             }
             if (Notification.permission === 'granted') {
-                btn.className = 'p-3 rounded-xl bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 border border-emerald-400';
+                btn.className = 'lg-action notif';
                 lbl.textContent = 'Notif Android / iOS Aktif ✓';
             } else if (Notification.permission === 'denied') {
-                btn.className = 'p-3 rounded-xl bg-rose-700 text-white text-xs font-extrabold flex items-center justify-center gap-2';
+                btn.className = 'lg-action bad';
                 lbl.textContent = 'Notif Diblokir Browser';
             } else {
                 lbl.textContent = 'Aktifkan Notif Android / iOS';
@@ -8693,6 +8982,7 @@
             refreshAllAfterDataSync();
             initFirebaseCloudSync();
             setTimeout(() => triggerReminderCheck(false), 600);
+            if (typeof lgHideLoader === 'function') lgHideLoader();
         });
 
         // ===== NAV DOCK: sinkron app aktif + smart hide =====
@@ -8715,6 +9005,285 @@
                 });
             },{passive:true});
         })();
+    </script>
+
+    <!-- ==================== LAPISAN LIQUID GLASS: loader, drawer pengaturan, animasi interaktif ==================== -->
+    <script>
+    (function () {
+        const $ = (id) => document.getElementById(id);
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ---------- Animasi masuk setelah loading ----------
+        function lgReplayEntrance() {
+            if (reduceMotion) return;
+            const wrap = $('app-main-wrapper');
+            if (!wrap) return;
+            Array.from(wrap.children).filter(el => !el.classList.contains('hidden')).slice(0, 8).forEach((el, i) => {
+                el.animate(
+                    [{ opacity: 0, transform: 'translateY(18px) scale(.985)', filter: 'blur(6px)' },
+                     { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+                    { duration: 620, delay: i * 70, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }
+                );
+            });
+        }
+
+        window.lgHideLoader = function () {
+            const el = $('lg-loader');
+            if (!el || el.dataset.done) return;
+            el.dataset.done = '1';
+            const wait = Math.max(0, 1100 - performance.now()); // tampil minimal ±1 detik agar tidak berkedip
+            setTimeout(() => {
+                el.classList.add('is-leaving');
+                setTimeout(() => el.remove(), 700);
+                lgReplayEntrance();
+            }, wait);
+        };
+        setTimeout(() => window.lgHideLoader(), 9000); // pengaman: loader tidak akan menutup layar selamanya
+
+        // ---------- Riak cair saat disentuh ----------
+        document.addEventListener('pointerdown', (e) => {
+            if (reduceMotion || (e.button && e.button > 0)) return;
+            const t = e.target.closest && e.target.closest('button,.ui-nav-item,label,summary');
+            if (!t || t.disabled) return;
+            const r = document.createElement('span');
+            r.className = 'lg-ripple';
+            r.style.left = e.clientX + 'px';
+            r.style.top = e.clientY + 'px';
+            document.body.appendChild(r);
+            r.addEventListener('animationend', () => r.remove());
+        }, { passive: true });
+
+        // ---------- Kilau kaca mengikuti kursor (PC) ----------
+        if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+            let raf = 0, last = null;
+            document.addEventListener('pointermove', (e) => {
+                const card = e.target.closest && e.target.closest('.app-card-surface');
+                if (!card) return;
+                last = { card, x: e.clientX, y: e.clientY };
+                if (raf) return;
+                raf = requestAnimationFrame(() => {
+                    raf = 0;
+                    const b = last.card.getBoundingClientRect();
+                    last.card.style.setProperty('--mx', (last.x - b.left) + 'px');
+                    last.card.style.setProperty('--my', (last.y - b.top) + 'px');
+                });
+            }, { passive: true });
+        }
+
+        // ---------- Angka menghitung naik (total kas, unit, kegiatan) ----------
+        function lgWatchCount(id) {
+            const el = $(id);
+            if (!el) return;
+            let shown = 0, anim = 0, lastWritten = null;
+            const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            const run = () => {
+                const txt = el.textContent;
+                if (txt === lastWritten) return;               // tulisan kita sendiri
+                const m = /\d[\d.]*/.exec(txt);
+                if (!m) { shown = 0; return; }
+                const target = parseInt(m[0].replace(/\./g, ''), 10);
+                if (isNaN(target)) return;
+                cancelAnimationFrame(anim);
+                if (reduceMotion || target === shown) { shown = target; return; }
+                const from = shown, t0 = performance.now(), dur = 750;
+                const pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length);
+                const step = (now) => {
+                    const k = Math.min(1, (now - t0) / dur);
+                    const v = from + (target - from) * (1 - Math.pow(1 - k, 3));
+                    lastWritten = k < 1 ? pre + fmt(v) + post : txt;
+                    el.textContent = lastWritten;
+                    if (k < 1) anim = requestAnimationFrame(step); else shown = target;
+                };
+                anim = requestAnimationFrame(step);
+            };
+            new MutationObserver(run).observe(el, { childList: true, characterData: true, subtree: true });
+            run();
+        }
+        ['total-all-balance', 'inv-header-total-units', 'rem-header-total-events'].forEach(lgWatchCount);
+
+        // ---------- Sinkron isi drawer dengan keadaan aplikasi ----------
+        function lgSyncDrawer() {
+            const edit = (typeof isEditMode !== 'undefined') && isEditMode && (typeof currentLoggedInUser !== 'undefined') && !!currentLoggedInUser;
+            const box = $('lg-mode');
+            if (box) {
+                box.dataset.edit = edit ? '1' : '0';
+                $('lg-mode-title').textContent = edit ? 'Mode Edit' : 'Mode Baca';
+                $('lg-mode-desc').textContent = edit
+                    ? 'Masuk sebagai ' + currentLoggedInUser.name + '. Perubahan langsung tersimpan ke cloud dan terlihat di semua perangkat.'
+                    : 'Kamu hanya bisa melihat data. Masuk Mode Edit untuk menambah atau mengubah data.';
+                const btn = $('lg-mode-btn');
+                btn.textContent = edit ? 'Kunci kembali ke Mode Baca' : 'Masuk Mode Edit';
+                btn.classList.toggle('is-warn', edit);
+                $('lg-mode-ico-lock').classList.toggle('hidden', edit);
+                $('lg-mode-ico-pen').classList.toggle('hidden', !edit);
+            }
+            const admin = $('settings-group-admin');
+            if (admin) admin.classList.toggle('hidden', !edit);
+            if (!edit) document.querySelectorAll('#settings-group-admin .lg-acc.is-open').forEach(a => lgSetAcc(a, false));
+            const active = (typeof activeAppModule !== 'undefined') ? activeAppModule : 'kas';
+            document.querySelectorAll('[data-lgapp]').forEach(b => b.classList.toggle('is-on', b.dataset.lgapp === active));
+            const lbl = $('lg-history-last');
+            if (lbl && typeof appState !== 'undefined') {
+                lbl.textContent = appState.lastEditedBy ? (appState.lastEditedBy + ' • ' + (appState.lastEditedAt || '-')) : 'Belum ada riwayat';
+            }
+            const pwaBtn = $('btn-install-pwa');
+            if (pwaBtn && window.matchMedia('(display-mode: standalone)').matches) {
+                pwaBtn.disabled = true;
+                const l = $('pwa-btn-label');
+                if (l) l.textContent = 'Sudah terpasang di perangkat ini';
+            }
+        }
+        window.lgSyncDrawer = lgSyncDrawer;
+
+        function wrap(name, after) {
+            const orig = window[name];
+            if (typeof orig !== 'function') return;
+            window[name] = function () {
+                const out = orig.apply(this, arguments);
+                try { after.apply(this, arguments); } catch (e) { console.error('[lg] ' + name, e); }
+                return out;
+            };
+        }
+        wrap('updateEditModeUI', lgSyncDrawer);
+        wrap('updateAuditDisplays', lgSyncDrawer);
+        wrap('renderHeaderLogo', function () {
+            const src = $('header-logo-container'), dst = $('lg-drawer-logo');
+            if (src && dst) dst.innerHTML = src.innerHTML;
+        });
+        wrap('updateCloudSyncBadge', function (status, label) {
+            const d = $('lg-cloud');
+            if (d) {
+                d.dataset.status = (status === 'connected' || status === 'syncing') ? status : 'offline';
+                $('lg-cloud-text').textContent = label;
+            }
+            const bar = $('lg-syncbar');
+            if (bar) bar.classList.toggle('on', status === 'syncing');
+            const ls = $('lg-loader-sub');
+            if (ls) ls.textContent = label;
+        });
+        wrap('switchActiveApp', function (target) {
+            lgSyncDrawer();
+            if (reduceMotion) return;
+            const id = { kas: 'kas-app-content', inventory: 'inv-app-content', reminder: 'rem-app-content' }[target];
+            const el = id && $(id);
+            if (el) {
+                el.animate(
+                    [{ opacity: 0, transform: 'translateY(16px) scale(.985)', filter: 'blur(8px)' },
+                     { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+                    { duration: 460, easing: 'cubic-bezier(.16,1,.3,1)' }
+                );
+            }
+        });
+
+        // Tab lama (Pengunjung/Admin) diganti kartu bertingkat: cukup sinkronkan tampilan.
+        window.showSettingsTab = function () { lgSyncDrawer(); };
+
+        // ---------- Akordeon: judul dulu, isi muncul saat dipencet ----------
+        function lgSetAcc(el, open) {
+            el.classList.toggle('is-open', open);
+            const h = el.querySelector('.lg-acc-head');
+            if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        window.lgToggleAcc = function (id) {
+            const el = $('acc-' + id);
+            if (!el) return;
+            const open = !el.classList.contains('is-open');
+            document.querySelectorAll('.lg-acc.is-open').forEach(a => { if (a !== el) lgSetAcc(a, false); });
+            lgSetAcc(el, open);
+            if (open) setTimeout(() => el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }), 320);
+        };
+        window.lgOpenAcc = function (id) {
+            const el = $('acc-' + id);
+            if (!el || el.closest('.hidden')) return;
+            document.querySelectorAll('.lg-acc.is-open').forEach(a => lgSetAcc(a, false));
+            lgSetAcc(el, true);
+            setTimeout(() => el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 340);
+        };
+
+        // ---------- Buka / tutup drawer ----------
+        let closeTimer = 0;
+        const origOpen = window.openSettingsModal;
+        window.openSettingsModal = function (section) {
+            clearTimeout(closeTimer);
+            const modal = $('settings-modal'), drawer = $('settings-drawer');
+            if (modal) modal.classList.remove('is-closing');
+            if (drawer) { drawer.classList.remove('is-settled'); drawer.style.transform = ''; }
+            origOpen.call(this);
+            document.body.classList.add('lg-drawer-open');
+            document.querySelectorAll('.lg-acc.is-open').forEach(a => lgSetAcc(a, false));
+            lgSyncDrawer();
+            const sc = $('lg-drawer-scroll');
+            if (sc) sc.scrollTop = 0;
+            if (typeof section === 'string') window.lgOpenAcc(section);
+        };
+        window.closeSettingsModal = function () {
+            const modal = $('settings-modal');
+            if (!modal || !modal.classList.contains('is-open') || modal.classList.contains('is-closing')) return;
+            document.body.classList.remove('lg-drawer-open');
+            if (reduceMotion) { modal.classList.remove('is-open'); return; }
+            modal.classList.add('is-closing');
+            closeTimer = setTimeout(() => {
+                modal.classList.remove('is-open', 'is-closing');
+                const d = $('settings-drawer');
+                if (d) { d.style.transform = ''; d.classList.remove('is-settled'); }
+            }, 290);
+        };
+        const drawerEl = $('settings-drawer');
+        if (drawerEl) {
+            drawerEl.addEventListener('animationend', (e) => {
+                if (e.animationName === 'lgDrawerIn') drawerEl.classList.add('is-settled');
+            });
+            // Geser ke kiri untuk menutup
+            let sx = 0, sy = 0, dx = 0, tracking = false;
+            drawerEl.addEventListener('touchstart', (e) => {
+                const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; tracking = true;
+            }, { passive: true });
+            drawerEl.addEventListener('touchmove', (e) => {
+                if (!tracking) return;
+                const t = e.touches[0];
+                const mx = t.clientX - sx, my = t.clientY - sy;
+                if (dx === 0 && Math.abs(my) > Math.abs(mx)) { tracking = false; return; }
+                if (mx < 0 && Math.abs(mx) > 8) {
+                    dx = mx;
+                    drawerEl.classList.add('is-dragging', 'is-settled');
+                    drawerEl.style.transform = 'translateX(' + dx + 'px)';
+                }
+            }, { passive: true });
+            drawerEl.addEventListener('touchend', () => {
+                if (!tracking && dx === 0) return;
+                tracking = false;
+                drawerEl.classList.remove('is-dragging');
+                if (dx < -90) { window.closeSettingsModal(); }
+                else { drawerEl.style.transform = ''; }
+                dx = 0;
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            const m = $('settings-modal');
+            if (m && m.classList.contains('is-open')) window.closeSettingsModal();
+        });
+
+        // ---------- Aksi dari dalam drawer ----------
+        window.lgOpenHistory = function () {
+            window.closeSettingsModal();
+            setTimeout(() => { if (typeof openEditHistoryModal === 'function') openEditHistoryModal(); }, 180);
+        };
+        window.lgGoApp = function (app) {
+            switchActiveApp(app);
+            window.closeSettingsModal();
+        };
+        window.lgModeAction = function () {
+            const edit = isEditMode && currentLoggedInUser;
+            if (!edit) { window.closeSettingsModal(); setTimeout(handlePencilButtonClick, 200); }
+            else handlePencilButtonClick();
+        };
+
+        // Keadaan awal
+        const lg0 = $('header-logo-container'), lg1 = $('lg-drawer-logo');
+        if (lg0 && lg1) lg1.innerHTML = lg0.innerHTML;
+        lgSyncDrawer();
+    })();
     </script>
 </body>
 </html>
