@@ -275,11 +275,6 @@
         .app-card-surface,#trend-chart-section{box-shadow:var(--ui-shadow)!important;border-color:rgba(148,163,184,.28)!important;transition:box-shadow .25s ease,transform .25s ease;}
         @media (hover:hover){.app-card-surface:hover{box-shadow:var(--ui-shadow-hover)!important;}}
         /* Header: kilau halus tanpa menimpa warna dari JS */
-        #main-app-header{position:relative;overflow:hidden;box-shadow:0 10px 30px -12px rgba(6,78,59,.55)!important;padding-top:max(1.25rem,env(safe-area-inset-top));}
-        #main-app-header::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px 220px at 85% -20%,rgba(255,255,255,.16),transparent 65%),linear-gradient(135deg,rgba(255,255,255,.07),transparent 45%);}
-        #main-app-header>*{position:relative;}
-        #header-logo-container{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 6px 14px -6px rgba(0,0,0,.45);transition:transform .2s ease;}
-        #header-logo-container:hover{transform:rotate(-4deg) scale(1.06);}
         /* Tombol: umpan balik sentuh yang jelas */
         button{transition:transform .12s ease,filter .2s ease,background-color .2s ease,box-shadow .2s ease,border-color .2s ease;}
         button:not(:disabled):active{transform:scale(.97);}
@@ -394,8 +389,6 @@
         body.dark-mode .app-card-surface .bg-white,body.dark-mode .app-card-surface .bg-slate-50{background-color:rgba(30,41,59,.55)!important;}
 
         /* Header tetap solid (aturan sebelumnya), dibuat mengilap seperti kaca tebal */
-        #main-app-header{border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(0,0,0,.18),0 16px 40px -14px rgba(6,78,59,.6)!important;}
-        #main-app-header::before{background:radial-gradient(520px 200px at 82% -30%,rgba(255,255,255,.26),transparent 62%),linear-gradient(120deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%)!important;}
 
         /* Dock navigasi */
         #ui-nav{background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 44px -12px rgba(15,23,42,.35)!important;}
@@ -522,12 +515,6 @@
         .lg-mode-desc{font-size:11px;color:#64748b;line-height:1.4;margin-top:1px;}
         .lg-btn{width:100%;padding:10px 12px;border-radius:14px;font-weight:800;font-size:12px;color:#fff;background:linear-gradient(135deg,#059669,#0d9488);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(5,150,105,.8);}
         .lg-btn.is-warn{background:linear-gradient(135deg,#e11d48,#f43f5e);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(225,29,72,.7);}
-        .lg-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;}
-        .lg-app-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;border-radius:15px;font-size:10.5px;font-weight:800;color:#475569;background:transparent;line-height:1.1;text-align:center;}
-        .lg-app-btn svg{width:21px;height:21px;}
-        .lg-app-btn.is-on{color:#fff;background:linear-gradient(135deg,#059669,#0d9488);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -8px rgba(5,150,105,.9);}
-        .lg-app-btn[data-lgapp="inventory"].is-on{background:linear-gradient(135deg,#0369a1,#0ea5e9);}
-        .lg-app-btn[data-lgapp="reminder"].is-on{background:linear-gradient(135deg,#4338ca,#7c3aed);}
         body.dark-mode .lg-app-btn{color:#94a3b8;} body.dark-mode .lg-app-btn.is-on{color:#fff;}
         .lg-link-card{width:100%;display:flex;align-items:center;gap:11px;padding:12px;text-align:left;}
         .lg-link-card .lg-card-ico{background:rgba(14,165,233,.18);color:#0369a1;}
@@ -582,12 +569,96 @@
         @media (max-width:640px){
             .app-card-surface,#trend-chart-section{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);}
         }
+
+        /* ==================================================================== */
+        /* ============ HEADER BERSIH & TRANSPARAN + LATAR GELEMBUNG ========== */
+        /* ==================================================================== */
+        #main-app-header{
+            --hdr-ink:#0f172a;--hdr-mute:#64748b;--hdr-accent:#047857;
+            --hdr-cta:linear-gradient(135deg,#059669,#0d9488);--hdr-cta-glow:rgba(5,150,105,.55);
+            position:relative;overflow:visible;color:var(--hdr-ink);
+            background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+            padding:max(.25rem,env(safe-area-inset-top)) 0 0!important;
+        }
+        #main-app-header[data-app="inventory"]{--hdr-accent:#0369a1;--hdr-cta:linear-gradient(135deg,#0369a1,#0ea5e9);--hdr-cta-glow:rgba(3,105,161,.55);}
+        #main-app-header[data-app="reminder"]{--hdr-accent:#4338ca;--hdr-cta:linear-gradient(135deg,#4338ca,#7c3aed);--hdr-cta-glow:rgba(67,56,202,.55);}
+        body.dark-mode #main-app-header{--hdr-ink:#f1f5f9;--hdr-mute:#94a3b8;--hdr-accent:#6ee7b7;}
+        body.dark-mode #main-app-header[data-app="inventory"]{--hdr-accent:#7dd3fc;}
+        body.dark-mode #main-app-header[data-app="reminder"]{--hdr-accent:#a5b4fc;}
+
+        .hdr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+        .hdr-titles{min-width:0;}
+        .hdr-title{margin:0;font-weight:800;font-size:clamp(1.3rem,4.6vw,1.85rem);line-height:1.15;letter-spacing:-.03em;color:var(--hdr-ink);}
+        .hdr-sub{margin:4px 0 0;font-size:12.5px;line-height:1.45;font-weight:500;color:var(--hdr-mute);}
+        .hdr-actions{display:flex;align-items:center;gap:8px;flex:none;}
+
+        .hdr-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:14px;font-size:12.5px;font-weight:700;color:var(--hdr-ink);
+            background:rgba(255,255,255,.34);border:1px solid rgba(15,23,42,.10);
+            -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
+        .hdr-btn svg{width:17px;height:17px;flex:none;color:var(--hdr-accent);pointer-events:none;}
+        .hdr-btn:hover{background:rgba(255,255,255,.55);}
+        .hdr-btn.hidden{display:none!important;}
+        body.dark-mode .hdr-btn{background:rgba(15,23,42,.35);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+        body.dark-mode .hdr-btn:hover{background:rgba(30,41,59,.55);}
+        @media (max-width:420px){.hdr-btn span{display:none;}.hdr-btn{width:40px;padding:0;}}
+
+        .hdr-edit-pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;margin-top:8px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;max-width:100%;
+            color:#92400e;background:rgba(251,191,36,.22);border:1px solid rgba(245,158,11,.45);}
+        .hdr-edit-pill svg{width:13px;height:13px;flex:none;}
+        .hdr-edit-pill span{overflow:hidden;text-overflow:ellipsis;}
+        .hdr-edit-pill.is-off{display:none;}
+        body.dark-mode .hdr-edit-pill{color:#fcd34d;background:rgba(251,191,36,.14);}
+
+        .hdr-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+        @media (min-width:768px){.hdr-grid-2{grid-template-columns:5fr 7fr;}}
+        .hdr-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px 18px;border-radius:22px;
+            background:rgba(255,255,255,.26);border:1px solid rgba(15,23,42,.08);
+            -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 28px -20px rgba(15,23,42,.35);}
+        body.dark-mode .hdr-card{background:rgba(15,23,42,.30);border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 28px -20px rgba(0,0,0,.7);}
+        .hdr-card-wide{gap:8px;}
+        @media (min-width:640px){.hdr-card-wide{flex-direction:row;align-items:flex-end;justify-content:space-between;}.hdr-card-wide .hdr-note{text-align:right;max-width:46%;}}
+        .hdr-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hdr-accent);}
+        .hdr-label svg{width:14px;height:14px;flex:none;}
+        .hdr-value{margin-top:6px;font-weight:800;font-size:clamp(1.6rem,5.4vw,2.15rem);line-height:1.1;letter-spacing:-.03em;color:var(--hdr-ink);}
+        .hdr-note{margin:0;font-size:12px;line-height:1.45;color:var(--hdr-mute);}
+        .hdr-period{display:grid;grid-template-columns:7fr 5fr;gap:8px;}
+        .hdr-select{width:100%;height:44px;padding:0 12px;border-radius:14px;font-size:14px;font-weight:700;color:var(--hdr-ink);border:1px solid rgba(15,23,42,.12);}
+        .hdr-cta-wrap{padding-top:12px;}
+        .hdr-cta{width:100%;border:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:18px;font-weight:800;font-size:14.5px;color:#fff;background:var(--hdr-cta);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 26px -14px var(--hdr-cta-glow);}
+        .hdr-cta svg{width:19px;height:19px;flex:none;pointer-events:none;}
+        .hdr-cta small{font-size:11.5px;font-weight:600;opacity:.85;}
+        @media (max-width:640px){.hdr-cta small{display:none;}}
+
+        /* ===== Drawer: chip app aktif + pratinjau latar ===== */
+        .lg-pills{display:flex;flex-wrap:wrap;gap:8px;}
+        #lg-active-app{background:rgba(16,185,129,.16);color:#047857;border-color:rgba(16,185,129,.4);}
+        #lg-active-app i{background:#10b981;}
+        #lg-active-app[data-app="inventory"]{background:rgba(14,165,233,.16);color:#0369a1;border-color:rgba(14,165,233,.4);}
+        #lg-active-app[data-app="inventory"] i{background:#0ea5e9;}
+        #lg-active-app[data-app="reminder"]{background:rgba(99,102,241,.16);color:#4338ca;border-color:rgba(99,102,241,.4);}
+        #lg-active-app[data-app="reminder"] i{background:#6366f1;}
+        body.dark-mode #lg-active-app{color:#6ee7b7;} body.dark-mode #lg-active-app[data-app="inventory"]{color:#7dd3fc;} body.dark-mode #lg-active-app[data-app="reminder"]{color:#a5b4fc;}
+        .lg-bgprev{display:block;height:46px;border-radius:12px;margin-bottom:8px;border:1px solid rgba(148,163,184,.35);}
+        .lg-bgprev-liquid{background:radial-gradient(circle at 20% 30%,rgba(16,185,129,.55),transparent 55%),radial-gradient(circle at 80% 40%,rgba(56,189,248,.5),transparent 55%),radial-gradient(circle at 50% 105%,rgba(167,139,250,.45),transparent 60%),linear-gradient(160deg,#e6f4ee,#dbe8f7 50%,#ece4f7);}
+        .lg-bgprev-bubbles{background:radial-gradient(circle at 22% 62%,rgba(16,185,129,.75) 0 9px,transparent 10px),radial-gradient(circle at 48% 28%,rgba(56,189,248,.75) 0 13px,transparent 14px),radial-gradient(circle at 74% 66%,rgba(167,139,250,.75) 0 10px,transparent 11px),radial-gradient(circle at 90% 25%,rgba(251,191,36,.8) 0 7px,transparent 8px),#fff;}
+        body.dark-mode .lg-bgprev-bubbles{background-color:#0a1120;}
+
+        /* ===== Latar "Gelembung Interaktif": putih + gelembung warna yang bereaksi pada scroll & sentuhan ===== */
+        #lg-bubbles{position:absolute;inset:0;width:100%;height:100%;display:none;}
+        body[data-lgbg="bubbles"] #lg-bubbles{display:block;}
+        body[data-lgbg="bubbles"] #lg-bg{background:#ffffff;}
+        body[data-lgbg="bubbles"] #lg-bg i{display:none;}
+        body.dark-mode[data-lgbg="bubbles"] #lg-bg{background:#0a1120;}
+        html:has(body[data-lgbg="bubbles"]){background:#ffffff;}
+        html:has(body.dark-mode[data-lgbg="bubbles"]){background:#0a1120;}
     </style>
 </head>
 <body class="pb-16">
 
     <!-- Latar cair, bar sinkron & animasi loading (Liquid Glass) -->
-    <div id="lg-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="lg-bg" aria-hidden="true"><i></i><i></i><i></i><canvas id="lg-bubbles"></canvas></div>
     <div id="lg-syncbar" aria-hidden="true"></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
         <filter id="lg-goo-filter" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter>
@@ -611,91 +682,42 @@
         <!-- ==================== WADAH APLIKASI UTAMA ==================== -->
         <div id="app-main-wrapper" class="w-full px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-5">
 
-            <!-- ==================== 1. HEADER UTAMA (BERSAMA UNTUK KAS & INVENTARIS) ==================== -->
-            <header id="main-app-header" class="bg-emerald-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-emerald-800 transition-colors duration-300">
-                
-                <!-- Baris Atas: Logo (Bisa Diklik Popup + Switch App), Judul, Badge Mode Baca/Edit & Tombol Utilitas -->
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/15">
-                    <div class="flex items-start sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <!-- LOGO KLIKABLE -> POPUP LOGO + SWITCH 2 APLIKASI -->
-                            <div id="header-logo-container" class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center text-amber-300 shrink-0 overflow-hidden shadow-sm ring-2 ring-transparent">
-                                <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 7v13h16V7l-8-5z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 20v-6h6v6"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <h1 id="header-main-title" class="font-extrabold text-xl sm:text-2xl tracking-tight text-white">Kas Media Sunan Muria</h1>
-                                    <span id="active-app-pill" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-emerald-100 border border-emerald-500/50">
-                                        App Kas
-                                    </span>
-                                    <span id="lock-status-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-amber-400/40 flex items-center gap-1">
-                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                                        <span>Mode Baca</span>
-                                    </span>
-                                    <!-- INDIKATOR STATUS CLOUD REAL-TIME -->
-                                    <span id="cloud-sync-badge" title="Status Sinkronisasi Online Multi-Perangkat" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-950/90 text-cyan-300 border border-cyan-400/40 flex items-center gap-1.5">
-                                        <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                                        <span id="cloud-sync-text">Menghubungkan...</span>
-                                    </span>
-                                </div>
-                                <p id="header-main-subtitle" class="text-xs sm:text-sm text-emerald-200 mt-0.5">
-                                    Pencatatan kas online real-time, transfer antar-akun &amp; arsip bukti JPG
-                                </p>
-                            </div>
-                        </div>
+            <!-- ==================== 1. HEADER (BERSIH & TRANSPARAN, BERSAMA UNTUK KAS, INVENTARIS & PENGINGAT) ==================== -->
+            <header id="main-app-header" class="hdr" data-app="kas">
 
-                        <!-- Tombol Pensil & Riwayat Mobile -->
-                        <div class="lg:hidden flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="handlePencilButtonClick()" id="pencil-btn-mobile" title="Masuk / Kunci Mode Sunting" class="p-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold shadow-sm transition">
-                                <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
-                                </svg>
-                            </button>
-                        </div>
+                <div class="hdr-top">
+                    <div class="hdr-titles">
+                        <h1 id="header-main-title" class="hdr-title">Kas Media Sunan Muria</h1>
+                        <p id="header-main-subtitle" class="hdr-sub">Pencatatan kas online real-time, transfer antar-akun &amp; arsip bukti JPG</p>
+                        <!-- Tampil hanya saat Mode Edit aktif -->
+                        <span id="lock-status-badge" class="hdr-edit-pill is-off"></span>
                     </div>
-
-                    <!-- Bar Tombol Utilitas Header: Hanya Cetak, Riwayat, dan Mode Edit (Disket, Sync & Pengaturan ada di Menu Logo/Switch App) -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <!-- TOMBOL CETAK -->
-                        <button type="button" onclick="handleHeaderPrintButtonClick()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 border border-white/15 transition">
-                            <svg class="w-4 h-4 text-sky-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <div class="hdr-actions">
+                        <!-- Cetak: hanya untuk App Kas & Inventaris (disembunyikan di App Pengingat) -->
+                        <button type="button" id="hdr-print-btn" onclick="handleHeaderPrintButtonClick()" class="hdr-btn" title="Cetak laporan" aria-label="Cetak laporan">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                             <span>Cetak</span>
-                        </button>
-
-                        <!-- TOMBOL MODE EDIT (PENSIL) -->
-                        <button type="button" onclick="handlePencilButtonClick()" id="pencil-btn-desktop" title="Masuk / Kunci Mode Sunting" class="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm transition">
-                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
-                            </svg>
-                            <span id="pencil-btn-label">Mode Edit</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- ==================== SUB-HEADER KHUSUS APLIKASI KAS ==================== -->
+                <!-- ==================== APP KAS ==================== -->
                 <div id="kas-header-subpanel">
-                    <!-- Total Seluruh Kas & Filter Periode Laporan -->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-5 items-stretch">
-                        <div class="md:col-span-5 bg-emerald-950/60 rounded-2xl p-4 border border-emerald-800 flex flex-col justify-between">
+                    <div class="hdr-grid hdr-grid-2">
+                        <div class="hdr-card">
                             <div>
-                                <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider block">Total Seluruh Kas</span>
-                                <div id="total-all-balance" class="font-extrabold text-2xl sm:text-3xl text-white mt-1 font-mono-num">Rp 0</div>
+                                <span class="hdr-label">Total Seluruh Kas</span>
+                                <div id="total-all-balance" class="hdr-value font-mono-num">Rp 0</div>
                             </div>
-                            <p id="total-accounts-subtitle" class="text-xs text-emerald-300 mt-2">
-                                Akumulasi dari 2 tempat kas sampai akhir periode dipilih
-                            </p>
+                            <p id="total-accounts-subtitle" class="hdr-note">Akumulasi dari 2 tempat kas sampai akhir periode dipilih</p>
                         </div>
-
-                        <div class="md:col-span-7 bg-emerald-800/70 rounded-2xl p-4 border border-emerald-700 flex flex-col justify-between">
-                            <label class="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5 mb-2.5">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                Pilih Periode Laporan (Bulan & Tahun):
+                        <div class="hdr-card">
+                            <label class="hdr-label" for="period-month-select">
+                                <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                Periode Laporan
                             </label>
-                            <div class="grid grid-cols-12 gap-2.5">
-                                <select id="period-month-select" onchange="onPeriodChange()" class="col-span-7 bg-white text-slate-900 font-bold text-sm px-3.5 py-2.5 rounded-xl border border-emerald-600 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <div class="hdr-period">
+                                <select id="period-month-select" onchange="onPeriodChange()" class="hdr-select">
                                     <option value="01">Januari</option>
                                     <option value="02">Februari</option>
                                     <option value="03">Maret</option>
@@ -709,87 +731,57 @@
                                     <option value="11">November</option>
                                     <option value="12">Desember</option>
                                 </select>
-                                <select id="period-year-select" onchange="onPeriodChange()" class="col-span-5 bg-white text-slate-900 font-bold text-sm px-3.5 py-2.5 rounded-xl border border-emerald-600 font-mono-num focus:outline-none focus:ring-2 focus:ring-amber-400"></select>
+                                <select id="period-year-select" onchange="onPeriodChange()" class="hdr-select font-mono-num"></select>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Tombol Catat Transaksi: DISEMBUNYIKAN SAAT MODE BACA -->
-                    <div id="main-add-tx-wrapper" class="hidden pt-4">
-                        <button type="button" id="main-add-tx-btn" onclick="openTxModal(null)" class="w-full py-3.5 px-5 rounded-2xl bg-amber-400 hover:bg-amber-500 active:bg-amber-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition">
-                            <svg class="w-5 h-5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                            <span>Catat Transaksi Baru (Pemasukan / Pengeluaran / Pindah Kas)</span>
+                    <!-- Tombol Catat Transaksi: hanya tampil di Mode Edit -->
+                    <div id="main-add-tx-wrapper" class="hidden hdr-cta-wrap">
+                        <button type="button" id="main-add-tx-btn" onclick="openTxModal(null)" class="hdr-cta">
+                            <svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                            <span>Catat Transaksi Baru</span>
+                            <small>Pemasukan · Pengeluaran · Pindah Kas</small>
                         </button>
                     </div>
                 </div>
 
-                <!-- ==================== SUB-HEADER KHUSUS APLIKASI INVENTARIS ==================== -->
+                <!-- ==================== APP INVENTARIS ==================== -->
                 <div id="inv-header-subpanel" class="hidden">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-5 items-stretch">
-                        <div class="md:col-span-6 bg-slate-950/50 rounded-2xl p-4 border border-white/15 flex flex-col justify-between">
+                    <div class="hdr-grid">
+                        <div class="hdr-card hdr-card-wide">
                             <div>
-                                <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider block">Total Seluruh Aset & Unit Inventaris</span>
-                                <div id="inv-header-total-units" class="font-extrabold text-2xl sm:text-3xl text-white mt-1 font-mono-num">0 Unit</div>
+                                <span class="hdr-label">Total Aset &amp; Unit Inventaris</span>
+                                <div id="inv-header-total-units" class="hdr-value font-mono-num">0 Unit</div>
                             </div>
-                            <p id="inv-header-subtitle" class="text-xs text-slate-300 mt-2">
-                                Tersebar di 4 divisi utama Media Sunan Muria
-                            </p>
-                        </div>
-                        <div class="md:col-span-6 bg-white/10 rounded-2xl p-4 border border-white/15 flex flex-col justify-between">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Kelola Divisi &amp; Opsi Inventaris</span>
-                                <button type="button" onclick="openDivisionManagerModal()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
-                                    <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    </svg>
-                                    <span></span>
-                                </button>
-                            </div>
-                            <p class="text-xs text-slate-200 mt-2">
-                                <strong></strong>
-                            </p>
+                            <p id="inv-header-subtitle" class="hdr-note">Tersebar di 4 divisi utama Media Sunan Muria</p>
                         </div>
                     </div>
 
-                    <!-- Tombol Tambah Unit Inventaris (Mode Edit) -->
-                    <div id="inv-add-unit-wrapper" class="hidden pt-4">
-                        <button type="button" onclick="openInvUnitModal(null)" class="w-full py-3.5 px-5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition">
-                            <svg class="w-5 h-5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    <div id="inv-add-unit-wrapper" class="hidden hdr-cta-wrap">
+                        <button type="button" onclick="openInvUnitModal(null)" class="hdr-cta">
+                            <svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                             <span>Catat Unit Inventaris Baru</span>
                         </button>
                     </div>
                 </div>
-                <!-- ==================== SUB-HEADER KHUSUS APLIKASI PENGINGAT ==================== -->
+
+                <!-- ==================== APP PENGINGAT ==================== -->
                 <div id="rem-header-subpanel" class="hidden">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-5 items-stretch">
-                        <div class="md:col-span-6 bg-indigo-950/60 rounded-2xl p-4 border border-indigo-400/20 flex flex-col justify-between">
+                    <div class="hdr-grid">
+                        <div class="hdr-card hdr-card-wide">
                             <div>
-                                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider block">Agenda & Jadwal Pengingat Aktif</span>
-                                <div id="rem-header-total-events" class="font-extrabold text-2xl sm:text-3xl text-white mt-1 font-mono-num">0 Kegiatan</div>
+                                <span class="hdr-label">Agenda &amp; Jadwal Pengingat Aktif</span>
+                                <div id="rem-header-total-events" class="hdr-value font-mono-num">0 Kegiatan</div>
                             </div>
-                            <p id="rem-header-subtitle" class="text-xs text-indigo-200 mt-2">
-                                --
-                            </p>
-                        </div>
-                        <div class="md:col-span-6 bg-white/10 rounded-2xl p-4 border border-white/15 flex flex-col justify-between">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Pengingat Kustom & Notifikasi HP</span>
-                                <button type="button" onclick="openSettingsModal('notif')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold transition">
-                                    Atur Notif HP
-                                </button>
-                            </div>
-                            <p class="text-xs text-slate-200 mt-2">
-                                -&amp;-<em>-</em>).
-                            </p>
+                            <p id="rem-header-subtitle" class="hdr-note">--</p>
                         </div>
                     </div>
 
-                    <!-- Tombol Tambah Kegiatan (Mode Edit) -->
-                    <div id="rem-add-event-wrapper" class="hidden pt-4">
-                        <button type="button" onclick="openReminderModal(null)" class="w-full py-3.5 px-5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition">
-                            <svg class="w-5 h-5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                            <span>Tambah Jadwal Kegiatan &amp; Pengingat Baru</span>
+                    <div id="rem-add-event-wrapper" class="hidden hdr-cta-wrap">
+                        <button type="button" onclick="openReminderModal(null)" class="hdr-cta">
+                            <svg fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                            <span>Tambah Kegiatan &amp; Pengingat Baru</span>
                         </button>
                     </div>
                 </div>
@@ -1953,7 +1945,10 @@
                             <div class="lg-org-sub">Kas, Inventaris &amp; Pengingat</div>
                         </div>
                     </div>
-                    <div id="lg-cloud" class="lg-pill" data-status="syncing"><i></i><span id="lg-cloud-text">Menghubungkan...</span></div>
+                    <div class="lg-pills">
+                        <div id="lg-cloud" class="lg-pill" data-status="syncing" title="Status sinkronisasi cloud"><i></i><span id="lg-cloud-text">Menghubungkan...</span></div>
+                        <div id="lg-active-app" class="lg-pill" data-app="kas" title="App yang sedang dibuka"><i></i><span id="lg-active-app-text">App Kas</span></div>
+                    </div>
                 </section>
 
                 <section class="lg-glass-card lg-mode" id="lg-mode" data-edit="0">
@@ -1965,13 +1960,6 @@
                         </div>
                     </div>
                     <button type="button" class="lg-btn" id="lg-mode-btn" onclick="lgModeAction()">Masuk Mode Edit</button>
-                </section>
-
-                <!-- Pindah app -->
-                <section class="lg-glass-card lg-apps" aria-label="Pilih app">
-                    <button type="button" class="lg-app-btn" data-lgapp="kas" onclick="lgGoApp('kas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h3"/></svg><span>App Kas</span></button>
-                    <button type="button" class="lg-app-btn" data-lgapp="inventory" onclick="lgGoApp('inventory')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>App Inventaris</span></button>
-                    <button type="button" class="lg-app-btn" data-lgapp="reminder" onclick="lgGoApp('reminder')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 20a2 2 0 01-3.4 0"/></svg><span>App Pengingat</span></button>
                 </section>
 
                 <!-- Riwayat (tampil di Mode Baca maupun Mode Edit) -->
@@ -1990,7 +1978,7 @@
                 <div class="lg-acc lg-glass-card" id="acc-notif">
                     <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-notif-body" onclick="lgToggleAcc('notif')">
                         <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 20a2 2 0 01-3.4 0"/></svg></span>
-                        <span class="lg-card-title">Notifikasi Android / iOS</span>
+                        <span class="lg-card-title">Notifikasi HP &amp; Pengingat Kustom</span>
                         <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
                     </button>
                     <div class="lg-acc-body" id="acc-notif-body" role="region">
@@ -2000,6 +1988,7 @@
                                 <span id="mobile-notif-btn-label">Aktifkan Notif Android / iOS</span>
                             </button>
                             <p id="ios-pwa-hint" class="lg-note">Untuk <strong>iPhone / iOS (Safari)</strong>: ketuk ikon <strong>Bagikan</strong>, pilih <strong>Tambah ke Layar Utama</strong> dulu, baru notifikasi bisa diaktifkan.</p>
+                            <p class="lg-note"><strong>Pengingat kustom</strong> (H-7, H-3, Hari-H, atau jumlah hari bebas) diatur pada form tiap kegiatan di App Pengingat, bagian <em>Aturan Notifikasi Pengingat</em>.</p>
                         </div></div>
                     </div>
                 </div>
@@ -2053,6 +2042,28 @@
                         </div></div>
                     </div>
                 </div>
+                <div class="lg-acc lg-glass-card" id="acc-bg">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-bg-body" onclick="lgToggleAcc('bg')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="15" r="5"/><circle cx="17.5" cy="5.5" r="2"/></svg></span>
+                        <span class="lg-card-title">Latar Belakang</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-bg-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <div class="lg-opts" style="grid-template-columns:repeat(2,1fr)">
+                                <button type="button" id="btn-bg-liquid" onclick="lgSetBgStyle('liquid')" class="lg-opt is-on">
+                                    <span class="lg-bgprev lg-bgprev-liquid"></span>
+                                    <span class="lg-opt-title">Cair</span><span class="lg-opt-sub">Bawaan, bergerak pelan</span>
+                                </button>
+                                <button type="button" id="btn-bg-bubbles" onclick="lgSetBgStyle('bubbles')" class="lg-opt">
+                                    <span class="lg-bgprev lg-bgprev-bubbles"></span>
+                                    <span class="lg-opt-title">Gelembung</span><span class="lg-opt-sub">Putih, interaktif</span>
+                                </button>
+                            </div>
+                            <p class="lg-note">Mode <strong>Gelembung</strong>: latar putih dengan gelembung warna yang bergeser dan meregang mengikuti scroll, menghindar dari kursor atau jari, dan bergoyang saat latar disentuh. Pengaturan ini hanya berlaku di perangkat ini.</p>
+                        </div></div>
+                    </div>
+                </div>
                 </div>
 
                 <!-- Khusus Mode Edit: dibagikan ke semua perangkat -->
@@ -2095,12 +2106,18 @@
                 <div class="lg-acc lg-glass-card" id="acc-inv">
                     <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-inv-body" onclick="lgToggleAcc('inv')">
                         <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
-                        <span class="lg-card-title">Inventaris: Tempat, PJ &amp; Kondisi</span>
+                        <span class="lg-card-title">Inventaris: Divisi, Tempat, PJ &amp; Kondisi</span>
                         <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
                     </button>
                     <div class="lg-acc-body" id="acc-inv-body" role="region">
                         <div class="lg-acc-inner"><div class="lg-acc-pad">
                             <p class="lg-note">Pilihan yang ditambahkan di sini muncul sebagai tombol saat mencatat unit inventaris.</p>
+                    <!-- Kelola Divisi (dipindah dari header App Inventaris) -->
+                    <div class="bg-white p-3.5 rounded-2xl border border-sky-200 space-y-2.5">
+                        <label class="block text-xs font-extrabold text-slate-800 ">Divisi inventaris</label>
+                        <p class="lg-note">Tambah, ubah nama, atau hapus divisi untuk mengelompokkan unit inventaris.</p>
+                        <button type="button" onclick="lgOpenDivisionManager()" class="lg-action pwa"><span>Kelola Divisi</span></button>
+                    </div>
                     <!-- A. Daftar Pilihan Tempat Barang (Lokasi) -->
                     <div class="bg-white p-3.5 rounded-2xl border border-sky-200 space-y-2.5">
                         <label class="block text-xs font-extrabold text-slate-800 ">Tempat barang</label>
@@ -2339,7 +2356,7 @@
                                 <span id="card-opacity-value-label" class="font-mono-num font-extrabold text-emerald-700">100%</span>
                             </div>
                             <input type="range" id="card-opacity-slider" min="25" max="100" value="100" oninput="handleCardOpacityChange(this.value)" onchange="commitCardOpacityChange(this.value)" class="w-full accent-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed">
-                            <p class="lg-note">Geser ke kiri agar latar tembus di balik kartu. Header setiap app tidak ikut transparan. Untuk satu kartu saja, pakai tombol Warna &amp; Logo pada kartunya.</p>
+                            <p class="lg-note">Geser ke kiri agar latar tembus di balik kartu. Header setiap app selalu transparan dan tidak terpengaruh slider ini. Untuk satu kartu saja, pakai tombol Warna &amp; Logo pada kartunya.</p>
                             <p id="card-opacity-shared-note" class="lg-note font-bold text-emerald-700">Berlaku untuk semua akun dan perangkat.</p>
                         </div></div>
                     </div>
@@ -3424,8 +3441,8 @@
 
             const header = document.getElementById('main-app-header');
             const titleEl = document.getElementById('header-main-title');
-            const pillEl = document.getElementById('active-app-pill');
             const subEl = document.getElementById('header-main-subtitle');
+            const printBtn = document.getElementById('hdr-print-btn');
 
             const kasSub = document.getElementById('kas-header-subpanel');
             const invSub = document.getElementById('inv-header-subpanel');
@@ -3441,11 +3458,13 @@
             if (remSub) remSub.classList.add('hidden');
             if (remContent) remContent.classList.add('hidden');
 
+            // Header bersih & transparan: warna aksen diatur lewat atribut data-app (lihat CSS)
+            if (header) header.dataset.app = (targetApp === 'inventory' || targetApp === 'reminder') ? targetApp : 'kas';
+            // Menu Cetak tidak ada di App Pengingat
+            if (printBtn) printBtn.classList.toggle('hidden', targetApp === 'reminder');
+
             if (targetApp === 'inventory') {
-                header.className = 'bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-800 transition-colors duration-300';
                 titleEl.textContent = 'Inventaris Media Sunan Muria';
-                pillEl.textContent = 'App Inventaris';
-                pillEl.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-700 text-sky-100 border border-sky-400/50';
                 subEl.innerHTML = 'Manajemen aset &amp; unit alat per divisi';
 
                 invSub.classList.remove('hidden');
@@ -3453,10 +3472,7 @@
                 renderInventoryPage();
                 showToast('Beralih ke Aplikasi Pencatatan Inventaris');
             } else if (targetApp === 'reminder') {
-                header.className = 'bg-indigo-950 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-indigo-800 transition-colors duration-300';
                 titleEl.textContent = 'Pengingat Kegiatan Media Sunan Muria';
-                pillEl.textContent = 'App Pengingat';
-                pillEl.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-700 text-indigo-100 border border-indigo-400/50';
                 subEl.innerHTML = 'Agenda kegiatan &amp; notifikasi peringatan H-7 / H-3';
 
                 if (remSub) remSub.classList.remove('hidden');
@@ -3464,10 +3480,7 @@
                 renderReminderPage();
                 showToast('Beralih ke Aplikasi Pengingat Kegiatan');
             } else {
-                header.className = 'bg-emerald-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-emerald-800 transition-colors duration-300';
                 titleEl.textContent = 'Kas Media Sunan Muria';
-                pillEl.textContent = 'App Kas';
-                pillEl.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-emerald-100 border border-emerald-500/50';
                 subEl.innerHTML = 'Pencatatan kas online real-time, transfer antar-akun &amp; arsip bukti JPG';
 
                 kasSub.classList.remove('hidden');
@@ -3634,40 +3647,29 @@
             const addInvWrap = document.getElementById('inv-add-unit-wrapper');
             const memoInput = document.getElementById('monthly-memo-input');
             const memoStatus = document.getElementById('memo-save-status');
-            const deskBtn = document.getElementById('pencil-btn-desktop');
-            const deskLabel = document.getElementById('pencil-btn-label');
-            const mobBtn = document.getElementById('pencil-btn-mobile');
 
             if (isEditMode && currentLoggedInUser) {
-                badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 flex items-center gap-1 shadow-sm';
-                badge.innerHTML = `
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
-                    <span>Edit: ${escapeHTML(currentLoggedInUser.name)}</span>
-                `;
+                if (badge) {
+                    badge.className = 'hdr-edit-pill';
+                    badge.innerHTML = `<svg fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg><span>Mode Edit: ${escapeHTML(currentLoggedInUser.name)}</span>`;
+                }
                 if (addTxWrap) addTxWrap.classList.remove('hidden');
                 if (addInvWrap) addInvWrap.classList.remove('hidden');
                 const addRemWrap = document.getElementById('rem-add-event-wrapper');
                 if (addRemWrap) addRemWrap.classList.remove('hidden');
                 if (memoInput) memoInput.disabled = false;
                 if (memoStatus) memoStatus.classList.remove('hidden');
-                if (deskBtn) deskBtn.className = 'hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition';
-                if (deskLabel) deskLabel.textContent = 'Kunci Edit';
-                if (mobBtn) mobBtn.className = 'p-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-sm transition';
             } else {
-                badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-amber-400/40 flex items-center gap-1';
-                badge.innerHTML = `
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                    <span>Mode Baca</span>
-                `;
+                if (badge) {
+                    badge.className = 'hdr-edit-pill is-off';
+                    badge.innerHTML = '';
+                }
                 if (addTxWrap) addTxWrap.classList.add('hidden');
                 if (addInvWrap) addInvWrap.classList.add('hidden');
                 const addRemWrap = document.getElementById('rem-add-event-wrapper');
                 if (addRemWrap) addRemWrap.classList.add('hidden');
                 if (memoInput) memoInput.disabled = true;
                 if (memoStatus) memoStatus.classList.add('hidden');
-                if (deskBtn) deskBtn.className = 'hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm transition';
-                if (deskLabel) deskLabel.textContent = 'Mode Edit';
-                if (mobBtn) mobBtn.className = 'p-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold shadow-sm transition';
             }
             if (typeof applyUiPrefs === 'function') applyUiPrefs();
         }
@@ -3916,6 +3918,9 @@
                 if (container) container.innerHTML = defaultSvg;
                 if (preview) preview.innerHTML = defaultSvg;
             }
+            // Logo lembaga kini hanya tampil di Pengaturan
+            const drawerLogo = document.getElementById('lg-drawer-logo');
+            if (drawerLogo) drawerLogo.innerHTML = appState.customLogo ? `<img src="${appState.customLogo}" alt="Logo">` : defaultSvg;
         }
 
         function handleLogoUpload(input) {
@@ -8203,6 +8208,15 @@
                 }
             });
 
+            const remSubEl = document.getElementById('rem-header-subtitle');
+            if (remSubEl) {
+                const parts = [`${upcomingCount} akan datang`];
+                if (todayCount > 0) parts.push(`${todayCount} hari ini`);
+                if (alertingCount > 0) parts.push(`${alertingCount} sedang diingatkan`);
+                if (pastCount > 0) parts.push(`${pastCount} sudah lewat`);
+                remSubEl.textContent = list.length ? parts.join(' • ') : 'Belum ada kegiatan terjadwal';
+            }
+
             const summaryEl = document.getElementById('rem-summary-cards');
             if (summaryEl) {
                 summaryEl.innerHTML = `
@@ -8797,7 +8811,8 @@
         const UI_PREFS_KEY = 'media_sunan_muria_ui_prefs_v1';
         let uiPrefs = {
             darkMode: false,
-            cardOpacity: 100
+            cardOpacity: 100,
+            bgStyle: 'liquid'
         };
 
         function loadAndApplyUiPrefs() {
@@ -8837,6 +8852,7 @@
             }
             if (valLbl) valLbl.textContent = `${sharedOpacity}%`;
 
+            if (typeof window.lgApplyBg === 'function') window.lgApplyBg();
             updateMobileNotifButtonUI();
         }
 
@@ -9121,7 +9137,12 @@
             if (admin) admin.classList.toggle('hidden', !edit);
             if (!edit) document.querySelectorAll('#settings-group-admin .lg-acc.is-open').forEach(a => lgSetAcc(a, false));
             const active = (typeof activeAppModule !== 'undefined') ? activeAppModule : 'kas';
-            document.querySelectorAll('[data-lgapp]').forEach(b => b.classList.toggle('is-on', b.dataset.lgapp === active));
+            const appNames = { kas: 'App Kas', inventory: 'App Inventaris', reminder: 'App Pengingat' };
+            const appChip = $('lg-active-app');
+            if (appChip) {
+                appChip.dataset.app = appNames[active] ? active : 'kas';
+                $('lg-active-app-text').textContent = appNames[active] || appNames.kas;
+            }
             const lbl = $('lg-history-last');
             if (lbl && typeof appState !== 'undefined') {
                 lbl.textContent = appState.lastEditedBy ? (appState.lastEditedBy + ' • ' + (appState.lastEditedAt || '-')) : 'Belum ada riwayat';
@@ -9269,9 +9290,11 @@
             window.closeSettingsModal();
             setTimeout(() => { if (typeof openEditHistoryModal === 'function') openEditHistoryModal(); }, 180);
         };
-        window.lgGoApp = function (app) {
-            switchActiveApp(app);
+        // Kelola Divisi (dipindah dari header App Inventaris): tutup drawer dulu agar modal tidak tertutup
+        window.lgOpenDivisionManager = function () {
+            if (typeof requireEditMode === 'function' && !requireEditMode()) return;
             window.closeSettingsModal();
+            setTimeout(() => { if (typeof openDivisionManagerModal === 'function') openDivisionManagerModal(); }, 200);
         };
         window.lgModeAction = function () {
             const edit = isEditMode && currentLoggedInUser;
@@ -9279,10 +9302,160 @@
             else handlePencilButtonClick();
         };
 
+        // ---------- Latar "Gelembung Interaktif" ----------
+        const Bub = (function () {
+            const cv = $('lg-bubbles');
+            if (!cv || !cv.getContext) return { start() {}, stop() {} };
+            const ctx = cv.getContext('2d');
+            const PALETTE = [[16, 185, 129], [56, 189, 248], [167, 139, 250], [251, 191, 36], [251, 113, 133], [45, 212, 191]];
+            let W = 0, H = 0, dpr = 1, items = [], raf = 0, wanted = false, lastT = 0, impulse = 0, lastScroll = window.scrollY || 0;
+            const ptr = { x: -9999, y: -9999, on: false };
+            const rnd = (a, b) => a + Math.random() * (b - a);
+
+            function size() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = window.innerWidth; H = window.innerHeight;
+                cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            function build() {
+                const n = W < 640 ? 13 : 20;
+                items = [];
+                for (let i = 0; i < n; i++) {
+                    const z = rnd(0.35, 1);                       // kedalaman: yang dekat lebih besar & bergerak lebih jauh
+                    items.push({
+                        x: rnd(0, W), y: rnd(0, H), z, r: rnd(24, 64) + z * 44,
+                        vx: rnd(-0.12, 0.12), vy: rnd(-0.25, -0.05), ph: rnd(0, 6.28),
+                        c: PALETTE[i % PALETTE.length], glow: 0, wob: 0
+                    });
+                }
+            }
+            function step(dt, t) {
+                let d = impulse; impulse = 0;
+                d = Math.max(-140, Math.min(140, d));
+                const relax = 0.02 * dt;
+                for (const b of items) {
+                    // 1) Scroll: paralaks + dorongan berinersia + sedikit pusaran
+                    if (d) {
+                        b.y -= d * b.z * 0.35;
+                        b.vy -= d * b.z * 0.012;
+                        b.vx += (Math.random() - 0.5) * Math.abs(d) * 0.0035;
+                    }
+                    // 2) Gerak lambat alami (naik pelan + berayun)
+                    b.vx += Math.sin(t * 0.0006 + b.ph) * 0.004 * dt;
+                    b.vx += (0 - b.vx) * relax;
+                    b.vy += (-0.16 * b.z - b.vy) * relax;
+                    // 3) Kursor / jari: gelembung menghindar
+                    if (ptr.on) {
+                        const dx = b.x - ptr.x, dy = b.y - ptr.y, R = b.r + 120;
+                        const dist = Math.hypot(dx, dy) || 1;
+                        if (dist < R) {
+                            const k = 1 - dist / R, f = k * k * 1.7 * dt;
+                            b.vx += (dx / dist) * f; b.vy += (dy / dist) * f;
+                            b.glow = Math.max(b.glow, k);
+                        }
+                    }
+                    b.glow *= 0.93; b.wob *= 0.95;
+                    b.x += b.vx * dt * b.z * 1.6; b.y += b.vy * dt * b.z * 1.6;
+                    // 4) Keluar layar -> muncul lagi dari sisi seberang
+                    const m = b.r * 1.5;
+                    if (b.y < -m) { b.y = H + m; b.x = rnd(0, W); }
+                    else if (b.y > H + m * 1.6) { b.y = -m; b.x = rnd(0, W); }
+                    if (b.x < -m) b.x = W + m; else if (b.x > W + m) b.x = -m;
+                }
+            }
+            function draw(t) {
+                ctx.clearRect(0, 0, W, H);
+                const dark = document.body.classList.contains('dark-mode');
+                ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+                for (const b of items) {
+                    const R = b.c[0], G = b.c[1], B = b.c[2];
+                    const a = (dark ? 0.30 : 0.50) * (0.55 + b.z * 0.45) + b.glow * 0.2;
+                    const sp = Math.hypot(b.vx, b.vy);
+                    const st = Math.min(sp * 0.04, 0.28);                 // meregang searah gerak
+                    const wob = b.wob * Math.sin(t * 0.018) * 0.12;       // bergoyang setelah disentuh
+                    ctx.save();
+                    ctx.translate(b.x, b.y);
+                    ctx.rotate(Math.atan2(b.vy, b.vx));
+                    ctx.scale(1 + st + wob, 1 - st * 0.6 - wob);
+                    const g = ctx.createRadialGradient(-b.r * 0.32, -b.r * 0.34, b.r * 0.06, 0, 0, b.r);
+                    g.addColorStop(0, dark ? `rgba(${R},${G},${B},${a})` : 'rgba(255,255,255,0.80)');
+                    g.addColorStop(0.28, `rgba(${R},${G},${B},${a * 0.78})`);
+                    g.addColorStop(1, `rgba(${R},${G},${B},${a * 0.20})`);
+                    ctx.beginPath(); ctx.arc(0, 0, b.r, 0, 6.2832); ctx.fillStyle = g; ctx.fill();
+                    ctx.lineWidth = 1.2; ctx.strokeStyle = `rgba(${R},${G},${B},${a * 0.55})`; ctx.stroke();
+                    ctx.restore();
+                }
+                ctx.globalCompositeOperation = 'source-over';
+            }
+            function frame(now) {
+                if (!wanted) return;
+                raf = requestAnimationFrame(frame);
+                const dt = Math.min(3, (now - lastT) / 16.67 || 1); lastT = now;
+                step(dt, now); draw(now);
+            }
+            function run() {
+                cancelAnimationFrame(raf);
+                if (!wanted || document.hidden) return;
+                if (reduceMotion) { draw(0); return; }       // pengguna minta kurangi gerakan: tampil statis
+                lastT = performance.now();
+                raf = requestAnimationFrame(frame);
+            }
+            function start() { wanted = true; size(); if (!items.length) build(); run(); }
+            function stop() { wanted = false; cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); }
+
+            window.addEventListener('scroll', () => {
+                const y = window.scrollY || 0; impulse += y - lastScroll; lastScroll = y;
+            }, { passive: true });
+            window.addEventListener('pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; }, { passive: true });
+            window.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') setTimeout(() => { ptr.on = false; }, 500); }, { passive: true });
+            window.addEventListener('pointercancel', () => { ptr.on = false; }, { passive: true });
+            document.documentElement.addEventListener('mouseleave', () => { ptr.on = false; });
+            window.addEventListener('pointerdown', (e) => {
+                if (!wanted || reduceMotion) return;
+                ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true;
+                for (const b of items) {                     // gelombang kejut dari titik sentuh
+                    const dx = b.x - e.clientX, dy = b.y - e.clientY, dist = Math.hypot(dx, dy) || 1;
+                    if (dist < 280) {
+                        const k = 1 - dist / 280;
+                        b.vx += (dx / dist) * k * 5; b.vy += (dy / dist) * k * 5; b.wob = 1; b.glow = 1;
+                    }
+                }
+            }, { passive: true });
+            let rzT = 0;
+            window.addEventListener('resize', () => {
+                clearTimeout(rzT);
+                rzT = setTimeout(() => {
+                    if (!wanted) return;
+                    const oldW = W; size();
+                    if (Math.abs(oldW - W) > 200) build();
+                    if (reduceMotion) draw(0);
+                }, 150);
+            });
+            document.addEventListener('visibilitychange', run);
+            return { start, stop };
+        })();
+
+        window.lgApplyBg = function () {
+            const bubbles = (typeof uiPrefs !== 'undefined') && uiPrefs.bgStyle === 'bubbles';
+            document.body.dataset.lgbg = bubbles ? 'bubbles' : 'liquid';
+            const a = $('btn-bg-liquid'), b = $('btn-bg-bubbles');
+            if (a) a.classList.toggle('is-on', !bubbles);
+            if (b) b.classList.toggle('is-on', bubbles);
+            if (bubbles) Bub.start(); else Bub.stop();
+        };
+        window.lgSetBgStyle = function (style) {
+            uiPrefs.bgStyle = style === 'bubbles' ? 'bubbles' : 'liquid';
+            saveUiPrefs();
+            window.lgApplyBg();
+            if (typeof showToast === 'function') showToast(uiPrefs.bgStyle === 'bubbles' ? 'Latar Gelembung interaktif aktif' : 'Latar Cair (bawaan) aktif');
+        };
+
         // Keadaan awal
         const lg0 = $('header-logo-container'), lg1 = $('lg-drawer-logo');
         if (lg0 && lg1) lg1.innerHTML = lg0.innerHTML;
         lgSyncDrawer();
+        window.lgApplyBg();
     })();
     </script>
 </body>
