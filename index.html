@@ -650,6 +650,8 @@
         body[data-lgbg="bubbles"] #lg-bubbles{display:block;}
         body[data-lgbg="bubbles"] #lg-bg{background:#ffffff;}
         body[data-lgbg="bubbles"] #lg-bg i{display:none;}
+        /* Foto latar kustom disembunyikan saat mode Gelembung, kalau tidak ia menutupi gelembung */
+        body[data-lgbg="bubbles"] #bg-random-photo-layer{display:none!important;}
         body.dark-mode[data-lgbg="bubbles"] #lg-bg{background:#0a1120;}
         html:has(body[data-lgbg="bubbles"]){background:#ffffff;}
         html:has(body.dark-mode[data-lgbg="bubbles"]){background:#0a1120;}
@@ -2042,28 +2044,6 @@
                         </div></div>
                     </div>
                 </div>
-                <div class="lg-acc lg-glass-card" id="acc-bg">
-                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-bg-body" onclick="lgToggleAcc('bg')">
-                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="15" r="5"/><circle cx="17.5" cy="5.5" r="2"/></svg></span>
-                        <span class="lg-card-title">Latar Belakang</span>
-                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-                    </button>
-                    <div class="lg-acc-body" id="acc-bg-body" role="region">
-                        <div class="lg-acc-inner"><div class="lg-acc-pad">
-                            <div class="lg-opts" style="grid-template-columns:repeat(2,1fr)">
-                                <button type="button" id="btn-bg-liquid" onclick="lgSetBgStyle('liquid')" class="lg-opt is-on">
-                                    <span class="lg-bgprev lg-bgprev-liquid"></span>
-                                    <span class="lg-opt-title">Cair</span><span class="lg-opt-sub">Bawaan, bergerak pelan</span>
-                                </button>
-                                <button type="button" id="btn-bg-bubbles" onclick="lgSetBgStyle('bubbles')" class="lg-opt">
-                                    <span class="lg-bgprev lg-bgprev-bubbles"></span>
-                                    <span class="lg-opt-title">Gelembung</span><span class="lg-opt-sub">Putih, interaktif</span>
-                                </button>
-                            </div>
-                            <p class="lg-note">Mode <strong>Gelembung</strong>: latar putih dengan gelembung warna yang bergeser dan meregang mengikuti scroll, menghindar dari kursor atau jari, dan bergoyang saat latar disentuh. Pengaturan ini hanya berlaku di perangkat ini.</p>
-                        </div></div>
-                    </div>
-                </div>
                 </div>
 
                 <!-- Khusus Mode Edit: dibagikan ke semua perangkat -->
@@ -2358,6 +2338,28 @@
                             <input type="range" id="card-opacity-slider" min="25" max="100" value="100" oninput="handleCardOpacityChange(this.value)" onchange="commitCardOpacityChange(this.value)" class="w-full accent-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed">
                             <p class="lg-note">Geser ke kiri agar latar tembus di balik kartu. Header setiap app selalu transparan dan tidak terpengaruh slider ini. Untuk satu kartu saja, pakai tombol Warna &amp; Logo pada kartunya.</p>
                             <p id="card-opacity-shared-note" class="lg-note font-bold text-emerald-700">Berlaku untuk semua akun dan perangkat.</p>
+                        </div></div>
+                    </div>
+                </div>
+                <div class="lg-acc lg-glass-card" id="acc-bg">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-bg-body" onclick="lgToggleAcc('bg')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="15" r="5"/><circle cx="17.5" cy="5.5" r="2"/></svg></span>
+                        <span class="lg-card-title">Latar Belakang</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-bg-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <div class="lg-opts" style="grid-template-columns:repeat(2,1fr)">
+                                <button type="button" id="btn-bg-liquid" onclick="lgSetBgStyle('liquid')" class="lg-opt is-on">
+                                    <span class="lg-bgprev lg-bgprev-liquid"></span>
+                                    <span class="lg-opt-title">Cair</span><span class="lg-opt-sub">Bawaan, bergerak pelan</span>
+                                </button>
+                                <button type="button" id="btn-bg-bubbles" onclick="lgSetBgStyle('bubbles')" class="lg-opt">
+                                    <span class="lg-bgprev lg-bgprev-bubbles"></span>
+                                    <span class="lg-opt-title">Gelembung</span><span class="lg-opt-sub">Putih, interaktif</span>
+                                </button>
+                            </div>
+                            <p class="lg-note">Mode <strong>Gelembung</strong>: latar putih dengan gelembung warna yang bergeser dan meregang mengikuti scroll, menghindar dari kursor atau jari, dan bergoyang saat latar disentuh. Foto latar kustom disembunyikan selama mode ini aktif (tidak dihapus). <strong>Berlaku untuk semua akun dan perangkat.</strong></p>
                         </div></div>
                     </div>
                 </div>
@@ -2875,7 +2877,7 @@
             memos: {
                 '2026-01': 'Saldo awal tahun sudah dicocokkan antara mutasi Rekening BSI dan uang tunai di dompet Bendahara 1.'
             },
-            sharedUiSettings: { cardOpacity: 100 },
+            sharedUiSettings: { cardOpacity: 100, bgStyle: 'liquid' },
             reminders: [
                 {
                     id: 'rem_sample_1',
@@ -8811,8 +8813,7 @@
         const UI_PREFS_KEY = 'media_sunan_muria_ui_prefs_v1';
         let uiPrefs = {
             darkMode: false,
-            cardOpacity: 100,
-            bgStyle: 'liquid'
+            cardOpacity: 100
         };
 
         function loadAndApplyUiPrefs() {
@@ -8890,7 +8891,7 @@
             }
             const v = Math.max(25, Math.min(100, Number(val) || 100));
             if (!appState.sharedUiSettings || typeof appState.sharedUiSettings !== 'object') {
-                appState.sharedUiSettings = { cardOpacity: 100 };
+                appState.sharedUiSettings = { cardOpacity: 100, bgStyle: 'liquid' };
             }
             appState.sharedUiSettings.cardOpacity = v;
             savePersistedData(false, `Mengubah transparansi kartu menjadi ${v}% (berlaku untuk semua perangkat)`);
@@ -9437,7 +9438,7 @@
         })();
 
         window.lgApplyBg = function () {
-            const bubbles = (typeof uiPrefs !== 'undefined') && uiPrefs.bgStyle === 'bubbles';
+            const bubbles = (typeof appState !== 'undefined') && !!appState && !!appState.sharedUiSettings && appState.sharedUiSettings.bgStyle === 'bubbles';
             document.body.dataset.lgbg = bubbles ? 'bubbles' : 'liquid';
             const a = $('btn-bg-liquid'), b = $('btn-bg-bubbles');
             if (a) a.classList.toggle('is-on', !bubbles);
@@ -9445,10 +9446,13 @@
             if (bubbles) Bub.start(); else Bub.stop();
         };
         window.lgSetBgStyle = function (style) {
-            uiPrefs.bgStyle = style === 'bubbles' ? 'bubbles' : 'liquid';
-            saveUiPrefs();
+            if (typeof requireEditMode === 'function' && !requireEditMode()) return;
+            const v = style === 'bubbles' ? 'bubbles' : 'liquid';
+            if (!appState.sharedUiSettings || typeof appState.sharedUiSettings !== 'object') appState.sharedUiSettings = { cardOpacity: 100 };
+            appState.sharedUiSettings.bgStyle = v;
+            savePersistedData(false, v === 'bubbles' ? 'Mengubah latar menjadi Gelembung (semua perangkat)' : 'Mengubah latar menjadi Cair (semua perangkat)');
             window.lgApplyBg();
-            if (typeof showToast === 'function') showToast(uiPrefs.bgStyle === 'bubbles' ? 'Latar Gelembung interaktif aktif' : 'Latar Cair (bawaan) aktif');
+            if (typeof showToast === 'function') showToast(v === 'bubbles' ? 'Latar Gelembung aktif di semua perangkat' : 'Latar Cair aktif di semua perangkat');
         };
 
         // Keadaan awal
