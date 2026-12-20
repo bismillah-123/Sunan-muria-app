@@ -655,6 +655,61 @@
         body.dark-mode[data-lgbg="bubbles"] #lg-bg{background:#0a1120;}
         html:has(body[data-lgbg="bubbles"]){background:#ffffff;}
         html:has(body.dark-mode[data-lgbg="bubbles"]){background:#0a1120;}
+
+        /* ===== Kalender Pengingat ===== */
+        .rem-cal-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+        .rem-ctl-btn,.rem-ctl-sel{height:38px;border-radius:12px;font-size:12.5px;font-weight:700;color:var(--hdr-ink);background:rgba(255,255,255,.5);border:1px solid rgba(15,23,42,.12);padding:0 12px;}
+        .rem-ctl-btn{min-width:38px;display:inline-flex;align-items:center;justify-content:center;}
+        .rem-ctl-btn:hover,.rem-ctl-sel:hover{background:rgba(255,255,255,.75);}
+        .rem-ctl-sel{padding:0 8px;min-width:0;}
+        .rem-ctl-sel option{color:#0f172a;background:#fff;}
+        body.dark-mode .rem-ctl-btn,body.dark-mode .rem-ctl-sel{background:rgba(30,41,59,.6);border-color:rgba(255,255,255,.14);}
+        .rem-seg{display:inline-flex;padding:3px;border-radius:13px;background:rgba(15,23,42,.10);}
+        .rem-seg button{height:32px;padding:0 14px;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--hdr-ink);}
+        .rem-seg button.is-on{background:var(--hdr-accent);color:#fff;}
+        body.dark-mode .rem-seg button.is-on{color:#0f172a;}
+        .rem-ctl-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--hdr-mute);}
+        .rem-cal-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;}
+        .rem-cal-table th{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#64748b;padding:6px 0;text-align:center;}
+        @media(min-width:640px){.rem-cal-table th{font-size:11.5px;}}
+        .rem-cal-table th.is-ahad{color:#e11d48;}
+        .rem-cal-table th.is-jumat{color:#047857;}
+        .rem-cal-table td{padding:0;vertical-align:top;}
+        .rc-cell{display:flex;flex-direction:column;gap:1px;width:100%;height:100%;min-height:62px;padding:4px 5px;border-radius:12px;text-align:left;border:1px solid rgba(100,116,139,.25);background:rgba(255,255,255,.72);transition:background .12s,border-color .12s;}
+        @media(min-width:640px){.rc-cell{min-height:104px;padding:6px 8px;border-radius:14px;}}
+        .rc-cell:hover{background:#eef2ff;border-color:#818cf8;}
+        .rc-cell.is-today{background:#e0e7ff;border-color:#4338ca;box-shadow:inset 0 0 0 2px #4338ca;}
+        .rc-top{display:flex;justify-content:space-between;align-items:baseline;gap:2px;}
+        .rc-num{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:15px;color:#0f172a;line-height:1.1;}
+        @media(min-width:640px){.rc-num{font-size:18px;}}
+        .rc-cell.is-ahad .rc-num{color:#e11d48;}
+        .rc-cell.is-jumat .rc-num{color:#047857;}
+        .rc-alt{font-size:9px;font-weight:700;color:#0d9488;white-space:nowrap;}
+        @media(min-width:640px){.rc-alt{font-size:10.5px;}}
+        .rc-pas{font-size:9px;font-weight:700;color:#b45309;}
+        @media(min-width:640px){.rc-pas{font-size:10.5px;}}
+        .rc-dots{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-top:auto;}
+        .rc-dot{width:6px;height:6px;border-radius:50%;background:#4f46e5;}
+        .rc-dot.rep{background:#f59e0b;}
+        .rc-chips{display:none;}
+        @media(min-width:640px){.rc-dots{display:none;}.rc-chips{display:flex;flex-direction:column;gap:2px;margin-top:3px;}}
+        .rc-chip{font-size:10px;font-weight:700;padding:1px 5px;border-radius:6px;background:rgba(79,70,229,.14);color:#3730a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
+        .rc-chip.rep{background:rgba(245,158,11,.22);color:#92400e;}
+        .rc-more{font-size:9.5px;font-weight:800;color:#64748b;}
+        body.dark-mode .rc-cell{background:rgba(30,41,59,.62);border-color:rgba(148,163,184,.25);}
+        body.dark-mode .rc-cell:hover{background:rgba(51,65,85,.8);}
+        body.dark-mode .rc-cell.is-today{background:rgba(67,56,202,.35);border-color:#a5b4fc;box-shadow:inset 0 0 0 2px #a5b4fc;}
+        body.dark-mode .rc-num{color:#f1f5f9;}
+        body.dark-mode .rc-cell.is-ahad .rc-num{color:#fb7185;}
+        body.dark-mode .rc-cell.is-jumat .rc-num{color:#6ee7b7;}
+        body.dark-mode .rc-alt{color:#5eead4;} body.dark-mode .rc-pas{color:#fcd34d;}
+        body.dark-mode .rc-chip{color:#c7d2fe;background:rgba(99,102,241,.28);} body.dark-mode .rc-chip.rep{color:#fde68a;background:rgba(245,158,11,.26);}
+        .rem-day-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+        .rem-day-info>div{padding:9px 11px;border-radius:14px;background:#f1f5f9;border:1px solid #e2e8f0;}
+        .rem-day-info small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#64748b;}
+        .rem-day-info b{display:block;font-size:13px;font-weight:800;color:#0f172a;margin-top:2px;}
+        body.dark-mode .rem-day-info>div{background:rgba(30,41,59,.7);border-color:#334155;}
+        body.dark-mode .rem-day-info b{color:#f1f5f9;}
     </style>
 </head>
 <body class="pb-16">
@@ -777,6 +832,27 @@
                                 <div id="rem-header-total-events" class="hdr-value font-mono-num">0 Kegiatan</div>
                             </div>
                             <p id="rem-header-subtitle" class="hdr-note">--</p>
+                        </div>
+                    </div>
+
+                    <div class="hdr-card" id="rem-cal-controls" style="margin-top:12px;">
+                        <div class="rem-cal-row">
+                            <button type="button" class="rem-ctl-btn" onclick="remCalShift(-1)" aria-label="Bulan sebelumnya">&#8249;</button>
+                            <select id="rem-cal-month" class="rem-ctl-sel" onchange="remCalSetMonth(this.value)" aria-label="Pilih bulan"></select>
+                            <select id="rem-cal-year" class="rem-ctl-sel" onchange="remCalSetYear(this.value)" aria-label="Pilih tahun"></select>
+                            <button type="button" class="rem-ctl-btn" onclick="remCalShift(1)" aria-label="Bulan berikutnya">&#8250;</button>
+                            <button type="button" class="rem-ctl-btn" onclick="remCalToday()">Hari ini</button>
+                        </div>
+                        <div class="rem-cal-row">
+                            <div class="rem-seg" role="group" aria-label="Jenis kalender">
+                                <button type="button" id="rem-mode-g" onclick="remCalSetMode('g')">Masehi</button>
+                                <button type="button" id="rem-mode-h" onclick="remCalSetMode('h')">Hijriah</button>
+                            </div>
+                            <label class="rem-ctl-lbl">Koreksi Hijriah/Jawa
+                                <select id="rem-hijri-offset" class="rem-ctl-sel" onchange="remCalSetOffset(this.value)">
+                                    <option value="-2">-2 hari</option><option value="-1">-1 hari</option><option value="0">Standar</option><option value="1">+1 hari</option><option value="2">+2 hari</option>
+                                </select>
+                            </label>
                         </div>
                     </div>
 
@@ -1130,9 +1206,6 @@
             <!-- ========================================================================================= -->
             <div id="inv-app-content" class="hidden space-y-5">
 
-                <!-- 1. KOTAK KARTU STATUS INVENTARIS DINAMIS (JUMLAH UNIT + SEMUA KONDISI KUSTOM) -->
-                <section id="inv-status-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></section>
-
                 <!-- 2. DIAGRAM LINGKARAN PERSEBARAN INVENTARIS (PER KONDISI & PER DIVISI) -->
                 <section class="bg-white app-card-surface rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
@@ -1146,6 +1219,9 @@
                             </button>
                             <button type="button" onclick="setInvDonutMode('status')" data-mode="status" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">
                                 Per Kondisi
+                            </button>
+                            <button type="button" onclick="setInvDonutMode('place')" data-mode="place" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                                Per Tempat
                             </button>
                         </div>
                     </div>
@@ -1161,6 +1237,10 @@
                                     <span id="inv-donut-center-value" class="font-extrabold text-lg text-slate-900 mt-0.5 font-mono-num">0 Unit</span>
                                 </div>
                             </div>
+                            <button type="button" onclick="openInvStatusInfoModal('all')" class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                                <span class="w-5 h-5 rounded-full border-2 border-slate-700 flex items-center justify-center text-[11px] font-serif font-extrabold">i</span>
+                                Rincian semua unit per divisi
+                            </button>
                         </div>
 
                         <div id="inv-donut-legend-list" class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -1213,6 +1293,16 @@
             <!-- ==================== KONTEN UTAMA APLIKASI 3: PENGINGAT KEGIATAN ======================== -->
             <!-- ========================================================================================= -->
             <div id="rem-app-content" class="hidden space-y-5">
+                <!-- Kalender Bulanan -->
+                <section id="rem-calendar-section" class="bg-white app-card-surface rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 sm:p-5 bg-slate-50 app-card-subsurface border-b border-slate-200">
+                        <h3 id="rem-cal-title" class="font-extrabold text-lg sm:text-xl text-slate-900">-</h3>
+                        <p id="rem-cal-sub" class="text-xs text-slate-500 mt-0.5">-</p>
+                    </div>
+                    <div id="rem-cal-table-wrap" class="p-2 sm:p-4"></div>
+                    <p class="px-4 pb-4 text-[11px] text-slate-500">Ketuk tanggal untuk melihat hari, tanggalan Hijriah &amp; Jawa, weton, dan kegiatan pada hari itu. Titik/kotak <span class="font-bold text-indigo-600">ungu</span> = sekali, <span class="font-bold text-amber-600">kuning</span> = berulang.</p>
+                </section>
+
                 <!-- Kartu Ringkasan Pengingat -->
                 <section id="rem-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></section>
 
@@ -1447,16 +1537,19 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1">Foto Alat / Kondisi JPG (Opsional)</label>
                     <div class="border-2 border-dashed border-slate-300 rounded-2xl p-3 text-center bg-slate-50">
                         <input type="file" id="inv-item-photo-input" accept="image/*" onchange="handleInvPhotoUpload(this)" class="hidden">
+                        <input type="file" id="inv-item-photo-cam" accept="image/*" capture="environment" onchange="handleInvPhotoUpload(this)" class="hidden">
                         <div id="inv-photo-upload-prompt">
                             <label for="inv-item-photo-input" class="flex flex-col items-center justify-center gap-1 py-2">
                                 <svg class="w-7 h-7 text-sky-700 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                <span class="text-xs font-bold text-sky-800">Pilih Foto Alat JPG</span>
+                                <span class="text-xs font-bold text-sky-800">Pilih Foto Alat dari Galeri</span>
                             </label>
+                            <button type="button" onclick="openCamera('inv')" class="w-full max-w-xs mx-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold transition">&#128247; Ambil Foto dengan Kamera</button>
                         </div>
                         <div id="inv-photo-preview-container" class="hidden">
                             <img id="inv-photo-preview-img" src="" alt="Preview Alat" class="max-h-32 mx-auto rounded-xl border border-slate-200 object-contain">
                             <div class="mt-2 flex items-center justify-center gap-2">
-                                <label for="inv-item-photo-input" class="px-3 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">Ganti Foto</label>
+                                <button type="button" onclick="openCamera('inv')" class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold">&#128247; Ambil Ulang</button>
+                                <label for="inv-item-photo-input" class="px-3 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">Galeri</label>
                                 <button type="button" onclick="clearInvPhotoPreview()" class="px-3 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Hapus Foto</button>
                             </div>
                         </div>
@@ -1861,19 +1954,22 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1">Lampiran Bukti / Nota JPG (Opsional)</label>
                     <div class="border-2 border-dashed border-slate-300 rounded-2xl p-3 text-center bg-slate-50">
                         <input type="file" id="tx-receipt" accept="image/*" onchange="handleReceiptUpload(this)" class="hidden">
+                        <input type="file" id="tx-receipt-cam" accept="image/*" capture="environment" onchange="handleReceiptUpload(this)" class="hidden">
 
                         <div id="receipt-upload-prompt">
                             <label for="tx-receipt" class="flex flex-col items-center justify-center gap-1 py-2">
                                 <svg class="w-7 h-7 text-emerald-700 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                <span class="text-xs font-bold text-emerald-800">Pilih Gambar Nota JPG / Kamera HP</span>
+                                <span class="text-xs font-bold text-emerald-800">Pilih Gambar Nota dari Galeri</span>
                                 <span class="text-[11px] text-slate-500">Otomatis dikompres agar sinkron cepat di semua HP</span>
                             </label>
+                            <button type="button" onclick="openCamera('receipt')" class="w-full max-w-xs mx-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition">&#128247; Ambil Foto dengan Kamera</button>
                         </div>
 
                         <div id="receipt-preview-container" class="hidden">
                             <img id="receipt-preview-img" src="" alt="Preview Nota" class="max-h-36 mx-auto rounded-xl border border-slate-200 object-contain">
                             <div class="mt-2 flex items-center justify-center gap-2">
-                                <label for="tx-receipt" class="px-3 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">Ganti Foto</label>
+                                <button type="button" onclick="openCamera('receipt')" class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">&#128247; Ambil Ulang</button>
+                                <label for="tx-receipt" class="px-3 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">Galeri</label>
                                 <button type="button" onclick="clearReceiptPreview()" class="px-3 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Hapus Foto</button>
                             </div>
                         </div>
@@ -2509,9 +2605,10 @@
                         <input type="text" id="rem-event-desc" placeholder="Contoh: Halaman Masjid Sunan Muria" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
                     </div>
                     <div class="sm:col-span-4">
-                        <label for="rem-event-time" class="block text-xs font-bold text-slate-700 mb-1">Jam Kegiatan (WIB)</label>
+                        <label for="rem-event-time" class="block text-xs font-bold text-slate-700 mb-1">Jam Mulai (WIB)</label>
                         <input type="time" id="rem-event-time" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold font-mono-num focus:outline-none focus:ring-2 focus:ring-indigo-600">
-                        <p class="text-[10px] text-slate-500 mt-1">Opsional. Tampil di kartu dan notifikasi.</p>
+                        <label for="rem-event-timeend" class="block text-[11px] font-bold text-slate-600 mt-2 mb-1">Selesai (opsional)</label>
+                        <input type="time" id="rem-event-timeend" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold font-mono-num focus:outline-none focus:ring-2 focus:ring-indigo-600">
                     </div>
                 </div>
 
@@ -2610,6 +2707,53 @@
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DETAIL HARI (KALENDER PENGINGAT) ==================== -->
+    <div id="rem-day-modal" class="modal-overlay" onclick="if(event.target === this) closeRemDayModal()">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 bg-indigo-900 text-white flex items-center justify-between shrink-0">
+                <div class="min-w-0">
+                    <p class="text-[11px] font-bold text-indigo-200 uppercase tracking-wider">Detail Hari</p>
+                    <h3 id="rem-day-title" class="font-extrabold text-lg truncate">-</h3>
+                </div>
+                <button type="button" onclick="closeRemDayModal()" class="p-2 rounded-full bg-indigo-800 hover:bg-indigo-700 text-white shrink-0" aria-label="Tutup">
+                    <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 overflow-y-auto">
+                <div id="rem-day-info" class="rem-day-info"></div>
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Kegiatan Hari Ini</span>
+                        <span id="rem-day-count" class="text-[11px] font-bold text-indigo-700"></span>
+                    </div>
+                    <div id="rem-day-events" class="space-y-2.5"></div>
+                </div>
+                <button type="button" id="rem-day-add-btn" class="w-full py-3 rounded-2xl bg-indigo-900 hover:bg-indigo-950 text-white font-bold text-sm transition">+ Tambah Kegiatan di Tanggal Ini</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KAMERA (JEPRET LANGSUNG UNGGAH + KOMPRES) ==================== -->
+    <div id="cam-modal" class="modal-overlay" style="z-index:10001;" onclick="if(event.target === this) closeCamera()">
+        <div class="bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+            <div class="px-4 py-3 flex items-center justify-between text-white shrink-0">
+                <span id="cam-title" class="font-extrabold text-sm">Ambil Foto</span>
+                <button type="button" onclick="closeCamera()" class="p-2 rounded-full bg-slate-700 hover:bg-slate-600 text-white" aria-label="Tutup kamera">
+                    <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="bg-black flex items-center justify-center">
+                <video id="cam-video" playsinline muted autoplay class="w-full max-h-[62vh] object-contain"></video>
+            </div>
+            <div class="px-5 py-4 grid grid-cols-3 items-center gap-3">
+                <button type="button" onclick="switchCamera()" class="justify-self-start px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">&#128260; Balik</button>
+                <button type="button" id="cam-shutter" onclick="snapCamera()" class="justify-self-center w-16 h-16 rounded-full bg-white border-4 border-slate-400 active:scale-90 transition" aria-label="Jepret foto"></button>
+                <span></span>
+            </div>
+            <p class="text-[11px] text-slate-400 text-center px-4 pb-4">Setelah dijepret, foto langsung dipakai &amp; dikompres otomatis agar ringan.</p>
         </div>
     </div>
 
@@ -5654,6 +5798,103 @@
             }
         }
 
+
+        // ==================== KAMERA LANGSUNG: JEPRET -> KOMPRES -> PAKAI ====================
+        let camStream = null;
+        let camTarget = 'receipt';
+        let camFacing = 'environment';
+
+        function camStop() {
+            if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+            const v = document.getElementById('cam-video');
+            if (v) v.srcObject = null;
+        }
+
+        function camFallbackInput() {
+            const id = camTarget === 'receipt' ? 'tx-receipt-cam' : 'inv-item-photo-cam';
+            const el = document.getElementById(id);
+            if (el) { el.value = ''; el.click(); }
+        }
+
+        async function camStart() {
+            camStop();
+            const v = document.getElementById('cam-video');
+            try {
+                camStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: camFacing }, width: { ideal: 1280 }, height: { ideal: 960 } },
+                    audio: false
+                });
+                v.srcObject = camStream;
+                await v.play();
+            } catch (err) {
+                closeCamera();
+                showToast('Kamera langsung tidak bisa dibuka. Memakai kamera bawaan HP...');
+                camFallbackInput();
+            }
+        }
+
+        function openCamera(target) {
+            camTarget = target === 'inv' ? 'inv' : 'receipt';
+            document.getElementById('cam-title').textContent = camTarget === 'receipt' ? 'Foto Nota / Kwitansi' : 'Foto Unit Inventaris';
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext) {
+                camFallbackInput();
+                return;
+            }
+            document.getElementById('cam-modal').classList.add('is-open');
+            camStart();
+        }
+
+        function closeCamera() {
+            camStop();
+            document.getElementById('cam-modal').classList.remove('is-open');
+        }
+
+        function switchCamera() {
+            camFacing = camFacing === 'environment' ? 'user' : 'environment';
+            camStart();
+        }
+
+        // Kompres: sisi terpanjang max 800px, kualitas JPEG diturunkan bertahap sampai <= ~120 KB
+        function camCompress(canvas) {
+            const MAX_BYTES = 120 * 1024;
+            let q = 0.78, url = canvas.toDataURL('image/jpeg', q);
+            while (url.length * 0.75 > MAX_BYTES && q > 0.42) {
+                q -= 0.06;
+                url = canvas.toDataURL('image/jpeg', q);
+            }
+            return url;
+        }
+
+        function snapCamera() {
+            const v = document.getElementById('cam-video');
+            if (!v || !v.videoWidth) { showToast('Kamera belum siap, tunggu sebentar.'); return; }
+            const MAX_DIM = 800;
+            let w = v.videoWidth, h = v.videoHeight;
+            if (w > MAX_DIM || h > MAX_DIM) {
+                if (w >= h) { h = Math.round((h * MAX_DIM) / w); w = MAX_DIM; }
+                else { w = Math.round((w * MAX_DIM) / h); h = MAX_DIM; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(v, 0, 0, w, h);
+            const dataUrl = camCompress(canvas);
+            const kb = Math.round(dataUrl.length * 0.75 / 1024);
+
+            if (camTarget === 'receipt') {
+                currentReceiptBase64 = dataUrl;
+                document.getElementById('receipt-preview-img').src = dataUrl;
+                document.getElementById('receipt-upload-prompt').classList.add('hidden');
+                document.getElementById('receipt-preview-container').classList.remove('hidden');
+            } else {
+                currentInvPhotoBase64 = dataUrl;
+                document.getElementById('inv-photo-preview-img').src = dataUrl;
+                document.getElementById('inv-photo-upload-prompt').classList.add('hidden');
+                document.getElementById('inv-photo-preview-container').classList.remove('hidden');
+            }
+            closeCamera();
+            showToast(`Foto terpasang & dikompres (±${kb} KB)`);
+        }
+
         function handleReceiptUpload(input) {
             const file = input.files && input.files[0];
             if (!file) return;
@@ -7312,6 +7553,7 @@
             const svgEl = document.getElementById('inv-donut-svg');
             const legendEl = document.getElementById('inv-donut-legend-list');
             document.getElementById('inv-donut-center-value').textContent = `${totalQty} Unit`;
+            const PLACE_COLORS = ['#0284c7', '#059669', '#d97706', '#7c3aed', '#e11d48', '#0d9488', '#4f46e5', '#db2777', '#65a30d', '#ea580c', '#0891b2', '#9333ea', '#475569', '#ca8a04'];
 
             let segments = [];
             if (invDonutMode === 'division') {
@@ -7326,12 +7568,23 @@
                         color: DIVISION_COLORS[idx % DIVISION_COLORS.length]
                     };
                 });
+            } else if (invDonutMode === 'place') {
+                document.getElementById('inv-donut-center-label').textContent = 'Per Tempat';
+                const map = new Map();
+                (invState.items || []).forEach(it => {
+                    const key = (it.note && it.note.trim()) ? it.note.trim() : 'Tanpa Tempat';
+                    map.set(key, (map.get(key) || 0) + Math.max(1, Number(it.qty) || 1));
+                });
+                segments = Array.from(map.entries())
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([label, value], idx) => ({ label, value, color: PLACE_COLORS[idx % PLACE_COLORS.length] }));
             } else {
                 document.getElementById('inv-donut-center-label').textContent = 'Per Kondisi';
                 const conditions = invState.conditions || DEFAULT_CONDITIONS;
                 segments = conditions.map(c => {
                     const tObj = getConditionThemeObj(c.theme);
                     return {
+                        id: c.id,
                         label: c.label,
                         value: statusCounts[c.id] || 0,
                         color: tObj.hex
@@ -7360,15 +7613,21 @@
 
             legendEl.innerHTML = segments.map(seg => {
                 const pct = totalQty > 0 ? Math.round((seg.value / totalQty) * 100) : 0;
+                const infoBtn = (invDonutMode === 'status' && seg.id)
+                    ? `<button type="button" onclick="openInvStatusInfoModal('${seg.id}')" title="Lihat rincian unit ${escapeHTML(seg.label)} per divisi" class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-serif font-extrabold transition shrink-0 hover:text-white" style="border-color:${seg.color};color:${seg.color};" onmouseover="this.style.backgroundColor='${seg.color}'" onmouseout="this.style.backgroundColor='transparent'">i</button>`
+                    : '';
                 return `
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${seg.color};"></span>
-                            <span class="font-bold text-xs text-slate-800 truncate">${escapeHTML(seg.label)}</span>
+                            <span class="font-bold text-xs text-slate-800 truncate" title="${escapeHTML(seg.label)}">${escapeHTML(seg.label)}</span>
                         </div>
-                        <div class="text-right shrink-0">
-                            <span class="font-mono-num font-extrabold text-xs text-slate-900">${seg.value} Unit</span>
-                            <span class="text-[11px] font-bold text-slate-500 ml-1">(${pct}%)</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <div class="text-right">
+                                <span class="font-mono-num font-extrabold text-xs text-slate-900">${seg.value} Unit</span>
+                                <span class="text-[11px] font-bold text-slate-500 ml-1">(${pct}%)</span>
+                            </div>
+                            ${infoBtn}
                         </div>
                     </div>
                 `;
@@ -8191,6 +8450,7 @@
         }
 
         function renderReminderPage() {
+            try { renderRemCalendar(); } catch (err) { console.error('Kalender pengingat:', err); }
             const list = Array.isArray(appState.reminders) ? appState.reminders : [];
             const totalEl = document.getElementById('rem-header-total-events');
             if (totalEl) totalEl.textContent = `${list.length} Kegiatan`;
@@ -8324,7 +8584,7 @@
                                 ${statusBadge}
                             </div>
                             <h4 class="font-extrabold text-base text-slate-900 leading-snug">${escapeHTML(ev.title)}</h4>
-                            ${remTimeText(ev.time) ? `<div><span class="rem-time-chip">&#128337; Pukul ${remTimeText(ev.time)}</span></div>` : ''}
+                            ${remTimeText(ev.time) ? `<div><span class="rem-time-chip">&#128337; Pukul ${remTimeRange(ev)}</span></div>` : ''}
                             ${ev.description ? `<p class="text-xs text-slate-600">${escapeHTML(ev.description)}</p>` : ''}
                             ${repeatText ? `<p class="text-[11px] font-bold text-amber-800 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1 inline-block">&#128257; ${escapeHTML(repeatText)}</p>` : ''}
                             <div class="space-y-1.5 pt-1">
@@ -8364,7 +8624,312 @@
             return m ? `${m[1].padStart(2, '0')}.${m[2]} WIB` : '';
         }
 
-        function openReminderModal(editId) {
+
+        // ==================== KALENDER PENGINGAT (Masehi / Hijriah, Jawa, Weton) ====================
+        const REM_MONTH_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        const REM_HIJRI_MONTHS = ['Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syakban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijjah'];
+        const REM_JAWA_MONTHS = ['Suro', 'Sapar', 'Mulud', 'Bakda Mulud', 'Jumadil Awal', 'Jumadil Akhir', 'Rejeb', 'Ruwah', 'Poso', 'Sawal', 'Dulkangidah', 'Besar'];
+        const REM_NEPTU_DAY = { 0: 5, 1: 4, 2: 3, 3: 7, 4: 8, 5: 6, 6: 9 };
+        const REM_NEPTU_PAS = [5, 9, 7, 4, 8]; // Legi, Pahing, Pon, Wage, Kliwon
+        const REM_CAL_DAY_HEAD = [['Sen', 'Senin', 1], ['Sel', 'Selasa', 2], ['Rab', 'Rabu', 3], ['Kam', 'Kamis', 4], ['Jum', 'Jumat', 5], ['Sab', 'Sabtu', 6], ['Ahd', 'Ahad', 0]];
+        let remCal = { mode: 'g', y: null, m: null };
+        let remHijriOffset = 0;
+        let remDayModalDate = '';
+        try {
+            remHijriOffset = parseInt(localStorage.getItem('rem_hijri_offset') || '0', 10) || 0;
+            if (localStorage.getItem('rem_cal_mode') === 'h') remCal.mode = 'h';
+        } catch (e) { /* abaikan */ }
+
+        const remHijriIntl = (function () {
+            try {
+                const f = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' });
+                const p = f.formatToParts(new Date(Date.UTC(2026, 0, 1, 12)));
+                const g = t => { const x = p.find(q => q.type === t); return x ? parseInt(x.value, 10) : NaN; };
+                if (g('year') >= 1440 && g('year') <= 1460 && g('month') >= 1 && g('day') >= 1) return f;
+            } catch (e) { /* pakai hitungan cadangan */ }
+            return null;
+        })();
+
+        // Hitungan cadangan (kalender Hijriah tabular) bila browser tidak mendukung Intl Islamic
+        function remHijriCivil(u) {
+            const jd = Math.floor(u / 86400000) + 2440588;
+            let l = jd - 1948440 + 10632;
+            const n = Math.floor((l - 1) / 10631);
+            l = l - 10631 * n + 354;
+            const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+            l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+            const m = Math.floor((24 * l) / 709);
+            return { y: 30 * n + j - 30, m, d: l - Math.floor((709 * m) / 24) };
+        }
+
+        function remHijriOf(d) {
+            const u = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + remHijriOffset, 12);
+            if (remHijriIntl) {
+                const p = remHijriIntl.formatToParts(new Date(u));
+                const g = t => { const x = p.find(q => q.type === t); return x ? parseInt(x.value, 10) : 0; };
+                return { y: g('year'), m: g('month'), d: g('day') };
+            }
+            return remHijriCivil(u);
+        }
+
+        // Tanggalan Jawa (Sultan Agung) mengikuti tanggal Hijriah; tahun Jawa (AJ) = tahun Hijriah + 512
+        function remJawaOf(d) {
+            const h = remHijriOf(d);
+            return { y: h.y + 512, m: h.m, d: h.d };
+        }
+        function remHijriText(d) { const h = remHijriOf(d); return `${h.d} ${REM_HIJRI_MONTHS[h.m - 1]} ${h.y} H`; }
+        function remJawaText(d) { const j = remJawaOf(d); return `${j.d} ${REM_JAWA_MONTHS[j.m - 1]} ${j.y} AJ`; }
+        function remDayName(d) { return d.getDay() === 0 ? 'Ahad' : REM_WEEKDAY_NAMES[d.getDay()]; }
+        function remNeptu(d) { return REM_NEPTU_DAY[d.getDay()] + REM_NEPTU_PAS[remPasaranIndex(d)]; }
+
+        function remTimeRange(ev) {
+            const a = remTimeText(ev.time);
+            if (!a) return '';
+            const b = /^(\d{1,2}):(\d{2})/.exec(ev.timeEnd || '');
+            return b ? `${a.replace(' WIB', '')} – ${b[1].padStart(2, '0')}.${b[2]} WIB` : a;
+        }
+
+        // Apakah kegiatan jatuh pada tanggal d (mendukung sekali / tiap tanggal / mingguan / weton)
+        function remOccursOn(ev, d) {
+            const start = remParseYMD(ev.date);
+            if (!start) return false;
+            const rep = remNormalizeRepeat(ev);
+            if (rep.type === 'none') return remToYMD(d) === ev.date;
+            if (d.getTime() < start.getTime()) return false;
+            if (rep.endDate) { const e = remParseYMD(rep.endDate); if (e && d.getTime() > e.getTime()) return false; }
+            if (rep.type === 'weekly') return rep.weekdays.includes(d.getDay());
+            if (rep.type === 'weton') return rep.wetons.length > 0 && remWetonMatches(d, rep.wetons);
+            const months = rep.monthsMode === 'specific' ? rep.months : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+            if (!months.includes(d.getMonth() + 1)) return false;
+            if (rep.yearsMode === 'specific') {
+                const ranges = remParseYears(rep.yearsText).ranges;
+                if (!ranges.some(r => d.getFullYear() >= r[0] && d.getFullYear() <= r[1])) return false;
+            }
+            const dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+            return d.getDate() === Math.min(start.getDate(), dim);
+        }
+
+        function remEventsOn(d) {
+            const list = Array.isArray(appState.reminders) ? appState.reminders : [];
+            return list.filter(ev => remOccursOn(ev, d))
+                .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99') || String(a.title).localeCompare(String(b.title)));
+        }
+
+        function remHijriFirstDay(y, m0) {
+            const est = Math.round((y - 1) * 354.367 + m0 * 29.53059 - 492148);
+            for (let k = -6; k <= 6; k++) {
+                const d = new Date(1970, 0, 1 + est + k);
+                const h = remHijriOf(d);
+                if (h.y === y && h.m === m0 + 1 && h.d === 1) return d;
+            }
+            return new Date(1970, 0, 1 + est);
+        }
+
+        function remCalInit() {
+            if (remCal.y !== null) return;
+            const t = new Date();
+            if (remCal.mode === 'h') { const h = remHijriOf(t); remCal.y = h.y; remCal.m = h.m - 1; }
+            else { remCal.y = t.getFullYear(); remCal.m = t.getMonth(); }
+        }
+
+        function remCalDays() {
+            const days = [];
+            if (remCal.mode === 'g') {
+                const n = new Date(remCal.y, remCal.m + 1, 0).getDate();
+                for (let i = 1; i <= n; i++) days.push(new Date(remCal.y, remCal.m, i));
+            } else {
+                const first = remHijriFirstDay(remCal.y, remCal.m);
+                for (let i = 0; i < 31; i++) {
+                    const d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i);
+                    const h = remHijriOf(d);
+                    if (h.y !== remCal.y || h.m !== remCal.m + 1) break;
+                    days.push(d);
+                }
+            }
+            return days;
+        }
+
+        function remRangeLabel(a, b, names, suffix) {
+            const x = a.m === b.m && a.y === b.y ? `${names[a.m - 1]} ${a.y}` : (a.y === b.y ? `${names[a.m - 1]} – ${names[b.m - 1]} ${a.y}` : `${names[a.m - 1]} ${a.y} – ${names[b.m - 1]} ${b.y}`);
+            return `${x} ${suffix}`;
+        }
+
+        function remSyncCalControls() {
+            const ms = document.getElementById('rem-cal-month');
+            const ys = document.getElementById('rem-cal-year');
+            if (!ms || !ys) return;
+            const names = remCal.mode === 'g' ? REM_MONTH_FULL : REM_HIJRI_MONTHS;
+            if (ms.dataset.mode !== remCal.mode) {
+                ms.innerHTML = names.map((n, i) => `<option value="${i}">${n}</option>`).join('');
+                ms.dataset.mode = remCal.mode;
+            }
+            ms.value = String(remCal.m);
+            const base = remCal.mode === 'g' ? new Date().getFullYear() : remHijriOf(new Date()).y;
+            const from = Math.min(base - 5, remCal.y);
+            const to = Math.max(base + 10, remCal.y);
+            const key = `${remCal.mode}:${from}-${to}`;
+            if (ys.dataset.key !== key) {
+                let o = '';
+                for (let y = from; y <= to; y++) o += `<option value="${y}">${y}${remCal.mode === 'h' ? ' H' : ''}</option>`;
+                ys.innerHTML = o;
+                ys.dataset.key = key;
+            }
+            ys.value = String(remCal.y);
+            const g = document.getElementById('rem-mode-g'), h = document.getElementById('rem-mode-h');
+            if (g) g.classList.toggle('is-on', remCal.mode === 'g');
+            if (h) h.classList.toggle('is-on', remCal.mode === 'h');
+            const off = document.getElementById('rem-hijri-offset');
+            if (off) off.value = String(remHijriOffset);
+        }
+
+        function renderRemCalendar() {
+            const host = document.getElementById('rem-cal-table-wrap');
+            if (!host) return;
+            remCalInit();
+            remSyncCalControls();
+
+            const days = remCalDays();
+            const today = new Date(); today.setHours(0, 0, 0, 0);
+            const todayYMD = remToYMD(today);
+            const first = days[0], last = days[days.length - 1];
+
+            // Judul & subjudul bulan
+            const titleEl = document.getElementById('rem-cal-title');
+            const subEl = document.getElementById('rem-cal-sub');
+            const hA = remHijriOf(first), hB = remHijriOf(last);
+            const jA = remJawaOf(first), jB = remJawaOf(last);
+            if (remCal.mode === 'g') {
+                titleEl.textContent = `${REM_MONTH_FULL[remCal.m]} ${remCal.y}`;
+                subEl.textContent = `Hijriah: ${remRangeLabel(hA, hB, REM_HIJRI_MONTHS, 'H')} • Jawa: ${remRangeLabel(jA, jB, REM_JAWA_MONTHS, 'AJ')}`;
+            } else {
+                titleEl.textContent = `${REM_HIJRI_MONTHS[remCal.m]} ${remCal.y} H`;
+                subEl.textContent = `Masehi: ${formatIndoDate(remToYMD(first))} – ${formatIndoDate(remToYMD(last))} • Jawa: ${remRangeLabel(jA, jB, REM_JAWA_MONTHS, 'AJ')}`;
+            }
+
+            // Susun sel (Senin = kolom pertama)
+            const lead = (first.getDay() + 6) % 7;
+            const cells = [];
+            for (let i = 0; i < lead; i++) cells.push(null);
+            days.forEach(d => cells.push(d));
+            while (cells.length % 7 !== 0) cells.push(null);
+
+            let body = '';
+            for (let r = 0; r < cells.length; r += 7) {
+                body += '<tr>';
+                for (let c = 0; c < 7; c++) {
+                    const d = cells[r + c];
+                    if (!d) { body += '<td><div class="rc-cell" style="visibility:hidden"></div></td>'; continue; }
+                    const ymd = remToYMD(d);
+                    const evs = remEventsOn(d);
+                    const h = remHijriOf(d);
+                    let main, alt;
+                    if (remCal.mode === 'g') {
+                        main = d.getDate();
+                        alt = h.d === 1 ? `1 ${REM_HIJRI_MONTHS[h.m - 1].split(' ')[0].slice(0, 6)}` : String(h.d);
+                    } else {
+                        main = h.d;
+                        alt = (d.getDate() === 1 || d === first) ? `${d.getDate()} ${SHORT_MONTHS[d.getMonth()]}` : String(d.getDate());
+                    }
+                    const cls = ['rc-cell'];
+                    if (ymd === todayYMD) cls.push('is-today');
+                    if (d.getDay() === 0) cls.push('is-ahad');
+                    if (d.getDay() === 5) cls.push('is-jumat');
+                    const chips = evs.slice(0, 2).map(ev => {
+                        const rp = remNormalizeRepeat(ev).type !== 'none';
+                        const t = remTimeText(ev.time) ? ev.time.slice(0, 5) + ' ' : '';
+                        return `<span class="rc-chip${rp ? ' rep' : ''}">${t}${escapeHTML(ev.title)}</span>`;
+                    }).join('') + (evs.length > 2 ? `<span class="rc-more">+${evs.length - 2} lagi</span>` : '');
+                    const dots = evs.slice(0, 4).map(ev => `<span class="rc-dot${remNormalizeRepeat(ev).type !== 'none' ? ' rep' : ''}"></span>`).join('') + (evs.length > 4 ? `<span class="rc-more">+${evs.length - 4}</span>` : '');
+                    body += `<td><button type="button" class="${cls.join(' ')}" onclick="openRemDayModal('${ymd}')" aria-label="${d.getDate()} ${REM_MONTH_FULL[d.getMonth()]} ${d.getFullYear()}${evs.length ? ', ' + evs.length + ' kegiatan' : ''}">
+                        <span class="rc-top"><span class="rc-num">${main}</span><span class="rc-alt">${alt}</span></span>
+                        <span class="rc-pas">${REM_PASARAN[remPasaranIndex(d)]}</span>
+                        ${evs.length ? `<span class="rc-chips">${chips}</span><span class="rc-dots">${dots}</span>` : ''}
+                    </button></td>`;
+                }
+                body += '</tr>';
+            }
+
+            const head = REM_CAL_DAY_HEAD.map(h => `<th class="${h[2] === 0 ? 'is-ahad' : (h[2] === 5 ? 'is-jumat' : '')}"><span class="sm:hidden">${h[0]}</span><span class="hidden sm:inline">${h[1]}</span></th>`).join('');
+            host.innerHTML = `<table class="rem-cal-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+
+            if (document.getElementById('rem-day-modal').classList.contains('is-open') && remDayModalDate) openRemDayModal(remDayModalDate);
+        }
+
+        function remCalShift(delta) {
+            remCalInit();
+            let m = remCal.m + delta, y = remCal.y;
+            while (m < 0) { m += 12; y--; }
+            while (m > 11) { m -= 12; y++; }
+            remCal.m = m; remCal.y = y;
+            renderRemCalendar();
+        }
+        function remCalSetMonth(v) { remCal.m = parseInt(v, 10) || 0; renderRemCalendar(); }
+        function remCalSetYear(v) { remCal.y = parseInt(v, 10) || remCal.y; renderRemCalendar(); }
+        function remCalToday() { remCal.y = null; remCalInit(); renderRemCalendar(); }
+        function remCalSetMode(mode) {
+            remCalInit();
+            if (mode === remCal.mode) return;
+            if (mode === 'h') {
+                const h = remHijriOf(new Date(remCal.y, remCal.m, 15));
+                remCal.mode = 'h'; remCal.y = h.y; remCal.m = h.m - 1;
+            } else {
+                const f = remHijriFirstDay(remCal.y, remCal.m);
+                const mid = new Date(f.getFullYear(), f.getMonth(), f.getDate() + 14);
+                remCal.mode = 'g'; remCal.y = mid.getFullYear(); remCal.m = mid.getMonth();
+            }
+            try { localStorage.setItem('rem_cal_mode', remCal.mode); } catch (e) { /* abaikan */ }
+            renderRemCalendar();
+        }
+        function remCalSetOffset(v) {
+            remHijriOffset = parseInt(v, 10) || 0;
+            try { localStorage.setItem('rem_hijri_offset', String(remHijriOffset)); } catch (e) { /* abaikan */ }
+            if (remCal.mode === 'h') { const t = new Date(); const h = remHijriOf(t); remCal.y = h.y; remCal.m = h.m - 1; }
+            renderRemCalendar();
+        }
+
+        function openRemDayModal(ymd) {
+            const d = remParseYMD(ymd);
+            if (!d) return;
+            remDayModalDate = ymd;
+            document.getElementById('rem-day-title').textContent = `${remDayName(d)}, ${d.getDate()} ${REM_MONTH_FULL[d.getMonth()]} ${d.getFullYear()}`;
+            const pi = remPasaranIndex(d);
+            document.getElementById('rem-day-info').innerHTML = `
+                <div><small>Hari</small><b>${remDayName(d)}</b></div>
+                <div><small>Masehi</small><b>${d.getDate()} ${REM_MONTH_FULL[d.getMonth()]} ${d.getFullYear()}</b></div>
+                <div><small>Tanggalan Hijriah</small><b>${remHijriText(d)}</b></div>
+                <div><small>Tanggalan Jawa</small><b>${remJawaText(d)}</b></div>
+                <div style="grid-column:1/-1"><small>Weton Jawa</small><b>${remDayName(d)} ${REM_PASARAN[pi]} <span style="font-weight:600;opacity:.75">• Neptu ${remNeptu(d)} (${REM_NEPTU_DAY[d.getDay()]} + ${REM_NEPTU_PAS[pi]})</span></b></div>`;
+
+            const evs = remEventsOn(d);
+            document.getElementById('rem-day-count').textContent = evs.length ? `${evs.length} kegiatan` : '';
+            const box = document.getElementById('rem-day-events');
+            if (!evs.length) {
+                box.innerHTML = '<div class="p-4 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-dashed border-slate-300">Belum ada kegiatan di hari ini.</div>';
+            } else {
+                box.innerHTML = evs.map(ev => {
+                    const rp = describeReminderRepeat(ev);
+                    const tr = remTimeRange(ev);
+                    const btns = isEditMode ? `<div class="flex items-center gap-1.5 pt-2">
+                            <button type="button" onclick="closeRemDayModal(); openReminderModal('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Edit</button>
+                            <button type="button" onclick="closeRemDayModal(); confirmDeleteReminder('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>
+                        </div>` : '';
+                    return `<div class="p-3.5 rounded-2xl border border-indigo-200 bg-indigo-50/70">
+                        ${tr ? `<span class="rem-time-chip">&#128337; ${tr}</span>` : '<span class="text-[11px] font-bold text-slate-500">Sepanjang hari</span>'}
+                        <h4 class="font-extrabold text-sm text-slate-900 mt-1.5">${escapeHTML(ev.title)}</h4>
+                        ${ev.description ? `<p class="text-xs text-slate-600 mt-0.5">${escapeHTML(ev.description)}</p>` : ''}
+                        ${rp ? `<p class="text-[11px] font-bold text-amber-800 mt-1.5">&#128257; ${escapeHTML(rp)}</p>` : ''}
+                        ${btns}
+                    </div>`;
+                }).join('');
+            }
+            document.getElementById('rem-day-add-btn').onclick = function () { closeRemDayModal(); openReminderModal(null, ymd); };
+            document.getElementById('rem-day-modal').classList.add('is-open');
+        }
+        function closeRemDayModal() {
+            document.getElementById('rem-day-modal').classList.remove('is-open');
+        }
+
+        function openReminderModal(editId, presetDate) {
             if (!requireEditMode()) return;
             const rulesList = document.getElementById('rem-rules-editor-list');
             rulesList.innerHTML = '';
@@ -8379,6 +8944,7 @@
                 document.getElementById('rem-event-date').value = ev.date || '';
                 document.getElementById('rem-event-desc').value = ev.description || '';
                 document.getElementById('rem-event-time').value = ev.time || '';
+                document.getElementById('rem-event-timeend').value = ev.timeEnd || '';
                 (ev.rules || []).forEach(r => addReminderRuleRow(r.daysBefore, r.message));
                 fillReminderRepeatForm(ev);
             } else {
@@ -8386,10 +8952,11 @@
                 document.getElementById('rem-submit-btn').textContent = 'Simpan Jadwal Kegiatan';
                 document.getElementById('rem-event-id').value = '';
                 document.getElementById('rem-event-title').value = '';
-                const defaultDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+                const defaultDate = presetDate || remToYMD(new Date(Date.now() + 7 * 86400000));
                 document.getElementById('rem-event-date').value = defaultDate;
                 document.getElementById('rem-event-desc').value = '';
                 document.getElementById('rem-event-time').value = '';
+                document.getElementById('rem-event-timeend').value = '';
                 addReminderRuleRow(7, 'Sudah buat pamflet?');
                 addReminderRuleRow(3, 'Sudah siapkan peralatan & konsumsi?');
                 addReminderRuleRow(0, 'Hari-H Kegiatan! Semangat bertugas.');
@@ -8471,7 +9038,7 @@
             const startDate = remParseYMD(document.getElementById('rem-event-date').value);
             document.getElementById('rem-repeat-day-label').textContent = startDate ? String(startDate.getDate()) : '-';
             const wetonInfoEl = document.getElementById('rem-event-date-weton');
-            if (wetonInfoEl) wetonInfoEl.textContent = startDate ? 'Weton tanggal ini: ' + remWetonLabel(startDate) : '';
+            if (wetonInfoEl) wetonInfoEl.textContent = startDate ? 'Weton: ' + remWetonLabel(startDate) + ' • ' + remHijriText(startDate) + ' • ' + remJawaText(startDate) : '';
 
             const monthsMode = (document.querySelector('input[name="rem-repeat-months-mode"]:checked') || {}).value || 'specific';
             const yearsMode = (document.querySelector('input[name="rem-repeat-years-mode"]:checked') || {}).value || 'every';
@@ -8641,6 +9208,7 @@
             const date = document.getElementById('rem-event-date').value;
             const description = document.getElementById('rem-event-desc').value.trim();
             const time = (document.getElementById('rem-event-time').value || '').trim();
+            const timeEnd = (document.getElementById('rem-event-timeend').value || '').trim();
 
             const ruleRows = document.querySelectorAll('#rem-rules-editor-list .rem-rule-row');
             const rules = [];
@@ -8669,6 +9237,7 @@
                 title,
                 date,
                 time,
+                timeEnd,
                 description,
                 rules,
                 repeat: repeatResult.repeat
