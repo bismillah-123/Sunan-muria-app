@@ -1,11 +1,11 @@
 {
   "name": "Kas, Inventaris & Pengingat Media Sunan Muria",
-  "short_name": "Media Sunan Muria",
+  "short_name": "Muria Note",
   "description": "Aplikasi Kas, Inventaris, dan Pengingat Kegiatan Media Sunan Muria",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#064e3b",
+  "background_color": "#e6f4ee",
   "theme_color": "#064e3b",
   "icons": [
     { "src": "logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
