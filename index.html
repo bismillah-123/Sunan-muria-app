@@ -757,6 +757,25 @@ var h=document.documentElement;h.classList.add('mode-'+m);h.setAttribute('data-t
         html.mode-lite .app-card-surface,html.mode-lite .app-card-subsurface,html.mode-lite .hdr-card,html.mode-lite .lg-glass-card,html.mode-lite #ui-nav,html.mode-lite #settings-drawer{background:#fff!important;border:1px solid #e2e8f0!important;}
         html.mode-lite button:hover,html.mode-lite .app-card-surface:hover{transform:none!important;filter:none!important;}
         html.mode-lite #btn-toggle-dark-mode{display:none!important;}
+    
+        /* ==================== GAYA LITE: galeri bersih, kotak warna lembut (tanpa animasi) ==================== */
+        html.mode-lite #main-app-header .hdr-top{padding-bottom:12px;border-bottom:1px solid #e5e7eb;}
+        html.mode-lite #main-app-header .hdr-card{background:color-mix(in srgb,var(--t2) 16%,#fff)!important;border:0!important;border-radius:10px;}
+        html.mode-lite #main-app-header .hdr-label{color:color-mix(in srgb,var(--t1) 80%,#000);}
+        html.mode-lite #main-app-header .hdr-cta{background:var(--t1);border-radius:8px;}
+        html.mode-lite #main-app-header .hdr-btn{background:var(--t1);color:#fff;border:0;border-radius:8px;}
+        html.mode-lite #main-app-header .hdr-btn svg{color:#fff;}
+        html.mode-lite #main-app-header .hdr-btn.hidden{display:none!important;}
+        html.mode-lite #app-main-wrapper .app-card-surface{border-radius:10px!important;box-shadow:0 1px 3px rgba(15,23,42,.10),0 4px 12px rgba(15,23,42,.06)!important;}
+        html.mode-lite #app-main-wrapper .app-card-subsurface{background:color-mix(in srgb,var(--t2) 8%,#fff)!important;border-width:0 0 1px!important;}
+        html.mode-lite #app-main-wrapper input:not([type=checkbox]):not([type=radio]):not([type=range]),html.mode-lite #app-main-wrapper select{background-color:#eef1f2!important;border-color:transparent!important;border-radius:8px;}
+        html.mode-lite #ui-nav{border-radius:12px;box-shadow:0 2px 12px rgba(15,23,42,.14)!important;}
+        html.mode-lite #ui-nav .ui-nav-item{border-radius:8px;}
+        @media screen and (min-width:1024px){
+            html.mode-lite body{padding-left:190px;}
+            html.mode-lite #ui-nav,html.mode-lite #ui-nav.nav-hidden{left:0;top:0;bottom:0;transform:none;opacity:1;pointer-events:auto;width:190px;flex-direction:column;justify-content:flex-start;gap:4px;padding:20px 12px;border-radius:0;border-width:0 1px 0 0!important;box-shadow:none!important;}
+            html.mode-lite #ui-nav .ui-nav-item{flex:none;flex-direction:row;justify-content:flex-start;gap:10px;padding:11px 12px;font-size:13px;}
+        }
     </style>
 </head>
 <body class="pb-16">
