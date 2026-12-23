@@ -20,7 +20,12 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
-    <script>try{var _p=JSON.parse(localStorage.getItem('media_sunan_muria_ui_prefs_v1')||'{}');if(_p.darkMode)document.documentElement.classList.add('lg-dark-boot');}catch(e){}</script>
+    <script>(function(){var m=null,t=null;try{m=localStorage.getItem('msm_view_mode');t=localStorage.getItem('msm_theme');}catch(e){}
+var hp=/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700);
+if(m!=='pro'&&m!=='lite')m=hp?'lite':'pro';
+var i=/^[0-6]$/.test(t)?+t:(new Date().getDay()+6)%7;
+var h=document.documentElement;h.classList.add('mode-'+m);h.setAttribute('data-theme',i);})();</script>
+    <script>try{var _p=JSON.parse(localStorage.getItem('media_sunan_muria_ui_prefs_v1')||'{}');if(_p.darkMode&&!document.documentElement.classList.contains('mode-lite'))document.documentElement.classList.add('lg-dark-boot');}catch(e){}</script>
     <style>
         * {
             box-sizing: border-box;
@@ -710,6 +715,48 @@
         .rem-day-info b{display:block;font-size:13px;font-weight:800;color:#0f172a;margin-top:2px;}
         body.dark-mode .rem-day-info>div{background:rgba(30,41,59,.7);border-color:#334155;}
         body.dark-mode .rem-day-info b{color:#f1f5f9;}
+
+        /* ==================== 7 HARI 7 TEMA WARNA ==================== */
+        html[data-theme="0"]{--t1:#047857;--t2:#10b981;--t-rgb:16,185,129;}
+        html[data-theme="1"]{--t1:#1d4ed8;--t2:#3b82f6;--t-rgb:59,130,246;}
+        html[data-theme="2"]{--t1:#6d28d9;--t2:#8b5cf6;--t-rgb:139,92,246;}
+        html[data-theme="3"]{--t1:#be123c;--t2:#f43f5e;--t-rgb:244,63,94;}
+        html[data-theme="4"]{--t1:#0f766e;--t2:#14b8a6;--t-rgb:20,184,166;}
+        html[data-theme="5"]{--t1:#b45309;--t2:#f59e0b;--t-rgb:245,158,11;}
+        html[data-theme="6"]{--t1:#be185d;--t2:#ec4899;--t-rgb:236,72,153;}
+        html[data-theme] #main-app-header[data-app]{--hdr-accent:var(--t1);--hdr-cta:linear-gradient(135deg,var(--t1),var(--t2));--hdr-cta-glow:rgba(var(--t-rgb),.55);}
+        html[data-theme] body.dark-mode #main-app-header[data-app]{--hdr-accent:var(--t2);}
+        html[data-theme] #ui-nav .ui-nav-item.is-active{background:var(--t1);box-shadow:0 8px 18px -6px rgba(var(--t-rgb),.75);}
+        html[data-theme] .hdr-card{border-color:rgba(var(--t-rgb),.45);}
+        html[data-theme] body{background-color:color-mix(in srgb,var(--t2) 9%,#f1f5f9);background-image:radial-gradient(1200px 500px at 10% -10%,rgba(var(--t-rgb),.20),transparent 60%);}
+        html[data-theme] body.dark-mode{background-color:#090d16;}
+        html[data-theme] #lg-bg i:nth-child(1){background:radial-gradient(circle at 40% 40%,rgba(var(--t-rgb),.55),rgba(var(--t-rgb),0) 62%);}
+        html[data-theme] #lg-bg i:nth-child(2){background:radial-gradient(circle,rgba(var(--t-rgb),.34),rgba(var(--t-rgb),0) 62%);}
+        html[data-theme] .lg-goo b,html[data-theme] .lg-loader-track::after{background:linear-gradient(135deg,var(--t1),var(--t2));}
+        html[data-theme] #rem-calendar-section h3{color:var(--t1);}
+        html[data-theme] body.dark-mode #rem-calendar-section h3{color:var(--t2);}
+        html[data-theme] #inv-donut-mode-tabs button.bg-slate-900{background:var(--t1);}
+
+        /* ==================== PILIHAN MODE & TEMA DI PENGATURAN ==================== */
+        #acc-tampilan b{font-size:12px;}
+        .msm-row{display:flex;flex-wrap:wrap;gap:6px;}
+        .msm-btn{flex:1;min-width:64px;padding:8px 6px;border-radius:12px;border:2px solid rgba(100,116,139,.3);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;}
+        .msm-btn i{width:12px;height:12px;border-radius:50%;flex:none;}
+        .msm-btn.is-on{border-color:var(--t1);box-shadow:inset 0 0 0 1px var(--t1);}
+        .msm-note{font-size:10.5px;color:#64748b;}
+
+        /* ==================== DUA KALENDER ==================== */
+        .rem-cal-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:18px;}
+        .rem-cal-duo>div{min-width:0;}
+        .rem-cal-head{padding:2px 4px 6px;}
+
+        /* ==================== MODE LITE: ringan, tanpa animasi, latar putih ==================== */
+        html.mode-lite *,html.mode-lite *::before,html.mode-lite *::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;scroll-behavior:auto!important;}
+        html.mode-lite,html[data-theme].mode-lite body{background:#fff!important;}
+        html.mode-lite #lg-bg,html.mode-lite #lg-loader,html.mode-lite #bg-random-photo-layer,html.mode-lite .lg-ripple{display:none!important;}
+        html.mode-lite .app-card-surface,html.mode-lite .app-card-subsurface,html.mode-lite .hdr-card,html.mode-lite .lg-glass-card,html.mode-lite #ui-nav,html.mode-lite #settings-drawer{background:#fff!important;border:1px solid #e2e8f0!important;}
+        html.mode-lite button:hover,html.mode-lite .app-card-surface:hover{transform:none!important;filter:none!important;}
+        html.mode-lite #btn-toggle-dark-mode{display:none!important;}
     </style>
 </head>
 <body class="pb-16">
@@ -1299,7 +1346,7 @@
                         <h3 id="rem-cal-title" class="font-extrabold text-lg sm:text-xl text-slate-900">-</h3>
                         <p id="rem-cal-sub" class="text-xs text-slate-500 mt-0.5">-</p>
                     </div>
-                    <div id="rem-cal-table-wrap" class="p-2 sm:p-4"></div>
+                    <div id="rem-cal-table-wrap" class="p-2 sm:p-4 rem-cal-duo"></div>
                     <p class="px-4 pb-4 text-[11px] text-slate-500">Ketuk tanggal untuk melihat hari, tanggalan Hijriah &amp; Jawa, weton, dan kegiatan pada hari itu. Titik/kotak <span class="font-bold text-indigo-600">ungu</span> = sekali, <span class="font-bold text-amber-600">kuning</span> = berulang.</p>
                 </section>
 
@@ -1567,7 +1614,7 @@
 
     <!-- ==================== MODAL CETAK INVENTARIS JPG RASIO KERTAS F4 ==================== -->
     <div id="inv-export-modal" class="modal-overlay" onclick="if(event.target === this) closeInvExportModal()">
-        <div class="bg-white w-full max-w-md rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-xl overflow-y-auto max-h-[92vh]">
             <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
                 <div>
                     <h3 class="font-bold text-base sm:text-lg">Cetak Laporan Inventaris</h3>
@@ -1579,10 +1626,19 @@
             </div>
             <div class="p-5 space-y-4">
                 <div>
-                    <label class="block text-xs font-extrabold text-slate-800 uppercase mb-1.5">Pilih Cakupan Divisi</label>
-                    <select id="inv-export-division-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600">
-                        <option value="all">Semua Divisi (Laporan Lengkap)</option>
-                    </select>
+                    <label class="block text-xs font-extrabold text-slate-800 uppercase mb-1.5">Pilih Divisi yang Dicetak</label>
+                    <div class="max-h-52 overflow-y-auto rounded-xl border border-slate-300">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700">
+                                    <th class="py-2 px-3 w-10"><input type="checkbox" id="inv-export-all" onchange="invExportToggleAll(this.checked)" aria-label="Pilih semua divisi"></th>
+                                    <th class="py-2 px-2">Divisi (pilih semua)</th>
+                                    <th class="py-2 px-3 text-right">Unit</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inv-export-division-rows"></tbody>
+                        </table>
+                    </div>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-sky-950 space-y-1">
                     <span class="font-extrabold block">Format Output:</span>
@@ -1590,6 +1646,10 @@
                         &bull; Ukuran &amp; proporsi gambar presisi rasio <strong>Kertas F4 (215 &times; 330 mm)</strong><br>
                         &bull; Mencakup rekap status unit, diagram persebaran divisi &amp; tabel daftar barang
                     </p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <label class="flex items-center gap-2 text-xs font-extrabold text-slate-800"><input type="checkbox" id="inv-export-qr-on"> Cantumkan QR Code web</label>
+                    <input type="text" id="inv-export-qr-url" placeholder="https://alamat-web-anda" aria-label="Alamat web untuk QR Code" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900">
                 </div>
                 <!-- Ukuran Font JPG (custom) -->
                 <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
@@ -1684,6 +1744,10 @@
                     <p class="text-[11px] text-amber-900">Ukuran gambar JPG otomatis disesuaikan proporsi <strong>kertas F4 (215 &times; 330 mm)</strong> lengkap dengan kas awal, pemasukan, pengeluaran &amp; kas akhir masing-masing akun.</p>
                 </div>
 
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <label class="flex items-center gap-2 text-xs font-extrabold text-slate-800"><input type="checkbox" id="export-qr-on"> Cantumkan QR Code web</label>
+                    <input type="text" id="export-qr-url" placeholder="https://alamat-web-anda" aria-label="Alamat web untuk QR Code" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900">
+                </div>
                 <!-- Ukuran Font JPG (custom) -->
                 <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
@@ -2073,6 +2137,25 @@
                 <!-- Perangkat ini: selalu tampil -->
                 <div id="settings-group-visitor" class="flex flex-col gap-2.5">
                     <div class="lg-sec-label">Perangkat ini</div>
+                <div class="lg-acc lg-glass-card" id="acc-tampilan">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-tampilan-body" onclick="lgToggleAcc('tampilan')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2.2-.5-1.3.2-2.3 1.6-2.3H18a3 3 0 003-3C21 7.8 17 3 12 3z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg></span>
+                        <span class="lg-card-title">Mode Tampilan &amp; Tema Warna</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-tampilan-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                    <b>Mode Tampilan</b>
+                    <div class="msm-row">
+                        <button type="button" class="msm-btn" data-view="lite" onclick="msmSetViewMode('lite')">Lite (ringan)</button>
+                        <button type="button" class="msm-btn" data-view="pro" onclick="msmSetViewMode('pro')">Pro (animasi)</button>
+                    </div>
+                    <b>Tema Warna 7 Hari</b>
+                    <div class="msm-row" id="msm-theme-row"></div>
+                    <span class="msm-note">Pilihan disimpan di perangkat ini.</span>
+                        </div></div>
+                    </div>
+                </div>
                 <div class="lg-acc lg-glass-card" id="acc-notif">
                     <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-notif-body" onclick="lgToggleAcc('notif')">
                         <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 20a2 2 0 01-3.4 0"/></svg></span>
@@ -2765,6 +2848,1266 @@
         Tersimpan
     </div>
 
+    <!-- QRCode for JavaScript (c) 2009 Kazuhiko Arase, lisensi MIT: http://www.opensource.org/licenses/mit-license.php -->
+<script>
+window.MSMQRCode=(function(){var M={},C={};function req(p){var n=p.replace('./','');if(!C[n]){var m={exports:{}};C[n]=m;M[n](m,req);}return C[n].exports;}
+M['QR8bitByte']=function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+M['QRBitBuffer']=function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+M['QRErrorCorrectLevel']=function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+M['QRMaskPattern']=function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+M['QRMath']=function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+M['QRMode']=function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+M['QRPolynomial']=function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+M['QRRSBlock']=function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+M['QRUtil']=function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+M['index']=function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+return req('./index');})();
+</script>
     <!-- ==================== LOGIKA JAVASCRIPT ==================== -->
     <script>
         // ==================== 1. INISIALISASI FIREBASE REALTIME DATABASE ====================
@@ -6683,6 +8026,7 @@
 
         // ==================== 19. CETAK & UNDUH LAPORAN KAS (RASIO KERTAS F4 + RINCIAN PER AKUN) ====================
         function openExportReportModal() {
+            msmQrFill('export');
             const [curY, curM] = appState.selectedPeriod.split('-');
             const years = getAllAvailableYears();
 
@@ -6851,7 +8195,10 @@
                 return;
             }
 
+            const qrUrl = format === 'excel' ? '' : msmQrRead('export');
+            if (qrUrl === null) return;
             const dataset = buildMultiMonthReportDataset(selectedYear, checkedMonths, renderPart);
+            dataset.qrUrl = qrUrl;
             closeExportReportModal();
 
             if (format === 'jpg') {
@@ -6935,11 +8282,12 @@
 
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 30px Inter, sans-serif';
-            ctx.fillText(`Kas Media Sunan Muria — ${dataset.periodTitle}`, 50, 86);
+            ctx.fillText(`Kas Media Sunan Muria — ${dataset.periodTitle}`, 50, 86, dataset.qrUrl ? F4_W - 240 : F4_W - 100);
 
             ctx.fillStyle = '#a7f3d0';
             ctx.font = '15px Inter, sans-serif';
-            ctx.fillText(`Bagian: ${dataset.partLabel}  •  Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 118);
+            ctx.fillText(`Bagian: ${dataset.partLabel}  •  Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 118, dataset.qrUrl ? F4_W - 240 : F4_W - 100);
+            if (dataset.qrUrl) msmDrawQr(ctx, dataset.qrUrl, F4_W - 180, 8, 130);
 
             // 4 Kartu Ringkasan Total Keseluruhan
             const cardY = 168;
@@ -7272,7 +8620,7 @@
                             <h1 class="text-xl font-extrabold text-emerald-950">LAPORAN KAS MEDIA SUNAN MURIA</h1>
                             <p class="text-xs text-slate-600">Periode: <strong>${escapeHTML(dataset.periodTitle)}</strong> &bull; Bagian: <strong>${escapeHTML(dataset.partLabel)}</strong></p>
                         </div>
-                        <span class="text-xs font-mono-num text-slate-500">Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}</span>
+                        <div class="text-right">${dataset.qrUrl ? msmQrSvg(dataset.qrUrl) : ''}<span class="block text-xs font-mono-num text-slate-500">Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}</span></div>
                     </div>
 
                     <div class="grid grid-cols-4 gap-3 text-xs">
@@ -7563,6 +8911,7 @@
                         .filter(it => it.divisionId === div.id)
                         .reduce((s, x) => s + (Number(x.qty) || 1), 0);
                     return {
+                        id: div.id,
                         label: div.name,
                         value: qty,
                         color: DIVISION_COLORS[idx % DIVISION_COLORS.length]
@@ -7611,11 +8960,13 @@
             });
             svgEl.innerHTML = circlesHtml;
 
-            legendEl.innerHTML = segments.map(seg => {
+            invLegendSegments = segments;
+            legendEl.innerHTML = segments.map((seg, segIdx) => {
                 const pct = totalQty > 0 ? Math.round((seg.value / totalQty) * 100) : 0;
-                const infoBtn = (invDonutMode === 'status' && seg.id)
-                    ? `<button type="button" onclick="openInvStatusInfoModal('${seg.id}')" title="Lihat rincian unit ${escapeHTML(seg.label)} per divisi" class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-serif font-extrabold transition shrink-0 hover:text-white" style="border-color:${seg.color};color:${seg.color};" onmouseover="this.style.backgroundColor='${seg.color}'" onmouseout="this.style.backgroundColor='transparent'">i</button>`
-                    : '';
+                const infoCall = invDonutMode === 'status'
+                    ? `openInvStatusInfoModal('${seg.id}')`
+                    : `openInvGroupInfoModal(${segIdx})`;
+                const infoBtn = `<button type="button" onclick="${infoCall}" title="Info ${escapeHTML(seg.label)}" aria-label="Info ${escapeHTML(seg.label)}" class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-serif font-extrabold shrink-0" style="border-color:${seg.color};color:${seg.color};">i</button>`;
                 return `
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0">
@@ -7662,27 +9013,79 @@
             subEl.textContent = `Total ${totalCategoryUnits} unit tersebar di ${invState.divisions.length} divisi`;
             totalEl.textContent = `${totalCategoryUnits} Unit (100%)`;
 
-            bodyEl.innerHTML = invState.divisions.map((div, idx) => {
-                const divUnits = targetItems
-                    .filter(it => it.divisionId === div.id)
-                    .reduce((s, x) => s + (Number(x.qty) || 1), 0);
-                const pct = totalCategoryUnits > 0 ? Math.round((divUnits / totalCategoryUnits) * 100) : 0;
-                const barColor = DIVISION_COLORS[idx % DIVISION_COLORS.length];
+            bodyEl.innerHTML = invDivisionRowsHtml(targetItems, totalCategoryUnits);
+
+            document.getElementById('inv-status-info-modal').classList.add('is-open');
+        }
+
+        let invLegendSegments = [];
+
+        // Persentase per divisi; tombol (i) membuka rincian perangkat
+        function invDivisionRowsHtml(targetItems, totalUnits, onlyWithUnits, onlyDivId) {
+            const known = new Set(invState.divisions.map(d => d.id));
+            const groups = invState.divisions.map((d, i) => ({ id: d.id, name: d.name, color: DIVISION_COLORS[i % DIVISION_COLORS.length], list: targetItems.filter(it => it.divisionId === d.id) }));
+            const others = targetItems.filter(it => !known.has(it.divisionId));
+            if (others.length) groups.push({ name: 'Umum', color: '#64748b', list: others });
+
+            return groups.filter(g => (!onlyWithUnits || g.list.length) && (!onlyDivId || g.id === onlyDivId)).map(g => {
+                const units = g.list.reduce((s, x) => s + (Number(x.qty) || 1), 0);
+                const pct = totalUnits > 0 ? Math.round((units / totalUnits) * 100) : 0;
+                const devices = g.list.map(it => `
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold text-slate-900">${escapeHTML(it.name)}</span>
+                            <span class="font-mono-num font-extrabold text-slate-900 shrink-0">${Number(it.qty) || 1} Unit</span>
+                        </div>
+                        <div class="text-slate-500 mt-1">Kode: ${escapeHTML(it.code || '-')} &bull; Kondisi: ${escapeHTML(getConditionObj(it.status).label)}</div>
+                        <div class="text-slate-500">Tempat: ${escapeHTML(it.note || '-')} &bull; PJ: ${escapeHTML(it.pic || '-')}</div>
+                        ${it.photo ? `<button type="button" onclick="closeInvStatusInfoModal(); openInvPhotoViewer('${it.id}')" class="mt-1.5 px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 text-xs font-bold">Foto</button>` : ''}
+                    </div>`).join('');
 
                 return `
                     <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
                         <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span class="font-extrabold text-xs sm:text-sm text-slate-900">${escapeHTML(div.name)}</span>
-                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-800">${pct}%</span>
+                            <span class="font-extrabold text-xs sm:text-sm text-slate-900">${escapeHTML(g.name)}</span>
+                            <span class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-800">${pct}%</span>
+                                <button type="button" onclick="invToggleDevices(this)" aria-expanded="false" aria-label="Rincian perangkat ${escapeHTML(g.name)}" class="w-6 h-6 rounded-full border-2 border-slate-600 text-slate-700 flex items-center justify-center text-xs font-serif font-extrabold">i</button>
+                            </span>
                         </div>
-                        <div class="font-mono-num font-extrabold text-sm sm:text-base text-slate-900">${divUnits} Unit</div>
+                        <div class="font-mono-num font-extrabold text-sm sm:text-base text-slate-900">${units} Unit</div>
                         <div class="w-full h-2 bg-slate-200 rounded-full mt-2 overflow-hidden">
-                            <div class="h-full rounded-full" style="width: ${pct}%; background-color: ${barColor};"></div>
+                            <div class="h-full rounded-full" style="width: ${pct}%; background-color: ${g.color};"></div>
                         </div>
+                        <div class="hidden space-y-1.5 mt-2.5" data-devices>${devices || '<p class="text-xs text-slate-500">Belum ada perangkat.</p>'}</div>
                     </div>
                 `;
             }).join('');
+        }
 
+        function invToggleDevices(btn) {
+            const box = btn.closest('.p-3\\.5').querySelector('[data-devices]');
+            const open = box.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', String(open));
+        }
+
+        function openInvGroupInfoModal(segIdx) {
+            const seg = invLegendSegments[segIdx];
+            if (!seg) return;
+            const byPlace = invDonutMode === 'place';
+            const all = invState.items || [];
+            const list = byPlace
+                ? all.filter(it => ((it.note && it.note.trim()) || 'Tanpa Tempat') === seg.label)
+                : all.filter(it => it.divisionId === seg.id);
+            const sum = arr => arr.reduce((s, x) => s + (Number(x.qty) || 1), 0);
+            const units = sum(list);
+            // Per tempat: porsi tiap divisi di tempat itu. Per divisi: porsi divisi itu dari seluruh aset.
+            const base = byPlace ? units : sum(all);
+
+            document.getElementById('inv-info-modal-header').style.backgroundColor = '#0f172a';
+            document.getElementById('inv-info-badge').textContent = byPlace ? 'Per Tempat' : 'Per Divisi';
+            document.getElementById('inv-info-modal-title').textContent = seg.label;
+            document.getElementById('inv-info-modal-subtitle').textContent = byPlace ? 'Persentase per divisi di tempat ini' : 'Persentase dari seluruh aset';
+            const pct = base > 0 ? Math.round((units / (sum(all) || 1)) * 100) : 0;
+            document.getElementById('inv-info-total-value').textContent = `${units} Unit (${pct}% dari seluruh aset)`;
+            document.getElementById('inv-info-modal-body').innerHTML = (!byPlace && !list.length ? invDivisionRowsHtml(list, base, false, seg.id) : invDivisionRowsHtml(list, base, true)) || '<p class="text-sm text-slate-500">Belum ada perangkat.</p>';
             document.getElementById('inv-status-info-modal').classList.add('is-open');
         }
 
@@ -7991,10 +9394,42 @@
 
         // ==================== 21. CETAK & DOWNLOAD JPG INVENTARIS RASIO KERTAS F4 ====================
         function openInvExportModal() {
-            const sel = document.getElementById('inv-export-division-select');
-            sel.innerHTML = `<option value="all">Semua Divisi (Laporan Lengkap)</option>` +
-                invState.divisions.map(d => `<option value="${d.id}">${escapeHTML(d.name)}</option>`).join('');
+            const items = invState.items || [];
+            document.getElementById('inv-export-division-rows').innerHTML = invState.divisions.map(d => {
+                const units = items.filter(it => it.divisionId === d.id).reduce((s, x) => s + (Number(x.qty) || 1), 0);
+                return `<tr class="border-t border-slate-200">
+                    <td class="py-2 px-3"><input type="checkbox" class="inv-export-chk" value="${d.id}" id="invx-${d.id}" checked onchange="invExportSyncAll()"></td>
+                    <td class="py-2 px-2 font-bold"><label for="invx-${d.id}" class="block">${escapeHTML(d.name)}</label></td>
+                    <td class="py-2 px-3 text-right font-mono-num">${units}</td>
+                </tr>`;
+            }).join('');
+            invExportSyncAll();
+            msmQrFill('inv-export');
             document.getElementById('inv-export-modal').classList.add('is-open');
+        }
+
+        function invExportToggleAll(on) {
+            document.querySelectorAll('.inv-export-chk').forEach(c => { c.checked = on; });
+        }
+
+        function invExportSyncAll() {
+            const all = Array.from(document.querySelectorAll('.inv-export-chk'));
+            const n = all.filter(c => c.checked).length;
+            const head = document.getElementById('inv-export-all');
+            head.checked = n === all.length;
+            head.indeterminate = n > 0 && n < all.length;
+        }
+
+        function invExportSelection() {
+            const all = Array.from(document.querySelectorAll('.inv-export-chk'));
+            const ids = all.filter(c => c.checked).map(c => c.value);
+            if (!ids.length) { showToast('Pilih minimal 1 divisi.'); return null; }
+            const qrUrl = msmQrRead('inv-export');
+            if (qrUrl === null) return null;
+            const isAll = ids.length === all.length;
+            const items = (invState.items || []).filter(it => isAll || ids.includes(it.divisionId));
+            const title = isAll ? 'Semua Divisi' : ids.map(getDivisionName).join(', ');
+            return { items, title, qrUrl };
         }
 
         function closeInvExportModal() {
@@ -8002,9 +9437,9 @@
         }
 
         function downloadInventoryAsF4Jpg() {
-            const divFilter = document.getElementById('inv-export-division-select').value;
-            const divTitle = divFilter === 'all' ? 'Semua Divisi' : getDivisionName(divFilter);
-            const filteredItems = (invState.items || []).filter(it => divFilter === 'all' ? true : it.divisionId === divFilter);
+            const selection = invExportSelection();
+            if (!selection) return;
+            const { items: filteredItems, title: divTitle, qrUrl } = selection;
             const totalUnits = filteredItems.reduce((s, x) => s + (Number(x.qty) || 1), 0);
             const conditions = invState.conditions || DEFAULT_CONDITIONS;
 
@@ -8031,22 +9466,24 @@
 
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 30px Inter, sans-serif';
-            ctx.fillText(`Inventaris Media Sunan Muria — ${divTitle}`, 50, 88);
+            ctx.fillText(`Inventaris Media Sunan Muria — ${divTitle}`, 50, 88, qrUrl ? F4_W - 240 : F4_W - 100);
 
             ctx.fillStyle = '#cbd5e1';
             ctx.font = '15px Inter, sans-serif';
-            ctx.fillText(`Total Aset: ${totalUnits} Unit (${filteredItems.length} Jenis Alat)  •  Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 120);
+            ctx.fillText(`Total Aset: ${totalUnits} Unit (${filteredItems.length} Jenis Alat)  •  Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 120, qrUrl ? F4_W - 240 : F4_W - 100);
+            if (qrUrl) msmDrawQr(ctx, qrUrl, F4_W - 180, 10, 130);
 
             // Kartu Ringkasan Kondisi
             let curY = 175;
             const cardCols = Math.min(4, conditions.length + 1);
+            // Semua kondisi dicetak: kartu turun ke baris berikutnya bila perlu
             const gap = 16;
             const cardW = Math.floor((F4_W - 100 - gap * (cardCols - 1)) / cardCols);
             const cardH = 88;
 
             const summaryList = [
                 { label: 'TOTAL UNIT', val: `${totalUnits} Unit`, bg: '#f8fafc', border: '#cbd5e1', color: '#0f172a' },
-                ...conditions.slice(0, cardCols - 1).map(c => {
+                ...conditions.map(c => {
                     const cQty = filteredItems.filter(it => it.status === c.id).reduce((s, x) => s + (Number(x.qty) || 1), 0);
                     const tObj = getConditionThemeObj(c.theme);
                     return {
@@ -8060,25 +9497,27 @@
             ];
 
             summaryList.forEach((c, idx) => {
-                const cx = 50 + idx * (cardW + gap);
+                const cx = 50 + (idx % cardCols) * (cardW + gap);
+                const cy = curY + Math.floor(idx / cardCols) * (cardH + gap);
                 ctx.fillStyle = c.bg;
                 ctx.strokeStyle = c.border;
                 ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.roundRect(cx, curY, cardW, cardH, 14);
+                ctx.roundRect(cx, cy, cardW, cardH, 14);
                 ctx.fill();
                 ctx.stroke();
 
                 ctx.fillStyle = '#64748b';
                 ctx.font = 'bold 12px Inter, sans-serif';
-                ctx.fillText(c.label.slice(0, 22), cx + 16, curY + 30, cardW - 32);
+                ctx.fillText(c.label.slice(0, 22), cx + 16, cy + 30, cardW - 32);
 
                 ctx.fillStyle = c.color;
                 ctx.font = 'bold 24px JetBrains Mono, monospace';
-                ctx.fillText(c.val, cx + 16, curY + 66, cardW - 32);
+                ctx.fillText(c.val, cx + 16, cy + 66, cardW - 32);
             });
 
-            curY += cardH + 26;
+            const cardRows = Math.ceil(summaryList.length / cardCols);
+            curY += cardRows * cardH + (cardRows - 1) * gap + 26;
 
             // Header Tabel Inventaris
             ctx.fillStyle = '#0f172a';
@@ -8165,9 +9604,9 @@
         }
 
         function printInventoryDirectly() {
-            const divFilter = document.getElementById('inv-export-division-select').value;
-            const divTitle = divFilter === 'all' ? 'Semua Divisi' : getDivisionName(divFilter);
-            const filteredItems = (invState.items || []).filter(it => divFilter === 'all' ? true : it.divisionId === divFilter);
+            const selection = invExportSelection();
+            if (!selection) return;
+            const { items: filteredItems, title: divTitle, qrUrl } = selection;
             const totalUnits = filteredItems.reduce((s, x) => s + (Number(x.qty) || 1), 0);
 
             closeInvExportModal();
@@ -8196,7 +9635,11 @@
                             <h1 class="text-xl font-extrabold text-slate-950">LAPORAN INVENTARIS MEDIA SUNAN MURIA</h1>
                             <p class="text-xs text-slate-600">Cakupan: <strong>${escapeHTML(divTitle)}</strong> &bull; Total Aset: <strong>${totalUnits} Unit (${filteredItems.length} Jenis Alat)</strong></p>
                         </div>
-                        <span class="text-xs font-mono-num text-slate-500">Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}</span>
+                        <div class="text-right">${qrUrl ? msmQrSvg(qrUrl) : ''}<span class="block text-xs font-mono-num text-slate-500">Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2 text-xs">
+                        ${(invState.conditions || DEFAULT_CONDITIONS).map(c => `<div class="p-2 border border-slate-300 rounded-lg"><span class="block text-slate-500">${escapeHTML(c.label)}</span><strong class="font-mono-num text-sm">${filteredItems.filter(it => it.status === c.id).reduce((s, x) => s + (Number(x.qty) || 1), 0)} Unit</strong></div>`).join('')}
                     </div>
 
                     <table class="w-full text-left border-collapse border border-slate-300">
@@ -8587,10 +10030,10 @@
                             ${remTimeText(ev.time) ? `<div><span class="rem-time-chip">&#128337; Pukul ${remTimeRange(ev)}</span></div>` : ''}
                             ${ev.description ? `<p class="text-xs text-slate-600">${escapeHTML(ev.description)}</p>` : ''}
                             ${repeatText ? `<p class="text-[11px] font-bold text-amber-800 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1 inline-block">&#128257; ${escapeHTML(repeatText)}</p>` : ''}
-                            <div class="space-y-1.5 pt-1">
-                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Jadwal Notifikasi Pengingat:</span>
-                                ${rulesHtml}
-                            </div>
+                            ${(ev.rules || []).length ? `<details class="pt-1">
+                                <summary class="text-[11px] font-extrabold text-slate-500 cursor-pointer">Lihat jadwal notifikasi (${ev.rules.length})</summary>
+                                <div class="space-y-1.5 pt-2">${rulesHtml}</div>
+                            </details>` : ''}
                         </div>
                         ${editDeleteBtns}
                     </div>
@@ -8788,14 +10231,35 @@
             remCalInit();
             remSyncCalControls();
 
+            // Dua tabel: bulan yang dipilih dan bulan sesudahnya
+            const baseY = remCal.y, baseM = remCal.m;
+            const nextY = baseM === 11 ? baseY + 1 : baseY, nextM = (baseM + 1) % 12;
+            const now = new Date();
+            const hNow = remHijriOf(now);
+            const isThisMonth = remCal.mode === 'g' ? (baseY === now.getFullYear() && baseM === now.getMonth()) : (baseY === hNow.y && baseM === hNow.m - 1);
+            const first = remBuildCalendar(isThisMonth ? 'Bulan ini' : 'Bulan dipilih');
+            let second;
+            try {
+                remCal.y = nextY; remCal.m = nextM;
+                second = remBuildCalendar(isThisMonth ? 'Bulan depan' : 'Bulan berikutnya');
+            } finally {
+                remCal.y = baseY; remCal.m = baseM;
+            }
+            document.getElementById('rem-cal-title').textContent = `${first.title}  &  ${second.title}`;
+            document.getElementById('rem-cal-sub').textContent = first.sub;
+            host.innerHTML = first.html + second.html;
+
+            if (document.getElementById('rem-day-modal').classList.contains('is-open') && remDayModalDate) openRemDayModal(remDayModalDate);
+        }
+
+        function remBuildCalendar(label) {
             const days = remCalDays();
             const today = new Date(); today.setHours(0, 0, 0, 0);
             const todayYMD = remToYMD(today);
             const first = days[0], last = days[days.length - 1];
 
             // Judul & subjudul bulan
-            const titleEl = document.getElementById('rem-cal-title');
-            const subEl = document.getElementById('rem-cal-sub');
+            const titleEl = {}, subEl = {};
             const hA = remHijriOf(first), hB = remHijriOf(last);
             const jA = remJawaOf(first), jB = remJawaOf(last);
             if (remCal.mode === 'g') {
@@ -8850,9 +10314,11 @@
             }
 
             const head = REM_CAL_DAY_HEAD.map(h => `<th class="${h[2] === 0 ? 'is-ahad' : (h[2] === 5 ? 'is-jumat' : '')}"><span class="sm:hidden">${h[0]}</span><span class="hidden sm:inline">${h[1]}</span></th>`).join('');
-            host.innerHTML = `<table class="rem-cal-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
-
-            if (document.getElementById('rem-day-modal').classList.contains('is-open') && remDayModalDate) openRemDayModal(remDayModalDate);
+            return {
+                title: titleEl.textContent,
+                sub: subEl.textContent,
+                html: `<div><div class="rem-cal-head"><h3 class="font-extrabold text-base">${label}: ${titleEl.textContent}</h3><p class="text-[11px] text-slate-500">${subEl.textContent}</p></div><table class="rem-cal-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`
+            };
         }
 
         function remCalShift(delta) {
@@ -9385,6 +10851,107 @@
             cardOpacity: 100
         };
 
+
+        // ==================== MODE PRO/LITE & TEMA 7 HARI ====================
+        const MSM_THEMES = [['Senin','#10b981'],['Selasa','#3b82f6'],['Rabu','#8b5cf6'],['Kamis','#f43f5e'],['Jumat','#14b8a6'],['Sabtu','#f59e0b'],['Ahad','#ec4899']];
+        function msmIsLite() { return document.documentElement.classList.contains('mode-lite'); }
+        function msmThemeChoice() {
+            let t = 'auto';
+            try { t = localStorage.getItem('msm_theme') || 'auto'; } catch (e) {}
+            return /^[0-6]$/.test(t) ? t : 'auto';
+        }
+        let msmThemeMemory = null;
+        function msmApplyTheme() {
+            const c = msmThemeMemory !== null ? msmThemeMemory : msmThemeChoice();
+            const today = (new Date().getDay() + 6) % 7;
+            const idx = c === 'auto' ? today : Number(c);
+            document.documentElement.setAttribute('data-theme', idx);
+            const row = document.getElementById('msm-theme-row');
+            if (row) {
+                row.innerHTML = `<button type="button" class="msm-btn ${c === 'auto' ? 'is-on' : ''}" style="flex-basis:100%" onclick="msmSetTheme('auto')">Otomatis (hari ini: ${MSM_THEMES[today][0]})</button>` +
+                    MSM_THEMES.map((t, i) => `<button type="button" class="msm-btn ${c === String(i) ? 'is-on' : ''}" onclick="msmSetTheme('${i}')"><i style="background:${t[1]}"></i>${t[0]}</button>`).join('');
+            }
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.content = msmIsLite() ? '#ffffff' : MSM_THEMES[idx][1];
+        }
+        function msmSetTheme(v) {
+            msmThemeMemory = String(v);
+            try { localStorage.setItem('msm_theme', msmThemeMemory); } catch (e) {}
+            msmApplyTheme();
+        }
+        function msmSetViewMode(mode) {
+            const h = document.documentElement;
+            h.classList.toggle('mode-lite', mode === 'lite');
+            h.classList.toggle('mode-pro', mode !== 'lite');
+            try { localStorage.setItem('msm_view_mode', mode); } catch (e) {}
+            msmSyncViewButtons();
+            applyUiPrefs();
+            msmApplyTheme();
+            showToast(mode === 'lite' ? 'Mode Lite aktif' : 'Mode Pro aktif');
+        }
+        function msmSyncViewButtons() {
+            const cur = msmIsLite() ? 'lite' : 'pro';
+            document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('is-on', b.dataset.view === cur));
+        }
+        document.addEventListener('DOMContentLoaded', () => { msmSyncViewButtons(); msmApplyTheme(); });
+        // Tema otomatis ikut berganti saat hari berganti
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) msmApplyTheme(); });
+        setInterval(msmApplyTheme, 60000);
+
+        // ==================== QR CODE WEB UNTUK CETAKAN ====================
+        function msmQrPrefs() {
+            let p = {};
+            try { p = JSON.parse(localStorage.getItem('msm_print_qr') || '{}') || {}; } catch (e) {}
+            const here = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+            return { on: !!p.on, url: p.url || here };
+        }
+        function msmQrFill(prefix) {
+            const p = msmQrPrefs();
+            document.getElementById(prefix + '-qr-on').checked = p.on;
+            document.getElementById(prefix + '-qr-url').value = p.url;
+        }
+        // Hasil: '' bila QR tidak dipilih, alamat bila dipilih, null bila alamat kosong
+        function msmQrRead(prefix) {
+            const on = document.getElementById(prefix + '-qr-on').checked;
+            const url = document.getElementById(prefix + '-qr-url').value.trim();
+            try { localStorage.setItem('msm_print_qr', JSON.stringify({ on, url })); } catch (e) {}
+            if (!on) return '';
+            if (!url) { showToast('Isi alamat web untuk QR Code terlebih dahulu.'); return null; }
+            return url;
+        }
+        function msmQrMatrix(text) {
+            const data = encodeURI(decodeURI(text));
+            for (let type = 1; type <= 40; type++) {
+                try {
+                    const q = new window.MSMQRCode(type, 0);
+                    q.addData(data); q.make();
+                    return q;
+                } catch (e) {}
+            }
+            return null;
+        }
+        function msmDrawQr(ctx, text, x, y, size) {
+            const q = msmQrMatrix(text);
+            if (!q) return;
+            const n = q.getModuleCount();
+            const cell = Math.max(1, Math.floor(size / (n + 6)));
+            const off = Math.floor((size - cell * n) / 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(x, y, size, size);
+            ctx.fillStyle = '#000000';
+            for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+                if (q.isDark(r, c)) ctx.fillRect(x + off + c * cell, y + off + r * cell, cell, cell);
+            }
+        }
+        function msmQrSvg(text) {
+            const q = msmQrMatrix(text);
+            if (!q) return '';
+            const n = q.getModuleCount();
+            let d = '';
+            for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + 4} ${r + 4}h1v1h-1z`;
+            return `<svg width="96" height="96" viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+        }
+
         function loadAndApplyUiPrefs() {
             try {
                 const saved = localStorage.getItem(UI_PREFS_KEY);
@@ -9398,7 +10965,7 @@
         }
 
         function applyUiPrefs() {
-            if (uiPrefs.darkMode) {
+            if (uiPrefs.darkMode && !msmIsLite()) {
                 document.body.classList.add('dark-mode');
             } else {
                 document.body.classList.remove('dark-mode');
@@ -9601,7 +11168,7 @@
 
         // ---------- Animasi masuk setelah loading ----------
         function lgReplayEntrance() {
-            if (reduceMotion) return;
+            if (reduceMotion || msmIsLite()) return;
             const wrap = $('app-main-wrapper');
             if (!wrap) return;
             Array.from(wrap.children).filter(el => !el.classList.contains('hidden')).slice(0, 8).forEach((el, i) => {
@@ -9628,7 +11195,7 @@
 
         // ---------- Riak cair saat disentuh ----------
         document.addEventListener('pointerdown', (e) => {
-            if (reduceMotion || (e.button && e.button > 0)) return;
+            if (reduceMotion || msmIsLite() || (e.button && e.button > 0)) return;
             const t = e.target.closest && e.target.closest('button,.ui-nav-item,label,summary');
             if (!t || t.disabled) return;
             const r = document.createElement('span');
@@ -9644,7 +11211,7 @@
             let raf = 0, last = null;
             document.addEventListener('pointermove', (e) => {
                 const card = e.target.closest && e.target.closest('.app-card-surface');
-                if (!card) return;
+                if (!card || msmIsLite()) return;
                 last = { card, x: e.clientX, y: e.clientY };
                 if (raf) return;
                 raf = requestAnimationFrame(() => {
@@ -9670,7 +11237,7 @@
                 const target = parseInt(m[0].replace(/\./g, ''), 10);
                 if (isNaN(target)) return;
                 cancelAnimationFrame(anim);
-                if (reduceMotion || target === shown) { shown = target; return; }
+                if (reduceMotion || msmIsLite() || target === shown) { shown = target; return; }
                 const from = shown, t0 = performance.now(), dur = 750;
                 const pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length);
                 const step = (now) => {
@@ -9754,7 +11321,7 @@
         });
         wrap('switchActiveApp', function (target) {
             lgSyncDrawer();
-            if (reduceMotion) return;
+            if (reduceMotion || msmIsLite()) return;
             const id = { kas: 'kas-app-content', inventory: 'inv-app-content', reminder: 'rem-app-content' }[target];
             const el = id && $(id);
             if (el) {
@@ -9811,7 +11378,7 @@
             const modal = $('settings-modal');
             if (!modal || !modal.classList.contains('is-open') || modal.classList.contains('is-closing')) return;
             document.body.classList.remove('lg-drawer-open');
-            if (reduceMotion) { modal.classList.remove('is-open'); return; }
+            if (reduceMotion || msmIsLite()) { modal.classList.remove('is-open'); return; }
             modal.classList.add('is-closing');
             closeTimer = setTimeout(() => {
                 modal.classList.remove('is-open', 'is-closing');
@@ -10012,7 +11579,7 @@
             const a = $('btn-bg-liquid'), b = $('btn-bg-bubbles');
             if (a) a.classList.toggle('is-on', !bubbles);
             if (b) b.classList.toggle('is-on', bubbles);
-            if (bubbles) Bub.start(); else Bub.stop();
+            if (bubbles && !msmIsLite()) Bub.start(); else Bub.stop();
         };
         window.lgSetBgStyle = function (style) {
             if (typeof requireEditMode === 'function' && !requireEditMode()) return;
