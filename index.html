@@ -776,7 +776,54 @@ var h=document.documentElement;h.classList.add('mode-'+m);h.setAttribute('data-t
             html.mode-lite #ui-nav,html.mode-lite #ui-nav.nav-hidden{left:0;top:0;bottom:0;transform:none;opacity:1;pointer-events:auto;width:190px;flex-direction:column;justify-content:flex-start;gap:4px;padding:20px 12px;border-radius:0;border-width:0 1px 0 0!important;box-shadow:none!important;}
             html.mode-lite #ui-nav .ui-nav-item{flex:none;flex-direction:row;justify-content:flex-start;gap:10px;padding:11px 12px;font-size:13px;}
         }
-    </style>
+    
+        /* ==================== MODE PRO: 7 HARI 7 TEMA UI ==================== */
+html.mode-pro[data-theme="0"]{--t1:#6750a4;--t2:#9a82db;--t-rgb:103,80,164;--pg:#f7f2fa;--sf:#fffbfe;--sub:#f3edf7;--bd:0;--sh:0 1px 3px rgba(0,0,0,.2),0 4px 10px 2px rgba(0,0,0,.08);--ui-radius:16px;--bf:none;}
+html.mode-pro[data-theme="0"]:has(body.dark-mode){--pg:#141218;--sf:#211f26;--sub:#2b2930;--sh:0 1px 3px rgba(0,0,0,.6),0 4px 10px 2px rgba(0,0,0,.3);}
+html.mode-pro[data-theme="1"]{--t1:#0369a1;--t2:#38bdf8;--t-rgb:56,189,248;--pg:linear-gradient(135deg,#a5d8ff,#d0bfff 55%,#fcc2d7);--sf:rgba(255,255,255,calc(var(--card-alpha,.7) * .6));--sub:rgba(255,255,255,.35);--bd:1px solid rgba(255,255,255,.75);--sh:inset 0 1px 0 rgba(255,255,255,.9),0 16px 40px -16px rgba(30,58,138,.35);--ui-radius:24px;--bf:blur(22px) saturate(180%);}
+html.mode-pro[data-theme="1"]:has(body.dark-mode){--pg:linear-gradient(135deg,#0b2545,#2b1a57 55%,#47143a);--sf:rgba(15,23,42,calc(var(--card-alpha,.7) * .65));--sub:rgba(255,255,255,.07);--bd:1px solid rgba(255,255,255,.16);--sh:inset 0 1px 0 rgba(255,255,255,.15),0 16px 40px -16px #000;}
+html.mode-pro[data-theme="2"]{--t1:#6d4fd8;--t2:#a78bfa;--t-rgb:139,92,246;--pg:#d9ccff;--sf:#fff6fc;--sub:#ece5ff;--bd:0;--sh:10px 12px 24px rgba(72,52,140,.28),inset 6px 6px 10px rgba(255,255,255,.85),inset -6px -6px 12px rgba(110,80,180,.2);--ui-radius:34px;--bf:none;}
+html.mode-pro[data-theme="2"]:has(body.dark-mode){--pg:#1e1a38;--sf:#332d5c;--sub:#3d366b;--sh:10px 12px 24px rgba(0,0,0,.5),inset 6px 6px 10px rgba(255,255,255,.1),inset -6px -6px 12px rgba(0,0,0,.35);}
+html.mode-pro[data-theme="3"]{--t1:#1d35d8;--t2:#2b4bff;--t-rgb:43,75,255;--pg:#ffe500;--sf:#fff;--sub:#fff;--line:#000;--bd:3px solid var(--line);--sh:7px 7px 0 var(--line);--ui-radius:0px;--bf:none;}
+html.mode-pro[data-theme="3"]:has(body.dark-mode){--pg:#1a1a1a;--sf:#000;--sub:#111;--line:#fff;}
+html.mode-pro[data-theme="4"]{--t1:#1f6b45;--t2:#35a06a;--t-rgb:31,107,69;--pg:#e8ebe4;--sf:#fff;--sub:#f0f2ed;--bd:0;--sh:none;--ui-radius:28px;--bf:none;}
+html.mode-pro[data-theme="4"]:has(body.dark-mode){--pg:#0e1310;--sf:#1a221d;--sub:#263029;}
+html.mode-pro[data-theme="5"]{--t1:#111111;--t2:#555555;--t-rgb:90,90,90;--pg:#fff;--sf:#fff;--sub:#f6f6f6;--bd:1px solid #d4d4d4;--sh:none;--ui-radius:6px;--bf:none;}
+html.mode-pro[data-theme="5"]:has(body.dark-mode){--pg:#0c0c0c;--sf:#0c0c0c;--sub:#171717;--bd:1px solid #333;}
+html.mode-pro[data-theme="6"]{--t1:#7c3aed;--t2:#06b6d4;--t-rgb:124,58,237;--pg:#eef4ff;--sf:rgba(255,255,255,.74);--sub:rgba(255,255,255,.5);--bd:1px solid rgba(255,255,255,.9);--sh:0 14px 40px -18px rgba(124,58,237,.45);--ui-radius:22px;--bf:blur(24px) saturate(160%);}
+html.mode-pro[data-theme="6"]:has(body.dark-mode){--pg:#070b1c;--sf:rgba(13,18,40,.66);--sub:rgba(255,255,255,.06);--bd:1px solid rgba(167,139,250,.28);}
+html.mode-pro[data-theme] .app-card-surface,html.mode-pro[data-theme] #trend-chart-section,html.mode-pro[data-theme] .hdr-card,html.mode-pro[data-theme] .lg-glass-card{background:var(--sf)!important;border:var(--bd)!important;box-shadow:var(--sh)!important;border-radius:var(--ui-radius)!important;-webkit-backdrop-filter:var(--bf)!important;backdrop-filter:var(--bf)!important;}
+html.mode-pro[data-theme] .app-card-subsurface,html.mode-pro[data-theme] .app-card-inner{background-color:var(--sub)!important;}
+html.mode-pro[data-theme] #ui-nav{background:var(--sf)!important;border:var(--bd)!important;box-shadow:var(--sh)!important;border-radius:var(--ui-radius)!important;}
+html.mode-pro[data-theme] .modal-overlay>div.bg-white,html.mode-pro[data-theme] #settings-modal.is-open>#settings-drawer{background:var(--sf)!important;-webkit-backdrop-filter:blur(30px)!important;backdrop-filter:blur(30px)!important;}
+html.mode-pro[data-theme],html.mode-pro[data-theme]:has(body){background:var(--pg)!important;}
+html.mode-pro[data-theme] #lg-bg{background:var(--pg)!important;}
+html.mode-pro[data-theme="0"] #lg-bg i,html.mode-pro[data-theme="0"] #lg-bubbles{display:none!important;}
+html.mode-pro[data-theme="2"] #lg-bg i,html.mode-pro[data-theme="2"] #lg-bubbles{display:none!important;}
+html.mode-pro[data-theme="3"] #lg-bg i,html.mode-pro[data-theme="3"] #lg-bubbles{display:none!important;}
+html.mode-pro[data-theme="4"] #lg-bg i,html.mode-pro[data-theme="4"] #lg-bubbles{display:none!important;}
+html.mode-pro[data-theme="5"] #lg-bg i,html.mode-pro[data-theme="5"] #lg-bubbles{display:none!important;}
+html.mode-pro[data-theme] #trend-chart-section{background:#0f172a!important;}
+html.mode-pro[data-theme="0"] .hdr-cta,html.mode-pro[data-theme="0"] .hdr-btn,html.mode-pro[data-theme="0"] .lg-btn,html.mode-pro[data-theme="0"] .lg-action{border-radius:99px!important;}
+html.mode-pro[data-theme="0"] #ui-nav .ui-nav-item{border-radius:99px;}
+html.mode-pro[data-theme="1"] #lg-bg i:nth-child(2){background:radial-gradient(circle,rgba(236,72,153,.5),transparent 62%)!important;}
+html.mode-pro[data-theme="2"] .hdr-btn,html.mode-pro[data-theme="2"] .hdr-cta,html.mode-pro[data-theme="2"] .lg-btn,html.mode-pro[data-theme="2"] .lg-action,html.mode-pro[data-theme="2"] .msm-btn{border-radius:99px!important;border:0!important;box-shadow:5px 6px 12px rgba(72,52,140,.28),inset 3px 3px 6px rgba(255,255,255,.45),inset -3px -3px 6px rgba(50,30,110,.25)!important;}
+html.mode-pro[data-theme="2"] input:not([type=checkbox]):not([type=range]):not([type=color]),html.mode-pro[data-theme="2"] select,html.mode-pro[data-theme="2"] textarea{border-radius:18px!important;box-shadow:inset 3px 3px 7px rgba(72,52,140,.22),inset -3px -3px 7px rgba(255,255,255,.25);}
+html.mode-pro[data-theme="3"] [class*="rounded"]:not(.rounded-full),html.mode-pro[data-theme="3"] #ui-nav .ui-nav-item,html.mode-pro[data-theme="3"] .hdr-btn,html.mode-pro[data-theme="3"] .hdr-cta,html.mode-pro[data-theme="3"] .lg-btn,html.mode-pro[data-theme="3"] .lg-action,html.mode-pro[data-theme="3"] .msm-btn,html.mode-pro[data-theme="3"] input,html.mode-pro[data-theme="3"] select,html.mode-pro[data-theme="3"] textarea{border-radius:0!important;}
+html.mode-pro[data-theme="3"] .hdr-btn,html.mode-pro[data-theme="3"] .hdr-cta,html.mode-pro[data-theme="3"] .lg-btn,html.mode-pro[data-theme="3"] .lg-action,html.mode-pro[data-theme="3"] input:not([type=checkbox]):not([type=range]),html.mode-pro[data-theme="3"] select,html.mode-pro[data-theme="3"] textarea{border:2px solid var(--line)!important;}
+html.mode-pro[data-theme="3"] .hdr-btn,html.mode-pro[data-theme="3"] .hdr-cta,html.mode-pro[data-theme="3"] .lg-btn,html.mode-pro[data-theme="3"] .lg-action{box-shadow:4px 4px 0 var(--line)!important;}
+html.mode-pro[data-theme="3"] .hdr-cta{background:#ff4d00!important;color:#000!important;}
+html.mode-pro[data-theme="4"] .hdr-grid>.hdr-card:nth-child(1){background:#1f6b45!important;--hdr-ink:#fff;--hdr-mute:#d7eadf;--hdr-accent:#cdf564;}
+html.mode-pro[data-theme="4"] .hdr-grid>.hdr-card:nth-child(2){background:#cdf564!important;--hdr-ink:#14261c;--hdr-mute:#34483b;--hdr-accent:#14261c;}
+html.mode-pro[data-theme="4"] .hdr-grid{gap:10px;}
+html.mode-pro[data-theme="5"] .hdr-cta,html.mode-pro[data-theme="5"] .lg-btn,html.mode-pro[data-theme="5"] .lg-action,html.mode-pro[data-theme="5"] #ui-nav .ui-nav-item.is-active{background:#111!important;color:#fff!important;box-shadow:none!important;}
+html.mode-pro[data-theme="5"] body.dark-mode .hdr-cta,html.mode-pro[data-theme="5"] body.dark-mode .lg-btn,html.mode-pro[data-theme="5"] body.dark-mode .lg-action,html.mode-pro[data-theme="5"] body.dark-mode #ui-nav .ui-nav-item.is-active{background:#eee!important;color:#111!important;}
+html.mode-pro[data-theme="5"] #main-app-header[data-app]{--hdr-accent:var(--hdr-ink);}
+html.mode-pro[data-theme="6"] #lg-bg i:nth-child(1){background:radial-gradient(circle,rgba(124,58,237,.62),rgba(124,58,237,0) 65%)!important;}
+html.mode-pro[data-theme="6"] #lg-bg i:nth-child(2){background:radial-gradient(circle,rgba(6,182,212,.62),rgba(6,182,212,0) 65%)!important;}
+html.mode-pro[data-theme="6"] #lg-bg i:nth-child(3){background:radial-gradient(circle,rgba(34,197,94,.62),rgba(34,197,94,0) 65%)!important;}
+html.mode-pro[data-theme="6"] .hdr-cta{background:linear-gradient(100deg,#7c3aed,#2563eb,#0891b2)!important;}
+</style>
 </head>
 <body class="pb-16">
 
@@ -2159,7 +2206,7 @@ var h=document.documentElement;h.classList.add('mode-'+m);h.setAttribute('data-t
                 <div class="lg-acc lg-glass-card" id="acc-tampilan">
                     <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-tampilan-body" onclick="lgToggleAcc('tampilan')">
                         <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2.2-.5-1.3.2-2.3 1.6-2.3H18a3 3 0 003-3C21 7.8 17 3 12 3z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg></span>
-                        <span class="lg-card-title">Mode Tampilan &amp; Tema Warna</span>
+                        <span class="lg-card-title">Mode Tampilan &amp; Tema</span>
                         <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
                     </button>
                     <div class="lg-acc-body" id="acc-tampilan-body" role="region">
@@ -2169,7 +2216,7 @@ var h=document.documentElement;h.classList.add('mode-'+m);h.setAttribute('data-t
                         <button type="button" class="msm-btn" data-view="lite" onclick="msmSetViewMode('lite')">Lite (ringan)</button>
                         <button type="button" class="msm-btn" data-view="pro" onclick="msmSetViewMode('pro')">Pro (animasi)</button>
                     </div>
-                    <b>Tema Warna 7 Hari</b>
+                    <b id="msm-theme-title">Tema 7 Hari</b>
                     <div class="msm-row" id="msm-theme-row"></div>
                     <span class="msm-note">Pilihan disimpan di perangkat ini.</span>
                         </div></div>
@@ -10873,6 +10920,8 @@ return req('./index');})();
 
         // ==================== MODE PRO/LITE & TEMA 7 HARI ====================
         const MSM_THEMES = [['Senin','#10b981'],['Selasa','#3b82f6'],['Rabu','#8b5cf6'],['Kamis','#f43f5e'],['Jumat','#14b8a6'],['Sabtu','#f59e0b'],['Ahad','#ec4899']];
+        const MSM_UI = [['Material UI','#6750a4'],['Glassmorphism','#38bdf8'],['Claymorphism','#a78bfa'],['Brutalist','#ffe500'],['Bento Grid','#1f6b45'],['Minimal Mono','#111111'],['Aurora Gradien','#06b6d4']];
+        const msmLabel = i => msmIsLite() ? MSM_THEMES[i][0] : `${MSM_THEMES[i][0]}: ${MSM_UI[i][0]}`;
         function msmIsLite() { return document.documentElement.classList.contains('mode-lite'); }
         function msmThemeChoice() {
             let t = 'auto';
@@ -10885,13 +10934,15 @@ return req('./index');})();
             const today = (new Date().getDay() + 6) % 7;
             const idx = c === 'auto' ? today : Number(c);
             document.documentElement.setAttribute('data-theme', idx);
+            const title = document.getElementById('msm-theme-title');
+            if (title) title.textContent = msmIsLite() ? 'Tema Warna 7 Hari' : 'Tema UI 7 Hari';
             const row = document.getElementById('msm-theme-row');
             if (row) {
-                row.innerHTML = `<button type="button" class="msm-btn ${c === 'auto' ? 'is-on' : ''}" style="flex-basis:100%" onclick="msmSetTheme('auto')">Otomatis (hari ini: ${MSM_THEMES[today][0]})</button>` +
-                    MSM_THEMES.map((t, i) => `<button type="button" class="msm-btn ${c === String(i) ? 'is-on' : ''}" onclick="msmSetTheme('${i}')"><i style="background:${t[1]}"></i>${t[0]}</button>`).join('');
+                row.innerHTML = `<button type="button" class="msm-btn ${c === 'auto' ? 'is-on' : ''}" style="flex-basis:100%" onclick="msmSetTheme('auto')">Otomatis (hari ini: ${msmLabel(today)})</button>` +
+                    MSM_THEMES.map((t, i) => `<button type="button" class="msm-btn ${c === String(i) ? 'is-on' : ''}" onclick="msmSetTheme('${i}')"><i style="background:${msmIsLite() ? t[1] : MSM_UI[i][1]}"></i>${msmLabel(i)}</button>`).join('');
             }
             const meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.content = msmIsLite() ? '#ffffff' : MSM_THEMES[idx][1];
+            if (meta) meta.content = msmIsLite() ? '#ffffff' : MSM_UI[idx][1];
         }
         function msmSetTheme(v) {
             msmThemeMemory = String(v);
