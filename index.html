@@ -19,6 +19,7 @@
     <!-- Firebase SDK Compat v10.12.2 untuk Sinkronisasi Real-Time Multi-Perangkat -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
     <script>(function(){var m=null,t=null;try{m=localStorage.getItem('msm_view_mode');t=localStorage.getItem('msm_theme');}catch(e){}
 var hp=/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700);
@@ -2305,6 +2306,17 @@ html.mode-pro #acc-gaya .msm-btn.is-on{outline:3px solid var(--p3);outline-offse
                 <!-- Perangkat ini: selalu tampil -->
                 <div id="settings-group-visitor" class="flex flex-col gap-2.5">
                     <div class="lg-sec-label">Perangkat ini</div>
+                <div class="lg-acc lg-glass-card" id="acc-usul">
+<button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-usul-body" onclick="lgToggleAcc('usul')"><span class="lg-card-ico">💬</span><span class="lg-card-title">Akun &amp; Usulan</span></button>
+<div class="lg-acc-body" id="acc-usul-body" role="region"><div class="lg-acc-inner"><div class="lg-acc-pad">
+<p class="lg-note" id="ak-saya">Belum login</p><button type="button" class="lg-btn" id="ak-keluar">Keluar akun</button>
+<textarea id="us-teks" maxlength="500" rows="3" placeholder="Tulis usulan atau koreksi..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+<button type="button" class="lg-btn" id="us-kirim">Kirim usulan</button>
+<div id="us-daftar" class="space-y-2"></div>
+</div></div></div></div>
+<div class="lg-acc lg-glass-card" id="acc-akses" hidden>
+<button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-akses-body" onclick="lgToggleAcc('akses')"><span class="lg-card-ico">👥</span><span class="lg-card-title">Pengguna &amp; Hak Edit</span></button>
+<div class="lg-acc-body" id="acc-akses-body" role="region"><div class="lg-acc-inner"><div class="lg-acc-pad"><div id="ak-daftar" class="space-y-2"></div></div></div></div></div>
                 <div class="lg-acc lg-glass-card" id="acc-gaya">
 <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-gaya-body" onclick="lgToggleAcc('gaya')"><span class="lg-card-ico">🎨</span><span class="lg-card-title">Tema &amp; Warna</span></button>
 <div class="lg-acc-body" id="acc-gaya-body" role="region"><div class="lg-acc-inner"><div class="lg-acc-pad">
@@ -11837,6 +11849,69 @@ document.addEventListener('click',function(e){var x=e.target.closest('[data-k]')
 new MutationObserver(apply).observe(h,{attributes:true,attributeFilter:['class']});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)apply();});
 setInterval(apply,60000);apply();
+})();
+</script>
+<style>#ak-gate{position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;padding:24px;background:#eaf6ff;color:#0a1f44;text-align:center}
+#ak-gate[hidden]{display:none}#ak-gate button{margin-top:18px;padding:14px 22px;border:0;border-radius:16px;background:#0d3e7c;color:#fff;font-weight:800}
+.ak-item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(100,116,139,.3);font-size:12.5px;overflow-wrap:anywhere}
+#acc-users{display:none!important}</style>
+<div id="ak-gate" role="dialog" aria-modal="true"><div><h2>Media Sunan Muria</h2><p id="ak-pesan">Memeriksa akun...</p><button type="button" id="ak-masuk" hidden>Masuk dengan Google</button></div></div>
+<script>/* Login Google, hak edit, dan usulan */
+(function(){
+var ADMIN_EMAIL='nawaumam627@gmail.com';   /* email Google Admin Utama */
+var $=function(i){return document.getElementById(i);};
+var user=null, admin=false, boleh=false, db=null, stops=[];
+var mulaiSync=window.initFirebaseCloudSync, sync=false, push=window.pushStateToFirebaseCloud;
+window.initFirebaseCloudSync=function(){};             /* sinkron baru jalan setelah login */
+window.pushStateToFirebaseCloud=function(){if(boleh)push.apply(this,arguments);};
+function pesan(t,tombol){$('ak-pesan').textContent=t;$('ak-masuk').hidden=!tombol;$('ak-gate').hidden=false;}
+function el(tag,teks,cls){var e=document.createElement(tag);if(teks)e.textContent=teks;if(cls)e.className=cls;return e;}
+function waktu(t){return t?new Date(t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'';}
+function keluarEdit(){if(isEditMode){isEditMode=false;currentLoggedInUser=null;updateEditModeUI();renderAll();renderInventoryPage();}}
+window.openLoginModal=function(){
+ if(!boleh){showToast('Anda belum diberi akses edit. Silakan kirim usulan di Pengaturan > Akun & Usulan.');return;}
+ isEditMode=true;currentLoggedInUser={id:admin?'usr_admin':user.uid,name:admin?'Admin Utama':(user.displayName||user.email)};
+ updateEditModeUI();renderAll();renderInventoryPage();showToast('Mode Edit dibuka');
+};
+function dengar(ref,fn){ref.on('value',fn,function(e){console.warn(e);showToast('Akses database ditolak. Cek Rules Firebase.');});stops.push(function(){ref.off();});}
+function daftarUsul(snap){
+ var box=$('us-daftar');box.textContent='';var list=[];snap.forEach(function(c){list.unshift([c.key,c.val()]);});
+ if(!list.length)box.appendChild(el('p','Belum ada usulan.','lg-note'));
+ list.forEach(function(x){var v=x[1],row=el('div','','ak-item'),t=el('div');
+  t.appendChild(el('b',v.nama));t.appendChild(el('div',v.teks));t.appendChild(el('small',waktu(v.waktu)+(v.selesai?' · sudah ditanggapi':'')));row.appendChild(t);
+  if(admin&&!v.selesai){var b=el('button','Tandai selesai','lg-chip');b.type='button';b.onclick=function(){db.ref('usulan/'+x[0]+'/selesai').set(true);};row.appendChild(b);}
+  box.appendChild(row);});
+}
+function daftarAkses(snap){
+ var box=$('ak-daftar');box.textContent='';
+ snap.forEach(function(c){var v=c.val(),p=v.profil||{},row=el('label','','ak-item'),t=el('div'),cb=el('input');
+  t.appendChild(el('b',p.nama||'(tanpa nama)'));t.appendChild(el('div',p.email));t.appendChild(el('small','Terakhir masuk '+waktu(p.terakhir)));
+  cb.type='checkbox';cb.checked=v.edit===true||p.email===ADMIN_EMAIL;cb.disabled=p.email===ADMIN_EMAIL;cb.setAttribute('aria-label','Boleh edit');
+  cb.onchange=function(){db.ref('akses/'+c.key+'/edit').set(cb.checked).catch(function(){showToast('Gagal mengubah akses');});};
+  var k=el('span','Boleh edit ');k.appendChild(cb);row.appendChild(t);row.appendChild(k);box.appendChild(row);});
+}
+$('ak-masuk').onclick=function(){firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){pesan('Gagal masuk ('+e.code+'). Buka lewat Chrome atau Safari, lalu coba lagi.',true);});};
+$('ak-keluar').onclick=function(){keluarEdit();firebase.auth().signOut().then(function(){location.reload();});};
+$('us-kirim').onclick=function(){var t=$('us-teks').value.trim();if(!t||!user)return;
+ db.ref('usulan').push({uid:user.uid,nama:user.displayName||user.email,teks:t,waktu:Date.now()}).then(function(){$('us-teks').value='';showToast('Usulan terkirim');}).catch(function(){showToast('Usulan gagal dikirim');});};
+function mulai(){
+ if(typeof firebase==='undefined'||!firebase.auth){$('ak-gate').hidden=true;return;}  /* offline: hanya baca data tersimpan */
+ if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+ db=firebase.database();
+ firebase.auth().onAuthStateChanged(function(u){
+  stops.forEach(function(f){f();});stops=[];user=u;admin=boleh=false;keluarEdit();
+  if(!u){pesan('Silakan masuk untuk membuka aplikasi.',true);return;}
+  admin=u.emailVerified&&u.email===ADMIN_EMAIL;boleh=admin;
+  $('ak-gate').hidden=true;$('ak-saya').textContent='Masuk sebagai '+(u.displayName||'')+' ('+u.email+')';
+  $('acc-akses').hidden=!admin;
+  db.ref('akses/'+u.uid+'/profil').set({nama:u.displayName||'',email:u.email,terakhir:Date.now()}).catch(function(e){console.warn(e);});
+  if(!admin)dengar(db.ref('akses/'+u.uid+'/edit'),function(s){boleh=s.val()===true;if(!boleh)keluarEdit();});
+  dengar(db.ref('usulan').limitToLast(50),daftarUsul);
+  if(admin)dengar(db.ref('akses'),daftarAkses);
+  if(!sync){sync=true;mulaiSync();}
+ });
+}
+if(document.readyState==='complete')mulai();else window.addEventListener('load',mulai);
 })();
 </script>
 </body>
