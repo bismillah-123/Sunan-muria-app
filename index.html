@@ -852,7 +852,11 @@ html.mode-pro{--t1:var(--p3);--t2:var(--p4);--clay:color-mix(in srgb,var(--p6) 3
  --clay-in:inset 4px 5px 10px color-mix(in srgb,var(--p2) 22%,transparent),inset -4px -4px 9px rgba(255,255,255,.95);
  --spring:cubic-bezier(.34,1.56,.64,1);background:var(--clay-bg)}
 html.mode-pro body{font-family:'Nunito',system-ui,sans-serif;background:transparent!important}
-html.mode-pro #kop,html.mode-pro #kaki,html.mode-pro #acc-tampilan{display:none}
+html.mode-pro #kaki,html.mode-pro #acc-tampilan{display:none}
+html.mode-pro #kop{background:linear-gradient(145deg,var(--p3),var(--p2));color:#fff;border-bottom:0;border-radius:0 0 24px 24px;box-shadow:0 8px 20px color-mix(in srgb,var(--p2) 35%,transparent)}
+html.mode-pro #kop-logo{border-color:var(--p5);background:var(--p5);color:var(--p1)}
+html.mode-pro #kop div span,html.mode-pro #kop-user small{color:var(--p6)}
+html.mode-pro body{padding-top:68px!important}
 html.mode-pro #settings-modal button{border-color:transparent}
 html.mode-pro body:not([data-lgbg="bubbles"]) #lg-bg{background:var(--clay-bg)}
 html.mode-pro .hdr-card,html.mode-pro .lg-glass-card,html.mode-pro .app-card-surface,html.mode-pro #trend-chart-section{border-radius:28px!important;border:0!important;box-shadow:var(--clay-up)!important}
@@ -944,7 +948,7 @@ html.mode-pro #acc-gaya .msm-btn.is-on{outline:3px solid var(--p3);outline-offse
         <div class="lg-loader-track" style="position:relative"></div>
     </div>
 
-    <nav id="ui-nav" aria-label="Navigasi aplikasi"><button type="button" class="ui-nav-item" data-nav="kas" onclick="switchActiveApp('kas')" aria-label="Kas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h3"/></svg><span>Kas</span></button><button type="button" class="ui-nav-item" data-nav="inventory" onclick="switchActiveApp('inventory')" aria-label="Inventaris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Inventaris</span></button><button type="button" class="ui-nav-item" data-nav="reminder" onclick="switchActiveApp('reminder')" aria-label="Pengingat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 20a2 2 0 01-3.4 0"/></svg><span>Pengingat</span></button><button type="button" class="ui-nav-item" data-nav="chat" onclick="switchActiveApp('chat')" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"/></svg><span>Chat</span><i class="nav-dot" id="dot-chat" hidden></i></button><button type="button" class="ui-nav-item admin-only" data-nav="izin" onclick="switchActiveApp('izin')" aria-label="Izin user"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M16 11l2 2 4-4"/></svg><span>Izin User</span></button><button type="button" class="ui-nav-item" data-nav="settings" onclick="openSettingsModal()" aria-label="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17.5" x2="14" y2="17.5"/></svg><span>Pengaturan</span></button></nav>
+    <nav id="ui-nav" hidden></nav>
 
     <!-- LAPISAN FOTO RANDOM LATAR BELAKANG (UNTUK MODE SEDANG & SETENGAH LAYAR) -->
     <div id="bg-random-photo-layer" style="opacity: 0; display: none;"></div>
@@ -954,20 +958,13 @@ html.mode-pro #acc-gaya .msm-btn.is-on{outline:3px solid var(--p3);outline-offse
         <!-- ==================== WADAH APLIKASI UTAMA ==================== -->
         <div id="app-main-wrapper" class="w-full px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-5">
 
-            <div id="peran-bar" role="status"><b id="peran-nama">Pengunjung</b><span id="peran-ket"></span><button type="button" id="peran-hubungi">Hubungi admin</button></div>
-
-            <section id="chat-app-content" class="pg hidden" aria-label="Chat">
-<div class="pg-head"><h2>Chat</h2><p id="ch-judul"></p><button type="button" class="mini" id="ch-kembali" hidden>Kembali ke daftar</button></div>
-<div class="seg" id="ch-seg"><button type="button" data-t="umum">Grup Umum</button><button type="button" data-t="pribadi" id="tab-pesan">Pesan ke Admin</button><button type="button" data-t="usulan">Usulan</button></div>
-<div id="ch-list" aria-live="polite"></div>
-<div id="us-box" hidden><textarea id="us-teks" maxlength="500" rows="3" placeholder="Tulis usulan atau koreksi..." class="cari" style="width:100%;margin:0"></textarea><button type="button" class="btn-p" id="us-kirim">Kirim usulan</button><div id="us-daftar"></div></div>
-<form id="ch-form"><textarea id="ch-teks" rows="1" maxlength="1000" placeholder="Tulis pesan..." aria-label="Tulis pesan"></textarea><button type="submit" class="btn-p">Kirim</button></form>
-</section>
-<section id="izin-app-content" class="pg hidden admin-only" aria-label="Izin user">
-<div class="pg-head"><h2>Izin User</h2><p>Aktifkan sakelar untuk memberi izin menambah dan mengubah data.</p></div>
+            <section id="izin-app-content" class="pg hidden admin-only" aria-label="Izin user">
+<div class="pg-head"><h2>Izin User</h2><p>Atur izin, sandi, admin, daftar putih, dan daftar hitam.</p></div>
+<form id="em-form"><input type="email" id="em-input" class="cari" required placeholder="Email Google" aria-label="Email Google"><select id="em-jenis" class="cari" aria-label="Status"><option value="admin">Jadikan admin</option><option value="putih">Daftar putih (langsung petugas)</option><option value="hitam">Daftar hitam (diblokir)</option></select><button type="submit" class="btn-p">Simpan</button></form>
+<div id="em-daftar"></div>
 <div class="stats"><div><b id="iz-total">0</b>Pengguna</div><div><b id="iz-petugas">0</b>Petugas</div><div><b id="iz-pengunjung">0</b>Pengunjung</div></div>
 <input type="search" id="iz-cari" class="cari" placeholder="Cari nama atau email" aria-label="Cari pengguna">
-<div class="seg" id="iz-seg"><button type="button" data-f="semua" aria-pressed="true">Semua</button><button type="button" data-f="petugas" aria-pressed="false">Petugas</button><button type="button" data-f="pengunjung" aria-pressed="false">Pengunjung</button></div>
+<div class="seg" id="iz-seg"><button type="button" data-f="semua" aria-pressed="true">Semua</button><button type="button" data-f="petugas" aria-pressed="false">Petugas</button><button type="button" data-f="pengunjung" aria-pressed="false">Pengunjung</button><button type="button" data-f="hitam" aria-pressed="false">Diblokir</button></div>
 <div id="ak-daftar"></div>
 </section>
 
@@ -2237,7 +2234,7 @@ html.mode-pro #acc-gaya .msm-btn.is-on{outline:3px solid var(--p3);outline-offse
     <div id="settings-modal" class="modal-overlay" onclick="if(event.target === this) closeSettingsModal()">
         <aside id="settings-drawer" class="lg-drawer" role="dialog" aria-modal="true" aria-label="Pengaturan">
             <div class="lg-drawer-head">
-                <h3>Pengaturan</h3>
+                <h3>Menu</h3>
                 <button type="button" onclick="closeSettingsModal()" class="lg-icon-btn" aria-label="Tutup pengaturan"><span style="width:20px;height:20px;display:block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 18L18 6M6 6l12 12"/></svg></span></button>
             </div>
 
@@ -2259,22 +2256,15 @@ html.mode-pro #acc-gaya .msm-btn.is-on{outline:3px solid var(--p3);outline-offse
                     </div>
                 </section>
 
-                <section class="lg-glass-card mode-sw"><span>Mode aplikasi</span>
-<div class="seg" role="group" aria-label="Mode aplikasi"><button type="button" data-view="lite" onclick="msmSetViewMode('lite')">Lite · ringan</button><button type="button" data-view="pro" onclick="msmSetViewMode('pro')">Pro · animasi</button></div></section>
+                
 
-                <!-- Riwayat (tampil di Mode Baca maupun Mode Edit) -->
-                <button type="button" class="lg-glass-card lg-link-card staff-only" onclick="lgOpenHistory()">
-                    <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                    <span class="min-w-0 flex-1">
-                        <span class="lg-card-title block">Riwayat Edit</span>
-                        <span id="lg-history-last" class="lg-card-sub block truncate">Belum ada riwayat</span>
-                    </span>
-                    <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-                </button>
-
+                <div class="lg-sec-label">Utama</div>
+<div class="menu-app"><button type="button" class="lg-glass-card" data-app-menu="kas">💰 App Kas</button><button type="button" class="lg-glass-card" data-app-menu="inventory">📦 App Inventaris</button><button type="button" class="lg-glass-card" data-app-menu="reminder">⏰ App Pengingat</button></div>
                 <!-- Perangkat ini: selalu tampil -->
                 <div id="settings-group-visitor" class="flex flex-col gap-2.5">
-                    <div class="lg-sec-label">Tampilan saya</div>
+                    <div class="lg-sec-label">Perangkat ini</div>
+<section class="lg-glass-card mode-sw"><span>Mode aplikasi</span>
+<div class="seg" role="group" aria-label="Mode aplikasi"><button type="button" data-view="lite" onclick="msmSetViewMode('lite')">Lite · ringan</button><button type="button" data-view="pro" onclick="msmSetViewMode('pro')">Pro · animasi</button></div></section>
 <p class="lg-note" id="tp-info"></p>
                 <div class="lg-acc lg-glass-card" id="acc-gaya">
 <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-gaya-body" onclick="lgToggleAcc('gaya')"><span class="lg-card-ico">🎨</span><span class="lg-card-title">Tema &amp; Warna</span></button>
@@ -2355,9 +2345,21 @@ html.mode-pro #acc-gaya .msm-btn.is-on{outline:3px solid var(--p3);outline-offse
                 </div>
                 </div>
 
+                <div class="lg-sec-label">Pengaturan</div>
+                <button type="button" class="lg-glass-card lg-link-card admin-only" data-app-menu="izin"><span class="lg-card-ico">👥</span><span class="lg-card-title">Pengguna &amp; Akses</span></button>
+                <!-- Riwayat (tampil di Mode Baca maupun Mode Edit) -->
+                <button type="button" class="lg-glass-card lg-link-card staff-only" onclick="lgOpenHistory()">
+                    <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                    <span class="min-w-0 flex-1">
+                        <span class="lg-card-title block">Riwayat Edit</span>
+                        <span id="lg-history-last" class="lg-card-sub block truncate">Belum ada riwayat</span>
+                    </span>
+                    <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+
                 <!-- Khusus Mode Edit: dibagikan ke semua perangkat -->
                 <div id="settings-group-admin" class="hidden flex flex-col gap-2.5">
-                    <div class="lg-sec-label">Kelola data (berlaku di semua perangkat)</div>
+                    <div class="lg-sec-label">Kelola data</div>
                 <div class="lg-acc lg-glass-card" id="acc-kas">
                     <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-kas-body" onclick="lgToggleAcc('kas')">
                         <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h3"/></svg></span>
@@ -2648,6 +2650,8 @@ html.mode-pro #acc-gaya .msm-btn.is-on{outline:3px solid var(--p3);outline-offse
                 </div>
             <section class="lg-glass-card akun" id="akun-box"><span class="lg-card-title">Akun</span>
 <p class="lg-note" id="ak-saya">Belum masuk</p>
+<button type="button" class="mini" id="ak-buka" hidden>Buka mode edit</button>
+<button type="button" class="mini" id="ak-sandi" hidden>Ganti kata sandi</button>
 <button type="button" class="mini" id="ak-ganti">Ganti akun</button>
 <button type="button" class="mini keluar" id="ak-keluar">Keluar</button></section>
 </div>
@@ -5493,25 +5497,6 @@ return req('./index');})();
             showToast('Logo dikembalikan ke Logo Bawaan.');
         }
 
-        function openCardStyleModal(targetId) {
-            if (!requireEditMode()) return;
-            document.getElementById('style-target-id').value = targetId;
-            const titleEl = document.getElementById('card-style-modal-title');
-            const colorPicker = document.getElementById('custom-card-color-picker');
-
-            if (targetId === 'combined') {
-                titleEl.textContent = 'Warna & Logo — Transaksi Campuran';
-                colorPicker.value = appState.combinedThemeColor || '#1e293b';
-            } else {
-                const acc = appState.accounts.find(a => a.id === targetId);
-                if (!acc) return;
-                titleEl.textContent = `Warna & Logo — ${acc.name}`;
-                colorPicker.value = acc.themeColor || (acc.type === 'bank' ? '#0284c7' : '#059669');
-            }
-            updateCardStyleOpacityUI(targetId);
-            updateCardStylePreview();
-            document.getElementById('card-style-modal').classList.add('is-open');
-        }
 
         function closeCardStyleModal() {
             document.getElementById('card-style-modal').classList.remove('is-open');
@@ -7913,34 +7898,6 @@ return req('./index');})();
             showToast(`Akun "${trimmedName}" berhasil diperbarui!`);
         }
 
-        function handleAddUserSubmit(e) {
-            e.preventDefault();
-            if (!isPrimaryAdminLoggedIn()) {
-                showToast('Akses ditolak! Hanya Admin Utama yang dapat menambah pengguna baru.');
-                return;
-            }
-            const name = document.getElementById('new-user-name').value.trim();
-            const pass = document.getElementById('new-user-pass').value.trim();
-            if (!name || !pass) return;
-
-            const duplicate = (appState.users || []).some(u => u.password === pass);
-            if (duplicate) {
-                showToast('Password tersebut sudah dipakai user lain! Gunakan password unik.');
-                return;
-            }
-
-            appState.users.push({
-                id: 'usr_' + Date.now(),
-                name,
-                password: pass
-            });
-            document.getElementById('new-user-name').value = '';
-            document.getElementById('new-user-pass').value = '';
-
-            savePersistedData(false, `Admin Utama menambahkan akun pengurus baru "${name}"`);
-            renderUsersList();
-            showToast(`Pengguna "${name}" berhasil ditambahkan!`);
-        }
 
         function deleteUserAccount(userId) {
             if (!isPrimaryAdminLoggedIn()) {
@@ -11721,18 +11678,20 @@ html[data-role="viewer"] .staff-only{display:none!important}
 #kop-user{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 10px;cursor:pointer;font:700 12px/1.2 inherit}
 #kop-user small{display:block;font-weight:600;color:#c9d6e6;font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:560px){#kop b{font-size:15px!important}#kop div:not(#kop-user)>span{display:none}#kop-user small{display:none}}
-#peran-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;background:#fff;color:#1b2430;border:1px solid #cfd6df;border-left:5px solid var(--rc);border-radius:6px;font-size:13px}
-#peran-bar b{background:var(--rc);color:#fff;font-size:11.5px;padding:3px 9px;border-radius:3px}
-#peran-bar span{flex:1;min-width:180px}
-#peran-bar button{border:1px solid var(--rc);color:var(--rc);background:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:4px;min-height:34px}
 html{--rc:#38465a}html[data-role="admin"]{--rc:#0b2a4a}html[data-role="editor"]{--rc:#0d4a3a}
-/* navigasi 5-6 tombol */
-.ui-nav-item{position:relative;min-width:0;white-space:nowrap}
-@media(max-width:1023px){.ui-nav-item{font-size:10.5px!important;padding-left:1px!important;padding-right:1px!important}#ui-nav{gap:2px!important}}
-@media(min-width:1024px){html.formal #ui-nav .ui-nav-item{flex:0 1 150px!important}}
-.nav-dot{position:absolute;top:4px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:#dc2626;border:2px solid #fff}
-.nav-dot[hidden]{display:none}
-/* halaman Chat & Izin */
+#ui-nav{display:none!important}
+body{padding-bottom:0!important}
+/* menu samping & sandi */
+body.lg-drawer-open #reminder-popup-stack{display:none!important}
+.menu-app{display:flex;flex-direction:column;gap:6px}.menu-app button{text-align:left;padding:13px 14px;font-weight:800;font-size:14px}
+[data-app-menu].is-on{outline:2px solid #b8912f;outline-offset:-2px}
+#sd-gate{position:fixed;inset:0;z-index:29000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.75)}
+#sd-gate[hidden]{display:none}#sd-form{background:#fff;color:#1b2430;border-radius:10px;padding:22px 12px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px}
+#sd-form h2,#sd-form p{padding:0 12px}#sd-form h2{font-weight:800;font-size:18px}#sd-form p{font-size:12.5px}#sd-isi{display:flex;flex-direction:column;gap:8px}
+#sd-form .btn-p,#sd-batal{margin:0 12px;min-height:42px}
+#em-form{display:flex;flex-direction:column;gap:8px;padding:12px}#em-form .cari{width:100%;margin:0}
+.row .act{flex-wrap:wrap;justify-content:flex-end;max-width:45%}
+/* halaman Izin */
 .pg{background:#fff;color:#1b2430;border:1px solid #cfd6df;border-radius:8px;overflow:hidden}
 .pg.hidden{display:none}
 .pg-head{padding:14px 16px;border-bottom:1px solid #cfd6df;border-top:4px solid var(--rc)}
@@ -11740,15 +11699,6 @@ html{--rc:#38465a}html[data-role="admin"]{--rc:#0b2a4a}html[data-role="editor"]{
 .seg{display:flex;gap:4px;padding:8px;background:#eef1f5;flex-wrap:wrap}
 .seg button{flex:1;min-width:90px;min-height:40px;padding:6px 10px;font-weight:700;font-size:13px;border:1px solid transparent;border-radius:6px;background:transparent;color:#38465a}
 .seg button[aria-pressed="true"]{background:#fff;border-color:#cfd6df;color:var(--rc);box-shadow:0 1px 3px rgba(15,23,42,.12)!important}
-#ch-list{height:calc(100vh - 430px);min-height:260px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f7f8fa}
-.msg{max-width:82%;align-self:flex-start;background:#fff;border:1px solid #d9dfe7;border-radius:10px;padding:8px 11px;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
-.msg.me{align-self:flex-end;background:#e6eefb;border-color:#c3d3ee}
-.msg-h{font-size:11.5px;font-weight:800;color:#38465a}.msg-h i{font-style:normal;font-weight:700;margin-left:6px;padding:0 5px;border-radius:3px;background:#eef1f5}
-.msg small{display:block;font-size:10.5px;color:#64748b;text-align:right}
-.msg small button{border:0;background:none;color:#b91c1c;margin-left:8px;font-size:11px;font-weight:700}
-#ch-form{display:flex;gap:8px;padding:10px;border-top:1px solid #cfd6df}
-#ch-form[hidden]{display:none}
-#ch-form textarea{flex:1;min-width:0;resize:none;border:1px solid #9aa6b5;border-radius:6px;padding:9px 11px;font-size:14px;background:#fff;color:#1b2430}
 .btn-p{background:var(--rc)!important;color:#fff!important;border:0;border-radius:6px;font-weight:800;font-size:13px;padding:0 18px;min-height:42px}
 .row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid #e3e8ee;background:#fff;color:#1b2430;font-size:13px}
 .row .ava{width:38px;height:38px;flex:none;border-radius:50%;background:var(--rc);color:#fff;display:grid;place-items:center;font-weight:800}
@@ -11773,22 +11723,21 @@ html{--rc:#38465a}html[data-role="admin"]{--rc:#0b2a4a}html[data-role="editor"]{
 #ak-gate>div{background:#fff;max-width:380px;width:100%;padding:30px 24px;border-top:6px solid #b8912f;border-radius:8px}
 #ak-gate h2{font-size:22px;font-weight:800;color:#0b2a4a}#ak-gate small{display:block;color:#55606e;margin:4px 0 16px}
 #ak-gate button{width:100%;background:#0b2a4a!important;border-radius:6px!important}
-#ch-list[hidden],#us-box[hidden]{display:none}
-#us-box{padding:12px;display:flex;flex-direction:column;gap:8px}
-body.dark-mode :is(.pg,#peran-bar,.row,.msg,.mini,#ch-form textarea,.cari){background:#111c2e;color:#e8edf5;border-color:#334155}
-body.dark-mode :is(#ch-list,.seg){background:#0b1424}body.dark-mode .seg button{color:#cbd5e1}body.dark-mode .seg button[aria-pressed="true"]{background:#1e293b;color:#fff}
-body.dark-mode .msg.me{background:#1d3a63}body.dark-mode :is(.msg-h,.row .info span,.pg-head p){color:#a9b6c9}body.dark-mode .msg-h i{background:#1e293b}
+body.dark-mode :is(.pg,.row,.mini,.cari,#sd-form){background:#111c2e;color:#e8edf5;border-color:#334155}
+body.dark-mode .seg{background:#0b1424}body.dark-mode .seg button{color:#cbd5e1}body.dark-mode .seg button[aria-pressed="true"]{background:#1e293b;color:#fff}
+body.dark-mode :is(.row .info span,.pg-head p){color:#a9b6c9}
 #reminder-popup-stack{top:76px!important;max-height:50vh;overflow-y:auto}
 @media(min-width:1024px){#reminder-popup-stack{top:126px!important}}
 html.mode-pro #trend-chart-section :is(h2,h3,h4,p){color:var(--clay-ink)!important}
-@media print{#peran-bar{display:none!important}}
+
 </style>
+<div id="sd-gate" role="dialog" aria-modal="true" hidden><form id="sd-form"><h2 id="sd-judul"></h2><p id="sd-ket"></p><div id="sd-isi"></div><button type="submit" class="btn-p">Lanjut</button><button type="button" class="mini" id="sd-batal">Nanti saja</button></form></div>
 <div id="ak-gate" role="dialog" aria-modal="true"><div><h2>Media Sunan Muria</h2><small>Sistem Informasi Kas, Inventaris, dan Agenda Kegiatan</small><p id="ak-pesan">Memeriksa akun...</p><button type="button" id="ak-masuk" hidden>Masuk dengan Google</button></div></div>
-<script>/* Peran (admin / petugas / pengunjung), chat, izin user, dan preferensi tampilan */
+<script>/* Peran (admin / petugas / pengunjung), sandi, izin user, dan preferensi tampilan */
 (function(){
 var ADMIN_EMAIL='nawaumam627@gmail.com';   /* email Google Admin Utama (huruf kecil) */
 var NAMA={admin:'Administrator',editor:'Petugas',viewer:'Pengunjung'};
-var KET={admin:'Akses penuh: data, pengaturan, dan izin pengguna.',editor:'Anda dapat menambah dan mengubah data.',viewer:'Data hanya dapat dilihat. Untuk meminta akses ubah, hubungi admin.'};
+var KET={admin:'Akses penuh: data, pengaturan, dan izin pengguna.',editor:'Anda dapat menambah dan mengubah data.',viewer:'Data hanya dapat dilihat. Untuk mengubah data, buka mode edit atau hubungi admin.'};
 var $=function(i){return document.getElementById(i);}, H=document.documentElement;
 var user=null, role='viewer', db=null, stops=[], sync=false;
 var mulaiSync=window.initFirebaseCloudSync, push=window.pushStateToFirebaseCloud;
@@ -11841,162 +11790,155 @@ document.addEventListener('click',function(e){
 });
 $('tp-reset').onclick=function(){pilihan={};ls('msm_user_prefs','{}');terapkan();showToast('Tampilan dikembalikan ke default admin');};
 
+/* ===================== KATA SANDI EDIT ===================== */
+var bolehEdit=false, sandi=null, jenis=null, semuaPeran={}, daftar=[], saring='semua', sudahDimuat=false, ditawari=false;
+function kunciEmail(e){return String(e||'').trim().toLowerCase().replace(/\./g,',');}
+function sesi(v){var k='msm_buka_'+(user?user.uid:'');try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){}return null;}
+function hakAsli(){if(!user)return 'viewer';if(user.emailVerified&&(user.email===ADMIN_EMAIL||jenis==='admin'))return 'admin';return (bolehEdit||jenis==='putih')?'editor':'viewer';}
+var bukaSekarang=false;
+function hitungPeran(){
+ var h=hakAsli();bukaSekarang=h!=='viewer'&&!!sandi&&sesi()===sandi;
+ var r=bukaSekarang?h:'viewer';
+ setPeran(r);
+ if(sudahDimuat&&h!=='viewer'&&!sandi&&!ditawari){ditawari=true;buatSandi();}
+}
+function dialog(judul,ket,isian,ok){
+ var g=$('sd-gate');$('sd-judul').textContent=judul;$('sd-ket').textContent=ket;
+ var box=$('sd-isi');box.textContent='';
+ var f=isian.map(function(p){var i=el('input',null,'cari');i.type='password';i.placeholder=p;i.setAttribute('aria-label',p);i.autocomplete='off';box.appendChild(i);return i;});
+ $('sd-form').onsubmit=function(e){e.preventDefault();var pesanSalah=ok(f.map(function(i){return i.value;}));if(pesanSalah)$('sd-ket').textContent=pesanSalah;else g.hidden=true;};
+ g.hidden=false;f[0].focus();
+}
+$('sd-batal').onclick=function(){$('sd-gate').hidden=true;};
+function simpanSandi(v){sandi=v;sesi(v);tulis(db.ref('akses/'+user.uid+'/sandi'),v,'Kata sandi gagal disimpan. Cek Rules Firebase.').then(function(){showToast('Kata sandi tersimpan');},function(){sandi=null;sesi(null);hitungPeran();});hitungPeran();}
+function buatSandi(){dialog('Buat kata sandi edit','Minimal 4 karakter. Admin dapat melihatnya, jadi jangan pakai sandi akun lain.',['Kata sandi baru','Ulangi kata sandi'],function(v){
+ if(v[0].length<4)return 'Minimal 4 karakter.';if(v[0]!==v[1])return 'Kedua isian belum sama.';simpanSandi(v[0]);});}
+function bukaKunci(){
+ if(hakAsli()==='viewer'){showToast('Anda belum diberi izin mengubah data. Hubungi admin.');return;}
+ if(!sandi){buatSandi();return;}
+ dialog('Masukkan kata sandi','Untuk menambah atau mengubah data.',['Kata sandi'],function(v){if(v[0]!==sandi)return 'Kata sandi salah. Bila lupa, tanyakan atau minta reset ke admin.';sesi(v[0]);hitungPeran();showToast('Mode edit terbuka');});
+}
+window.openLoginModal=bukaKunci;
+$('ak-buka').onclick=function(){if(bukaSekarang){sesi(null);hitungPeran();showToast('Mode edit dikunci');}else bukaKunci();};
+$('ak-sandi').onclick=buatSandi;
+
 /* ===================== PERAN ===================== */
 function setPeran(r){
- role=r;H.dataset.role=r;
+ var lama=role;role=r;H.dataset.role=r;
  isEditMode=r!=='viewer';
  currentLoggedInUser=isEditMode?{id:user?user.uid:'',name:user?(user.displayName||user.email):''}:null;
- var nm=user?(user.displayName||user.email):'';
- $('kop-peran').textContent=NAMA[r];$('kop-nama').textContent=nm;
- $('peran-nama').textContent=NAMA[r];$('peran-ket').textContent=KET[r];
- $('peran-hubungi').hidden=r!=='viewer';
- $('ak-saya').textContent=user?nm+' · '+user.email+' · '+NAMA[r]:'Belum masuk';
- $('tab-pesan').textContent=r==='admin'?'Pesan Masuk':'Pesan ke Admin';
+ var nm=user?(user.displayName||user.email):'', h=hakAsli();
+ var label=NAMA[h]+(h!=='viewer'&&!bukaSekarang?' (terkunci)':'');
+ $('kop-peran').textContent=label;$('kop-nama').textContent=nm;
+ $('ak-saya').textContent=user?nm+' · '+user.email+' · '+label+'. '+KET[r]:'Belum masuk';
+ $('ak-buka').hidden=h==='viewer';$('ak-buka').textContent=bukaSekarang?'Kunci mode edit':'Buka mode edit';
+ $('ak-sandi').hidden=!bukaSekarang;
  updateEditModeUI();renderAll();renderInventoryPage();if(activeAppModule==='reminder')renderReminderPage();
  if(r!=='admin'&&activeAppModule==='izin')switchActiveApp('kas');
- if(r!=='admin')thread=null;
- terapkan();
+ if(lama!==r)terapkan();
 }
-window.openLoginModal=function(){showToast('Anda belum diberi izin mengubah data. Hubungi admin lewat Chat.');};
 
-/* ===================== NAVIGASI HALAMAN CHAT & IZIN ===================== */
+/* ===================== NAVIGASI ===================== */
 var pindahAsli=window.switchActiveApp;
+function tandaiMenu(t){document.querySelectorAll('[data-app-menu]').forEach(function(b){b.classList.toggle('is-on',b.dataset.appMenu===t);});}
 window.switchActiveApp=function(t){
- var khusus=t==='chat'||t==='izin';
- if(t==='izin'&&role!=='admin')return;
- $('chat-app-content').classList.toggle('hidden',t!=='chat');
- $('izin-app-content').classList.toggle('hidden',t!=='izin');
- $('main-app-header').classList.toggle('hidden',khusus);
- if(khusus){
+ var izin=t==='izin';
+ if(izin&&role!=='admin')return;
+ $('izin-app-content').classList.toggle('hidden',!izin);
+ $('main-app-header').classList.toggle('hidden',izin);
+ if(izin){
   activeAppModule=t;
   ['kas','inv','rem'].forEach(function(a){[a+'-header-subpanel',a+'-app-content'].forEach(function(i){var e=$(i);if(e)e.classList.add('hidden');});});
   window.scrollTo(0,0);window.lgSyncDrawer();
  }else pindahAsli(t);
- document.querySelectorAll('#ui-nav [data-nav]').forEach(function(b){b.classList.toggle('is-active',b.dataset.nav===t);});
- if(t==='chat')bukaTab(tab);
+ tandaiMenu(t);
 };
+document.querySelectorAll('[data-app-menu]').forEach(function(b){b.onclick=function(){closeSettingsModal();switchActiveApp(b.dataset.appMenu);};});
+tandaiMenu(activeAppModule);
+['kop-logo','kop-user','header-logo-container'].forEach(function(id){var e=$(id);if(!e)return;e.setAttribute('role','button');e.tabIndex=0;e.title='Buka menu';e.style.cursor='pointer';
+ e.addEventListener('click',function(ev){ev.stopPropagation();openSettingsModal();},true);
+ if(e.tagName!=='BUTTON')e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openSettingsModal();}});});
 
-/* ===================== CHAT ===================== */
-var tab='umum', thread=null, stopChat=null, indeks={}, usulan=[];
-function lepas(){if(stopChat){stopChat();stopChat=null;}}
-function gagalChat(e){console.warn(e);var l=$('ch-list');l.textContent='';l.appendChild(el('div','Chat belum aktif. Pasang Rules Firebase yang baru.','kosong'));}
-function pantau(ref,fn){ref.on('value',fn,gagalChat);stopChat=function(){ref.off('value',fn);};}
-function lihat(k,t){ls('msm_lihat_'+(user?user.uid:'')+'_'+k,String(t||Date.now()));titik(k,false);}
-function baru(k,m){return m&&user&&m.uid!==user.uid&&m.waktu>Number(ls('msm_lihat_'+user.uid+'_'+k)||0);}
-var belum={umum:false,pribadi:false};
-function titik(k,v){belum[k]=v;$('dot-chat').hidden=!(belum.umum||belum.pribadi);}
-function gambarPesan(snap,path){
- var l=$('ch-list');l.textContent='';var last=0;
- snap.forEach(function(c){var m=c.val(),saya=user&&m.uid===user.uid,d=el('div',null,'msg'+(saya?' me':''));last=m.waktu;
-  if(!saya){var h=el('div',m.nama,'msg-h');if(m.peran&&m.peran!=='viewer')h.appendChild(el('i',NAMA[m.peran]));d.appendChild(h);}
-  d.appendChild(el('div',m.teks));var s=el('small',waktu(m.waktu));
-  if(role==='admin')s.appendChild(tombol('Hapus','',function(){if(confirm('Hapus pesan ini?'))db.ref(path+'/'+c.key).remove();}));
-  d.appendChild(s);l.appendChild(d);});
- if(!last)l.appendChild(el('div','Belum ada pesan. Tulis pesan pertama.','kosong'));
- l.scrollTop=l.scrollHeight;return last;
+/* ===================== PENGGUNA & AKSES (admin) ===================== */
+var JENIS={admin:'Admin',putih:'Daftar putih',hitam:'Daftar hitam'};
+function aturEmail(email,j){
+ email=String(email).trim().toLowerCase();
+ if(role!=='admin')return Promise.reject();
+ if(email===ADMIN_EMAIL){showToast('Admin utama tidak dapat diubah');return Promise.reject();}
+ if(user&&email===user.email.toLowerCase()){showToast('Tidak dapat mengubah status akun sendiri');return Promise.reject();}
+ if(!confirm(j?'Masukkan '+email+' sebagai '+JENIS[j]+'?':'Hapus status khusus '+email+'?'))return Promise.reject();
+ return tulis(db.ref('peran_email/'+kunciEmail(email)),j?{email:email,jenis:j}:null,'Gagal menyimpan. Cek Rules Firebase.').then(function(){showToast('Tersimpan');});
 }
-function daftarThread(){
- var l=$('ch-list');l.textContent='';
- var ids=Object.keys(indeks).sort(function(a,b){return indeks[b].waktu-indeks[a].waktu;});
- if(!ids.length)l.appendChild(el('div','Belum ada pesan masuk.','kosong'));
- ids.forEach(function(id){var v=indeks[id],r=tombol(null,'row',function(){thread={uid:id,nama:v.nama};bukaTab('pribadi');});
-  r.appendChild(el('span',(v.nama||'?').charAt(0).toUpperCase(),'ava'));var i=el('span',null,'info');i.appendChild(el('b',v.nama));i.appendChild(el('span',v.teks));r.appendChild(i);
-  var a=el('span',null,'act');a.appendChild(el('small',waktu(v.waktu)));r.appendChild(a);l.appendChild(r);});
+$('em-form').onsubmit=function(e){e.preventDefault();var v=$('em-input').value.trim();if(!v)return;aturEmail(v,$('em-jenis').value).then(function(){$('em-input').value='';}).catch(function(){});};
+function gambarDaftarEmail(){
+ var box=$('em-daftar');box.textContent='';
+ var list=Object.keys(semuaPeran).map(function(k){return semuaPeran[k];});
+ if(!list.length)box.appendChild(el('div','Belum ada admin tambahan, daftar putih, atau daftar hitam.','kosong'));
+ list.forEach(function(x){var r=el('div',null,'row'),i=el('div',null,'info');i.appendChild(el('b',x.email));i.appendChild(el('span',JENIS[x.jenis]));r.appendChild(i);
+  r.appendChild(tombol('Hapus','mini',function(){aturEmail(x.email,null).catch(function(){});}));box.appendChild(r);});
 }
-function bukaTab(t){
- tab=t;lepas();
- document.querySelectorAll('#ch-seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t));});
- var usul=t==='usulan';$('us-box').hidden=!usul;$('ch-list').hidden=usul;$('ch-form').hidden=usul;$('ch-kembali').hidden=true;
- $('us-teks').hidden=$('us-kirim').hidden=role==='admin';
- if(usul){$('ch-judul').textContent='Usulan dan koreksi';return;}
- if(!db||!user){$('ch-judul').textContent='Chat';$('ch-list').textContent='';$('ch-list').appendChild(el('div','Masuk dengan akun Google untuk memakai chat.','kosong'));$('ch-form').hidden=true;return;}
- if(t==='umum'){$('ch-judul').textContent='Grup umum, terlihat oleh semua pengguna';
-  pantau(db.ref('chat/umum').limitToLast(100),function(s){var w=gambarPesan(s,'chat/umum');if(activeAppModule==='chat')lihat('umum',w);});return;}
- if(role==='admin'&&!thread){$('ch-judul').textContent='Pesan pribadi dari pengguna';$('ch-form').hidden=true;lihat('pribadi');daftarThread();return;}
- var id=role==='admin'?thread.uid:user.uid;
- $('ch-judul').textContent=role==='admin'?'Percakapan dengan '+thread.nama:'Pesan pribadi, hanya Anda dan admin';
- $('ch-kembali').hidden=role!=='admin';
- pantau(db.ref('chat/pribadi/'+id).limitToLast(100),function(s){var w=gambarPesan(s,'chat/pribadi/'+id);if(activeAppModule==='chat')lihat('pribadi',w);});
-}
-document.querySelectorAll('#ch-seg button').forEach(function(b){b.onclick=function(){thread=null;bukaTab(b.dataset.t);};});
-$('ch-kembali').onclick=function(){thread=null;bukaTab('pribadi');};
-$('ch-form').onsubmit=function(e){
- e.preventDefault();var t=$('ch-teks').value.trim();if(!t||!db||!user)return;
- var nama=user.displayName||user.email, m={uid:user.uid,nama:nama,teks:t,waktu:Date.now(),peran:role};
- var id=tab==='pribadi'?(role==='admin'?thread&&thread.uid:user.uid):null;
- if(tab==='pribadi'&&!id)return;
- var ref=db.ref(tab==='umum'?'chat/umum':'chat/pribadi/'+id).push();
- $('ch-teks').value='';
- ref.set(m).then(function(){
-  if(tab==='pribadi')return db.ref('chat/indeks/'+id).set({nama:role==='admin'?thread.nama:nama,teks:t.slice(0,80),waktu:m.waktu,dari:user.uid});
- }).catch(function(e){console.warn(e);$('ch-teks').value=t;showToast('Pesan gagal dikirim');});
-};
-$('ch-teks').onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('ch-form').requestSubmit();}};
-$('peran-hubungi').onclick=function(){tab='pribadi';switchActiveApp('chat');};
-$('kop-user').onclick=function(){openSettingsModal();setTimeout(function(){$('akun-box').scrollIntoView({block:'end'});},350);};
-
-/* ===================== IZIN USER (admin) ===================== */
-var daftar=[], saring='semua';
 function gambarIzin(){
  var box=$('ak-daftar'), q=$('iz-cari').value.trim().toLowerCase();box.textContent='';
- var lain=daftar.filter(function(x){return x.email!==ADMIN_EMAIL;}), petugas=lain.filter(function(x){return x.edit;}).length;
- $('iz-total').textContent=lain.length;$('iz-petugas').textContent=petugas;$('iz-pengunjung').textContent=lain.length-petugas;
- var tampil=lain.filter(function(x){return (saring==='semua'||(saring==='petugas')===x.edit)&&(x.nama+' '+x.email).toLowerCase().indexOf(q)>=0;});
- if(!tampil.length)box.appendChild(el('div',lain.length?'Tidak ada pengguna yang cocok.':'Belum ada pengguna lain yang masuk. Minta mereka login sekali, lalu muncul di sini.','kosong'));
- tampil.forEach(function(x){var r=el('div',null,'row');r.appendChild(el('span',x.nama.charAt(0).toUpperCase(),'ava'));
-  var i=el('div',null,'info');i.appendChild(el('b',x.nama));i.appendChild(el('span',x.email));i.appendChild(el('span',(x.edit?'Petugas':'Pengunjung')+' · terakhir masuk '+waktu(x.terakhir)));r.appendChild(i);
-  var a=el('div',null,'act');a.appendChild(tombol('Chat','mini',function(){thread={uid:x.uid,nama:x.nama};tab='pribadi';switchActiveApp('chat');}));
-  var c=el('input',null,'sw');c.type='checkbox';c.checked=x.edit;c.setAttribute('aria-label','Izin mengubah data untuk '+x.nama);
-  c.onchange=function(){var v=c.checked;if(!confirm((v?'Beri izin ubah data kepada ':'Cabut izin ubah data dari ')+x.nama+'?')){c.checked=!v;return;}
-   tulis(db.ref('akses/'+x.uid+'/edit'),v,'Gagal mengubah izin').then(function(){showToast(v?x.nama+' sekarang Petugas':'Izin '+x.nama+' dicabut');},function(){c.checked=!v;});};
-  a.appendChild(c);r.appendChild(a);box.appendChild(r);});
+ var lain=daftar.filter(function(x){return x.email!==ADMIN_EMAIL;});
+ lain.forEach(function(x){var p=semuaPeran[kunciEmail(x.email)];x.jenis=p?p.jenis:null;x.peran=x.jenis==='admin'?'admin':x.jenis==='hitam'?'hitam':(x.edit||x.jenis==='putih')?'petugas':'pengunjung';});
+ var petugas=lain.filter(function(x){return x.peran==='petugas';}).length;
+ $('iz-total').textContent=lain.length;$('iz-petugas').textContent=petugas;$('iz-pengunjung').textContent=lain.filter(function(x){return x.peran==='pengunjung';}).length;
+ var tampil=lain.filter(function(x){return (saring==='semua'||saring===x.peran)&&(x.nama+' '+x.email).toLowerCase().indexOf(q)>=0;});
+ if(!tampil.length)box.appendChild(el('div','Tidak ada pengguna.','kosong'));
+ tampil.forEach(function(x){var r=el('div',null,'row'),i=el('div',null,'info'),a=el('div',null,'act');r.appendChild(el('span',x.nama.charAt(0).toUpperCase(),'ava'));
+  i.appendChild(el('b',x.nama));i.appendChild(el('span',x.email));i.appendChild(el('span',(JENIS[x.jenis]||(x.edit?'Petugas':'Pengunjung'))+' · terakhir masuk '+waktu(x.terakhir)));
+  if(x.sandi){var s=el('span','Sandi: ••••');var lihat=tombol('Lihat','mini',function(){var buka=lihat.textContent==='Lihat';s.textContent='Sandi: '+(buka?x.sandi:'••••');lihat.textContent=buka?'Tutup':'Lihat';});i.appendChild(s);a.appendChild(lihat);
+   a.appendChild(tombol('Reset','mini',function(){if(confirm('Reset sandi '+x.nama+'? Ia akan diminta membuat sandi baru.'))tulis(db.ref('akses/'+x.uid+'/sandi'),null,'Gagal reset sandi').then(function(){showToast('Sandi direset');},function(){});}));}
+  else i.appendChild(el('span','Belum membuat sandi'));
+  r.appendChild(i);
+  if(x.peran==='petugas'||x.peran==='pengunjung'){
+   if(x.jenis!=='putih'){var c=el('input',null,'sw');c.type='checkbox';c.checked=x.edit;c.setAttribute('aria-label','Izin mengubah data untuk '+x.nama);
+    c.onchange=function(){var v=c.checked;if(!confirm((v?'Beri izin ubah data kepada ':'Cabut izin ubah data dari ')+x.nama+'?')){c.checked=!v;return;}
+     tulis(db.ref('akses/'+x.uid+'/edit'),v,'Gagal mengubah izin').then(function(){showToast(v?x.nama+' sekarang Petugas':'Izin '+x.nama+' dicabut');},function(){c.checked=!v;});};a.appendChild(c);}
+   a.appendChild(tombol('Blokir','mini',function(){aturEmail(x.email,'hitam').catch(function(){});}));
+  }
+  r.appendChild(a);box.appendChild(r);});
 }
 $('iz-cari').oninput=gambarIzin;
 document.querySelectorAll('#iz-seg button').forEach(function(b){b.onclick=function(){saring=b.dataset.f;document.querySelectorAll('#iz-seg button').forEach(function(y){y.setAttribute('aria-pressed',String(y===b));});gambarIzin();};});
-
-/* ===================== USULAN ===================== */
-function daftarUsul(snap){
- var box=$('us-daftar');box.textContent='';var list=[];snap.forEach(function(c){list.unshift([c.key,c.val()]);});
- if(!list.length)box.appendChild(el('div','Belum ada usulan.','kosong'));
- list.forEach(function(x){var v=x[1],r=el('div',null,'row'),i=el('div',null,'info');
-  i.appendChild(el('b',v.nama));i.appendChild(el('div',v.teks));i.appendChild(el('span',waktu(v.waktu)+(v.selesai?' · sudah ditanggapi':'')));r.appendChild(i);
-  if(role==='admin'&&!v.selesai)r.appendChild(tombol('Tandai selesai','mini',function(){db.ref('usulan/'+x[0]+'/selesai').set(true);}));
-  box.appendChild(r);});
-}
-$('us-kirim').onclick=function(){var t=$('us-teks').value.trim();if(!t||!user||!db)return;
- db.ref('usulan').push({uid:user.uid,nama:user.displayName||user.email,teks:t,waktu:Date.now()}).then(function(){$('us-teks').value='';showToast('Usulan terkirim');}).catch(function(){showToast('Usulan gagal dikirim');});};
 
 /* ===================== LOGIN ===================== */
 function pesan(t,btn){$('ak-pesan').textContent=t;$('ak-masuk').hidden=!btn;$('ak-gate').hidden=false;}
 function penyedia(){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;}
 $('ak-masuk').onclick=function(){firebase.auth().signInWithPopup(penyedia()).catch(function(e){pesan('Gagal masuk ('+e.code+'). Buka lewat Chrome atau Safari, lalu coba lagi.',true);});};
-$('ak-keluar').onclick=function(){if(!confirm('Keluar dari akun ini?'))return;firebase.auth().signOut().then(function(){location.reload();});};
+$('ak-keluar').onclick=function(){if(!confirm('Keluar dari akun ini?'))return;sesi(null);firebase.auth().signOut().then(function(){location.reload();});};
 $('ak-ganti').onclick=function(){firebase.auth().signInWithPopup(penyedia()).then(function(){location.reload();}).catch(function(e){if(e.code!=='auth/popup-closed-by-user')showToast('Gagal ganti akun ('+e.code+')');});};
-function dengar(ref,fn,diam){ref.on('value',fn,function(e){console.warn(e);if(!diam)showToast('Akses database ditolak. Cek Rules Firebase.');});stops.push(function(){ref.off('value',fn);});}
+function dengar(ref,fn,gagal){ref.on('value',fn,gagal||function(e){console.warn(e);showToast('Akses database ditolak. Cek Rules Firebase.');});stops.push(function(){ref.off('value',fn);});}
+var stopAdmin=[];
+function dengarAdmin(aktif){
+ if(aktif&&!stopAdmin.length){
+  var rp=db.ref('peran_email'),ra=db.ref('akses');
+  var fp=rp.on('value',function(s){semuaPeran=s.val()||{};gambarDaftarEmail();gambarIzin();},function(e){console.warn(e);});
+  var fa=ra.on('value',function(s){daftar=[];s.forEach(function(c){var v=c.val(),p=v.profil||{};daftar.push({uid:c.key,nama:p.nama||'(tanpa nama)',email:(p.email||'-').toLowerCase(),terakhir:p.terakhir,edit:v.edit===true,sandi:v.sandi||''});});
+   daftar.sort(function(a,b){return (b.terakhir||0)-(a.terakhir||0);});gambarIzin();},function(e){console.warn(e);});
+  stopAdmin=[function(){rp.off('value',fp);},function(){ra.off('value',fa);}];
+ }else if(!aktif){stopAdmin.forEach(function(f){f();});stopAdmin=[];daftar=[];semuaPeran={};$('ak-daftar').textContent='';$('em-daftar').textContent='';}
+}
 function mulai(){
  setPeran('viewer');
  if(typeof firebase==='undefined'||!firebase.auth){$('ak-gate').hidden=true;return;}  /* offline: hanya baca data tersimpan */
  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
  db=firebase.database();
  firebase.auth().onAuthStateChanged(function(u){
-  stops.forEach(function(f){f();});stops=[];lepas();user=u;thread=null;indeks={};daftar=[];titik('umum',false);titik('pribadi',false);
-  if(!u){setPeran('viewer');pesan('Silakan masuk untuk membuka aplikasi.',true);return;}
-  var admin=u.emailVerified&&u.email===ADMIN_EMAIL;
-  $('ak-gate').hidden=true;setPeran(admin?'admin':'viewer');
+  stops.forEach(function(f){f();});stops=[];dengarAdmin(false);user=u;bolehEdit=false;sandi=null;jenis=null;sudahDimuat=false;ditawari=false;$('sd-gate').hidden=true;
+  if(!u){hitungPeran();pesan('Silakan masuk untuk membuka aplikasi.',true);return;}
+  pesan('Memeriksa akun...',false);
   db.ref('akses/'+u.uid+'/profil').set({nama:u.displayName||'',email:u.email,terakhir:Date.now()}).catch(function(e){console.warn(e);});
-  if(!admin)dengar(db.ref('akses/'+u.uid+'/edit'),function(s){var r=s.val()===true?'editor':'viewer';if(r!==role){setPeran(r);if(activeAppModule==='chat')bukaTab(tab);}});
-  dengar(db.ref('tampilan_default'),function(s){bawaanAdmin=s.val()||{};ls('msm_admin_default',JSON.stringify(bawaanAdmin));terapkan();},true);
-  dengar(db.ref('usulan').limitToLast(50),daftarUsul,true);
-  dengar(db.ref('chat/umum').limitToLast(1),function(s){s.forEach(function(c){if(baru('umum',c.val())&&!(activeAppModule==='chat'&&tab==='umum'))titik('umum',true);});},true);
-  if(admin){
-   dengar(db.ref('chat/indeks'),function(s){indeks=s.val()||{};
-    if(activeAppModule==='chat'&&tab==='pribadi'){if(!thread)daftarThread();}
-    else titik('pribadi',Object.keys(indeks).some(function(k){var v=indeks[k];return baru('pribadi',{uid:v.dari,waktu:v.waktu});}));},true);
-   dengar(db.ref('akses'),function(s){daftar=[];s.forEach(function(c){var v=c.val(),p=v.profil||{};daftar.push({uid:c.key,nama:p.nama||'(tanpa nama)',email:p.email||'-',terakhir:p.terakhir,edit:v.edit===true});});
-    daftar.sort(function(a,b){return (b.terakhir||0)-(a.terakhir||0);});gambarIzin();});
-  }else dengar(db.ref('chat/indeks/'+u.uid),function(s){var v=s.val();if(v&&baru('pribadi',{uid:v.dari,waktu:v.waktu})&&!(activeAppModule==='chat'&&tab==='pribadi'))titik('pribadi',true);},true);
-  if(activeAppModule==='chat')bukaTab(tab);
-  if(!sync){sync=true;mulaiSync();}
+  var adaPeran=false,adaAkses=false;
+  function lanjut(){
+   if(!adaPeran||!adaAkses)return;
+   if(jenis==='hitam'&&u.email!==ADMIN_EMAIL){bolehEdit=false;sesi(null);if(sync){location.reload();return;}hitungPeran();pesan('Akun '+u.email+' diblokir oleh admin.',true);return;}
+   $('ak-gate').hidden=true;sudahDimuat=true;hitungPeran();dengarAdmin(role==='admin');
+   if(!sync){sync=true;mulaiSync();}
+  }
+  dengar(db.ref('peran_email/'+kunciEmail(u.email)),function(s){jenis=(s.val()||{}).jenis||null;adaPeran=true;lanjut();},function(e){console.warn(e);adaPeran=true;lanjut();});
+  dengar(db.ref('akses/'+u.uid),function(s){var v=s.val()||{};bolehEdit=v.edit===true;sandi=v.sandi||null;adaAkses=true;lanjut();},function(e){console.warn(e);adaAkses=true;lanjut();});
+  dengar(db.ref('tampilan_default'),function(s){bawaanAdmin=s.val()||{};ls('msm_admin_default',JSON.stringify(bawaanAdmin));terapkan();},function(e){console.warn(e);});
  });
 }
 if(document.readyState==='complete')mulai();else window.addEventListener('load',mulai);
