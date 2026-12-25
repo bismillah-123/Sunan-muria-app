@@ -931,7 +931,7 @@ html.mode-pro #acc-gaya .msm-btn.is-on{outline:3px solid var(--p3);outline-offse
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="pb-16">
-    <div id="kop"><span id="kop-logo">MSM</span><div><b>Media Sunan Muria</b><span>Sistem Informasi Kas, Inventaris, dan Agenda Kegiatan</span></div><button type="button" id="kop-user" aria-label="Akun saya"><span><span id="kop-peran">Pengunjung</span><small id="kop-nama"></small></span></button></div>
+    <div id="kop"><span id="kop-logo">MSM</span><div><b>Media Sunan Muria</b><span>Sistem Informasi Kas, Inventaris, dan Agenda Kegiatan</span></div><button type="button" id="kop-user" aria-label="Buka menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 
     <!-- Latar cair, bar sinkron & animasi loading (Liquid Glass) -->
     <div id="lg-bg" aria-hidden="true"><i></i><i></i><i></i><canvas id="lg-bubbles"></canvas></div>
@@ -1198,98 +1198,6 @@ html.mode-pro #acc-gaya .msm-btn.is-on{outline:3px solid var(--p3);outline-offse
                         </div>
                         <div id="category-recap-banner" class="hidden px-4 sm:px-6 py-3.5 bg-slate-900 text-white border-b border-slate-800"></div>
                         <div id="search-results-body" class="max-h-[400px] overflow-y-auto divide-y divide-slate-100"></div>
-                    </div>
-                </section>
-
-                <!-- 3. TERMINAL GRAFIK DARK TRADER THEME -->
-                <section id="trend-chart-section" class="bg-[#0b1220] text-slate-100 rounded-3xl p-5 sm:p-6 shadow-md border border-slate-800">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                                <span id="trend-chart-badge-label" class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Grafik Saldo Kas</span>
-                            </div>
-                            <h2 id="trend-chart-title" class="font-extrabold text-lg sm:text-xl text-white mt-0.5">
-                                Pergerakan Saldo Kas
-                            </h2>
-                        </div>
-
-                        <!-- Switch Model & Switch Interval -->
-                        <div class="flex flex-wrap items-center gap-2">
-                            <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-2xl border border-slate-700" id="chart-model-switch">
-                                <button type="button" onclick="setChartModelQuick('area')" data-model="area" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950 transition flex items-center gap-1">
-                                    <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/></svg>
-                                    <span>Garis</span>
-                                </button>
-                                <button type="button" onclick="setChartModelQuick('candlestick')" data-model="candlestick" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition flex items-center gap-1">
-                                    <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M7 8h2v8H7zM17 3v18M16 7h2v9h-2z"/></svg>
-                                    <span>Candlestick</span>
-                                </button>
-                            </div>
-
-                            <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-2xl border border-slate-700" id="chart-interval-tabs">
-                                <button type="button" onclick="setChartInterval('daily')" data-interval="daily" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">
-                                    Per Hari (Transaksi)
-                                </button>
-                                <button type="button" onclick="setChartInterval('monthly')" data-interval="monthly" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 transition">
-                                    Per Bulan
-                                </button>
-                                <button type="button" onclick="setChartInterval('yearly')" data-interval="yearly" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">
-                                    Per Tahun
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Indikator Gejolak Tahunan -->
-                    <div id="chart-annual-volatility-bar" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
-                        <div onclick="jumpChartExtreme('maxIn')" title="Klik untuk lompat ke titik pemasukan terbesar" class="cursor-pointer bg-emerald-950/50 hover:bg-emerald-950/80 border border-emerald-500/30 rounded-2xl p-3 flex items-center justify-between gap-2 transition">
-                            <div>
-                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 block">Pemasukan Terbesar (Tahun Ini)</span>
-                                <span id="chart-max-in-value" class="font-mono-num font-extrabold text-sm sm:text-base text-white">Rp 0</span>
-                            </div>
-                            <span id="chart-max-in-date" class="text-[11px] font-mono-num px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold shrink-0">-</span>
-                        </div>
-                        <div onclick="jumpChartExtreme('maxOut')" title="Klik untuk lompat ke titik pemakaian/pengeluaran terbesar" class="cursor-pointer bg-rose-950/50 hover:bg-rose-950/80 border border-rose-500/30 rounded-2xl p-3 flex items-center justify-between gap-2 transition">
-                            <div>
-                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-400 block">Pemakaian Terbesar (Tahun Ini)</span>
-                                <span id="chart-max-out-value" class="font-mono-num font-extrabold text-sm sm:text-base text-white">Rp 0</span>
-                            </div>
-                            <span id="chart-max-out-date" class="text-[11px] font-mono-num px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold shrink-0">-</span>
-                        </div>
-                    </div>
-
-                    <!-- Bar Info Titik/Candle Aktif -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 bg-[#111b2e] p-3.5 rounded-2xl border border-slate-800">
-                        <div>
-                            <span id="chart-selected-label" class="text-[11px] font-bold text-cyan-400 uppercase block">Periode Terpilih</span>
-                            <div id="chart-selected-value" class="font-mono-num font-extrabold text-base sm:text-lg text-white">Saldo Akhir: Rp 0</div>
-                            <p id="chart-selected-detail" class="text-[11px] text-slate-400 mt-0.5">Ketuk titik atau batang pada grafik untuk memeriksa daftar transaksi di tanggal tersebut</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="jumpChartExtreme('peak')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition">
-                                Saldo Tertinggi
-                            </button>
-                            <button type="button" onclick="jumpChartExtreme('dip')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold transition">
-                                Titik Menukik
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Wadah SVG Grafik Tema Gelap -->
-                    <div id="trend-chart-scroll-box" class="w-full overflow-x-auto rounded-2xl bg-[#070d17] border border-slate-800/90 p-2">
-                        <div id="trend-chart-canvas" class="min-w-[320px] w-full"></div>
-                    </div>
-
-                    <!-- Panel Daftar Transaksi pada Titik/Tanggal Grafik -->
-                    <div id="chart-point-tx-panel" class="mt-4 bg-[#111b2e] rounded-2xl border border-slate-800 overflow-hidden">
-                        <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2">
-                            <span id="chart-point-tx-heading" class="text-xs font-extrabold text-cyan-300">
-                                Transaksi pada Periode Terpilih (0 transaksi)
-                            </span>
-                            <span class="text-[10px] text-slate-400">Ketuk titik/candle lain untuk melihat rinciannya</span>
-                        </div>
-                        <div id="chart-point-tx-list" class="max-h-56 overflow-y-auto divide-y divide-slate-800/80"></div>
                     </div>
                 </section>
 
@@ -2632,21 +2540,7 @@ html.mode-pro #acc-gaya .msm-btn.is-on{outline:3px solid var(--p3);outline-offse
                         </div></div>
                     </div>
                 </div>
-                <div class="lg-acc lg-glass-card admin-only" id="acc-chart">
-                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-chart-body" onclick="lgToggleAcc('chart')">
-                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span>
-                        <span class="lg-card-title">Grafik Saldo Kas</span>
-                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-                    </button>
-                    <div class="lg-acc-body" id="acc-chart-body" role="region">
-                        <div class="lg-acc-inner"><div class="lg-acc-pad">
-                            <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/50 border border-slate-300/50">
-                                <span class="text-xs font-extrabold">Tampilkan grafik saldo kas di halaman utama</span>
-                                <input type="checkbox" id="setting-chart-enabled" onchange="handleChartSettingChange()" class="w-5 h-5 accent-emerald-700 shrink-0">
-                            </label>
-                        </div></div>
-                    </div>
-                </div>
+                
                 </div>
             <section class="lg-glass-card akun" id="akun-box"><span class="lg-card-title">Akun</span>
 <p class="lg-note" id="ak-saya">Belum masuk</p>
@@ -4639,8 +4533,6 @@ return req('./index');})();
         let currentReceiptBase64 = '';
         let currentInvPhotoBase64 = '';
         let savedRootDirHandle = null;
-        let selectedChartPointIndex = null;
-        let currentChartPointsCache = [];
         let lastBackupDate = '';
 
         let screenLayoutState = {
@@ -4844,9 +4736,6 @@ return req('./index');})();
             }
 
             updateScreenLayoutModalUI();
-            setTimeout(() => {
-                if (activeAppModule === 'kas') renderTrendChart();
-            }, 80);
         }
 
         function updateScreenLayoutModalUI() {
@@ -5729,7 +5618,6 @@ return req('./index');})();
             const m = document.getElementById('period-month-select').value;
             const y = document.getElementById('period-year-select').value;
             appState.selectedPeriod = `${y}-${m}`;
-            selectedChartPointIndex = null;
             saveLocalCacheOnly();
             renderAll();
         }
@@ -5941,481 +5829,6 @@ return req('./index');})();
             resultsBox.classList.remove('hidden');
         }
 
-        // ==================== 13. TERMINAL GRAFIK DARK TRADER ====================
-        function handleChartSettingChange() {
-            if (!requireEditMode()) return;
-            appState.chartEnabled = document.getElementById('setting-chart-enabled').checked;
-            savePersistedData(false, `${appState.chartEnabled ? 'Mengaktifkan' : 'Menonaktifkan'} tampilan grafik saldo kas`);
-            renderTrendChart();
-        }
-
-        function setChartModelQuick(model) {
-            appState.chartModel = model;
-            saveLocalCacheOnly();
-            renderTrendChart();
-        }
-
-        function setChartInterval(interval) {
-            appState.chartInterval = interval;
-            selectedChartPointIndex = null;
-            saveLocalCacheOnly();
-            renderTrendChart();
-        }
-
-        function selectChartPoint(index) {
-            selectedChartPointIndex = index;
-            renderTrendChart();
-        }
-
-        function jumpChartExtreme(mode) {
-            if (!currentChartPointsCache || currentChartPointsCache.length === 0) return;
-            let targetIdx = 0;
-
-            if (mode === 'peak') {
-                let maxVal = -Infinity;
-                currentChartPointsCache.forEach((p, idx) => {
-                    if (p.close > maxVal) { maxVal = p.close; targetIdx = idx; }
-                });
-            } else if (mode === 'dip') {
-                let minVal = Infinity;
-                currentChartPointsCache.forEach((p, idx) => {
-                    if (p.close < minVal) { minVal = p.close; targetIdx = idx; }
-                });
-            } else if (mode === 'maxIn') {
-                let maxIn = -1;
-                currentChartPointsCache.forEach((p, idx) => {
-                    if ((p.totalIn || 0) > maxIn) { maxIn = p.totalIn || 0; targetIdx = idx; }
-                });
-            } else if (mode === 'maxOut') {
-                let maxOut = -1;
-                currentChartPointsCache.forEach((p, idx) => {
-                    if ((p.totalOut || 0) > maxOut) { maxOut = p.totalOut || 0; targetIdx = idx; }
-                });
-            }
-
-            selectedChartPointIndex = targetIdx;
-            renderTrendChart();
-
-            const scrollBox = document.getElementById('trend-chart-scroll-box');
-            if (scrollBox && currentChartPointsCache.length > 1) {
-                const ratio = targetIdx / (currentChartPointsCache.length - 1);
-                scrollBox.scrollLeft = Math.max(0, (scrollBox.scrollWidth - scrollBox.clientWidth) * ratio);
-            }
-        }
-
-        function computeTotalBalanceUpToDate(cutoffDateStr) {
-            let total = appState.accounts.reduce((sum, a) => sum + (Number(a.initialBalance) || 0), 0);
-            appState.transactions.forEach(t => {
-                if (t.date <= cutoffDateStr) {
-                    const amt = Number(t.amount) || 0;
-                    if (t.type === 'in') total += amt;
-                    else if (t.type === 'out') total -= amt;
-                }
-            });
-            return total;
-        }
-
-        function buildChartDataSeries() {
-            const [selYear, selMonth] = appState.selectedPeriod.split('-');
-            const interval = appState.chartInterval || 'monthly';
-            const points = [];
-
-            if (interval === 'daily') {
-                const daysInMonth = new Date(parseInt(selYear, 10), parseInt(selMonth, 10), 0).getDate();
-                const prevMonthLastDate = `${selYear}-${selMonth}-00`;
-                let runningBal = computeTotalBalanceUpToDate(prevMonthLastDate);
-
-                for (let d = 1; d <= daysInMonth; d++) {
-                    const dayStr = String(d).padStart(2, '0');
-                    const dateKey = `${selYear}-${selMonth}-${dayStr}`;
-                    const dayTxs = appState.transactions.filter(t => t.date === dateKey);
-
-                    if (dayTxs.length === 0) continue;
-
-                    const openBal = runningBal;
-                    let highBal = openBal;
-                    let lowBal = openBal;
-                    let totalIn = 0;
-                    let totalOut = 0;
-
-                    dayTxs.forEach(t => {
-                        const amt = Number(t.amount) || 0;
-                        if (t.type === 'in') {
-                            runningBal += amt;
-                            totalIn += amt;
-                        } else if (t.type === 'out') {
-                            runningBal -= amt;
-                            totalOut += amt;
-                        }
-                        if (runningBal > highBal) highBal = runningBal;
-                        if (runningBal < lowBal) lowBal = runningBal;
-                    });
-
-                    points.push({
-                        label: `${dayStr} ${SHORT_MONTHS[parseInt(selMonth, 10) - 1]}`,
-                        fullLabel: formatIndoDate(dateKey),
-                        open: openBal,
-                        close: runningBal,
-                        high: highBal,
-                        low: lowBal,
-                        totalIn,
-                        totalOut,
-                        txs: dayTxs
-                    });
-                }
-
-                if (points.length === 0) {
-                    points.push({
-                        label: `01 ${SHORT_MONTHS[parseInt(selMonth, 10) - 1]}`,
-                        fullLabel: `${MONTH_NAMES[selMonth]} ${selYear} (Belum ada transaksi)`,
-                        open: runningBal,
-                        close: runningBal,
-                        high: runningBal,
-                        low: runningBal,
-                        totalIn: 0,
-                        totalOut: 0,
-                        txs: []
-                    });
-                }
-            } else if (interval === 'monthly') {
-                let runningBal = computeTotalBalanceUpToDate(`${selYear}-00-00`);
-                for (let m = 1; m <= 12; m++) {
-                    const mStr = String(m).padStart(2, '0');
-                    const periodKey = `${selYear}-${mStr}`;
-                    const monthTxs = appState.transactions
-                        .filter(t => t.date && t.date.startsWith(periodKey))
-                        .sort((a, b) => a.date.localeCompare(b.date));
-
-                    const openBal = runningBal;
-                    let highBal = openBal;
-                    let lowBal = openBal;
-                    let totalIn = 0;
-                    let totalOut = 0;
-
-                    monthTxs.forEach(t => {
-                        const amt = Number(t.amount) || 0;
-                        if (t.type === 'in') {
-                            runningBal += amt;
-                            totalIn += amt;
-                        } else if (t.type === 'out') {
-                            runningBal -= amt;
-                            totalOut += amt;
-                        }
-                        if (runningBal > highBal) highBal = runningBal;
-                        if (runningBal < lowBal) lowBal = runningBal;
-                    });
-
-                    points.push({
-                        label: SHORT_MONTHS[m - 1],
-                        fullLabel: `${MONTH_NAMES[mStr]} ${selYear}`,
-                        open: openBal,
-                        close: runningBal,
-                        high: highBal,
-                        low: lowBal,
-                        totalIn,
-                        totalOut,
-                        txs: monthTxs
-                    });
-                }
-            } else {
-                const years = getAllAvailableYears();
-                let runningBal = appState.accounts.reduce((sum, a) => sum + (Number(a.initialBalance) || 0), 0);
-                const firstYear = years[0] || 2025;
-                appState.transactions.forEach(t => {
-                    if (t.date && parseInt(t.date.slice(0, 4), 10) < firstYear) {
-                        const amt = Number(t.amount) || 0;
-                        if (t.type === 'in') runningBal += amt;
-                        else if (t.type === 'out') runningBal -= amt;
-                    }
-                });
-
-                years.forEach(y => {
-                    const yStr = String(y);
-                    const yearTxs = appState.transactions
-                        .filter(t => t.date && t.date.startsWith(yStr))
-                        .sort((a, b) => a.date.localeCompare(b.date));
-
-                    const openBal = runningBal;
-                    let highBal = openBal;
-                    let lowBal = openBal;
-                    let totalIn = 0;
-                    let totalOut = 0;
-
-                    yearTxs.forEach(t => {
-                        const amt = Number(t.amount) || 0;
-                        if (t.type === 'in') {
-                            runningBal += amt;
-                            totalIn += amt;
-                        } else if (t.type === 'out') {
-                            runningBal -= amt;
-                            totalOut += amt;
-                        }
-                        if (runningBal > highBal) highBal = runningBal;
-                        if (runningBal < lowBal) lowBal = runningBal;
-                    });
-
-                    points.push({
-                        label: yStr,
-                        fullLabel: `Tahun ${yStr}`,
-                        open: openBal,
-                        close: runningBal,
-                        high: highBal,
-                        low: lowBal,
-                        totalIn,
-                        totalOut,
-                        txs: yearTxs
-                    });
-                });
-            }
-
-            return points;
-        }
-
-        function renderChartPointTransactions(point) {
-            const headingEl = document.getElementById('chart-point-tx-heading');
-            const listEl = document.getElementById('chart-point-tx-list');
-            if (!headingEl || !listEl) return;
-
-            const txs = (point && point.txs) ? point.txs : [];
-            headingEl.textContent = `Transaksi pada ${point ? point.fullLabel : '-'} (${txs.length} transaksi)`;
-
-            if (txs.length === 0) {
-                listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Tidak ada transaksi tercatat pada titik periode ini.</div>`;
-                return;
-            }
-
-            listEl.innerHTML = txs.map(t => {
-                let badge = '';
-                let amtStr = '';
-                let amtCls = '';
-                if (t.type === 'in') {
-                    badge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Masuk</span>`;
-                    amtStr = `+${formatRupiah(t.amount)}`;
-                    amtCls = 'text-emerald-400';
-                } else if (t.type === 'out') {
-                    badge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300">Keluar</span>`;
-                    amtStr = `-${formatRupiah(t.amount)}`;
-                    amtCls = 'text-rose-400';
-                } else {
-                    badge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300">Pindah</span>`;
-                    amtStr = formatRupiah(t.amount);
-                    amtCls = 'text-sky-400';
-                }
-
-                return `
-                    <div class="px-4 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-800/50">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <span class="text-[11px] font-mono-num text-slate-400">${formatIndoDate(t.date)}</span>
-                                ${badge}
-                                <span class="text-[11px] text-slate-400 truncate">${escapeHTML(t.category || '')}</span>
-                            </div>
-                            <p class="text-xs font-semibold text-slate-100 truncate mt-0.5">${escapeHTML(t.description)}</p>
-                        </div>
-                        <span class="font-mono-num font-extrabold text-xs sm:text-sm ${amtCls} shrink-0">${amtStr}</span>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderTrendChart() {
-            const section = document.getElementById('trend-chart-section');
-            if (!section) return;
-
-            if (!appState.chartEnabled) {
-                section.classList.add('hidden');
-                return;
-            }
-            section.classList.remove('hidden');
-
-            const interval = appState.chartInterval || 'monthly';
-            const model = appState.chartModel || 'area';
-            const [selYear, selMonth] = appState.selectedPeriod.split('-');
-
-            document.querySelectorAll('#chart-model-switch button').forEach(btn => {
-                if (btn.getAttribute('data-model') === model) {
-                    btn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950 transition flex items-center gap-1';
-                } else {
-                    btn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition flex items-center gap-1';
-                }
-            });
-
-            document.querySelectorAll('#chart-interval-tabs button').forEach(btn => {
-                if (btn.getAttribute('data-interval') === interval) {
-                    btn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 transition';
-                } else {
-                    btn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition';
-                }
-            });
-
-            const titleEl = document.getElementById('trend-chart-title');
-            const badgeEl = document.getElementById('trend-chart-badge-label');
-            badgeEl.textContent = model === 'candlestick' ? 'Terminal Candlestick Saldo Kas' : 'Grafik Garis Saldo Kas';
-
-            if (interval === 'daily') {
-                titleEl.textContent = `Pergerakan Saldo Per Hari Transaksi — ${MONTH_NAMES[selMonth]} ${selYear}`;
-            } else if (interval === 'monthly') {
-                titleEl.textContent = `Pergerakan Saldo Bulanan — Tahun ${selYear}`;
-            } else {
-                titleEl.textContent = `Pergerakan Saldo Tahunan — Lintas Tahun`;
-            }
-
-            const points = buildChartDataSeries();
-            currentChartPointsCache = points;
-
-            let maxInPoint = null;
-            let maxOutPoint = null;
-            points.forEach(p => {
-                if ((p.totalIn || 0) > 0 && (!maxInPoint || p.totalIn > maxInPoint.totalIn)) maxInPoint = p;
-                if ((p.totalOut || 0) > 0 && (!maxOutPoint || p.totalOut > maxOutPoint.totalOut)) maxOutPoint = p;
-            });
-
-            document.getElementById('chart-max-in-value').textContent = maxInPoint ? `+${formatRupiah(maxInPoint.totalIn)}` : 'Rp 0';
-            document.getElementById('chart-max-in-date').textContent = maxInPoint ? maxInPoint.label : '-';
-            document.getElementById('chart-max-out-value').textContent = maxOutPoint ? `-${formatRupiah(maxOutPoint.totalOut)}` : 'Rp 0';
-            document.getElementById('chart-max-out-date').textContent = maxOutPoint ? maxOutPoint.label : '-';
-
-            if (selectedChartPointIndex === null || selectedChartPointIndex >= points.length) {
-                selectedChartPointIndex = points.length - 1;
-            }
-            const activePt = points[selectedChartPointIndex] || points[0];
-
-            if (activePt) {
-                const delta = activePt.close - activePt.open;
-                const deltaStr = delta >= 0 ? `+${formatRupiah(delta)}` : formatRupiah(delta);
-                document.getElementById('chart-selected-label').textContent = `Periode Aktif: ${activePt.fullLabel}`;
-                document.getElementById('chart-selected-value').textContent = `Saldo Akhir: ${formatRupiah(activePt.close)} (${deltaStr})`;
-                document.getElementById('chart-selected-detail').textContent =
-                    `Saldo Awal: ${formatRupiah(activePt.open)}  •  Masuk: +${formatRupiah(activePt.totalIn)}  •  Keluar: -${formatRupiah(activePt.totalOut)}`;
-                renderChartPointTransactions(activePt);
-            }
-
-            let minVal = Infinity;
-            let maxVal = -Infinity;
-            points.forEach(p => {
-                minVal = Math.min(minVal, p.open, p.close, p.low);
-                maxVal = Math.max(maxVal, p.open, p.close, p.high);
-            });
-            if (minVal === maxVal) {
-                minVal = Math.max(0, minVal - 100000);
-                maxVal = maxVal + 100000;
-            }
-            const paddingRange = (maxVal - minVal) * 0.16;
-            const yMin = Math.max(0, minVal - paddingRange);
-            const yMax = maxVal + paddingRange;
-            const ySpan = (yMax - yMin) || 1;
-
-            const pointSpacing = model === 'candlestick' ? 54 : 52;
-            const svgWidth = Math.max(660, points.length * pointSpacing + 110);
-            const svgHeight = 250;
-            const padLeft = 64;
-            const padRight = 28;
-            const padTop = 24;
-            const padBottom = 38;
-            const plotW = svgWidth - padLeft - padRight;
-            const plotH = svgHeight - padTop - padBottom;
-
-            const getX = (idx) => {
-                if (points.length === 1) return padLeft + plotW / 2;
-                return padLeft + (idx / (points.length - 1)) * plotW;
-            };
-            const getY = (val) => padTop + plotH - ((val - yMin) / ySpan) * plotH;
-
-            let gridSvg = '';
-            for (let g = 0; g <= 4; g++) {
-                const ratio = g / 4;
-                const val = yMin + ratio * ySpan;
-                const yPos = getY(val);
-                gridSvg += `
-                    <line x1="${padLeft}" y1="${yPos}" x2="${svgWidth - padRight}" y2="${yPos}" stroke="#1e293b" stroke-dasharray="3 3" stroke-width="1"/>
-                    <text x="${padLeft - 8}" y="${yPos + 3}" text-anchor="end" fill="#64748b" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">${formatShortRupiah(val)}</text>
-                `;
-            }
-
-            let shapesSvg = '';
-            if (model === 'candlestick') {
-                points.forEach((p, idx) => {
-                    const cx = getX(idx);
-                    const yOpen = getY(p.open);
-                    const yClose = getY(p.close);
-                    const yHigh = getY(p.high);
-                    const yLow = getY(p.low);
-                    const isBull = p.close >= p.open;
-                    const color = isBull ? '#10b981' : '#f43f5e';
-                    const bodyTop = Math.min(yOpen, yClose);
-                    const bodyH = Math.max(5, Math.abs(yClose - yOpen));
-                    const isSelected = idx === selectedChartPointIndex;
-
-                    if (isSelected) {
-                        shapesSvg += `<line x1="${cx}" y1="${padTop}" x2="${cx}" y2="${padTop + plotH}" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 2"/>`;
-                    }
-                    shapesSvg += `
-                        <g class="cursor-pointer" onclick="selectChartPoint(${idx})">
-                            <rect x="${cx - 18}" y="${padTop}" width="36" height="${plotH}" fill="transparent"/>
-                            <line x1="${cx}" y1="${yHigh}" x2="${cx}" y2="${yLow}" stroke="${color}" stroke-width="2"/>
-                            <rect x="${cx - 9}" y="${bodyTop}" width="18" height="${bodyH}" rx="2.5" fill="${color}" stroke="${isSelected ? '#ffffff' : color}" stroke-width="${isSelected ? '2' : '1'}"/>
-                        </g>
-                    `;
-                });
-            } else {
-                const coords = points.map((p, idx) => ({ x: getX(idx), y: getY(p.close), p, idx }));
-                if (coords.length > 0) {
-                    const polyPoints = coords.map(c => `${c.x},${c.y}`).join(' ');
-                    const areaPath = `M ${coords[0].x},${padTop + plotH} L ${coords.map(c => `${c.x},${c.y}`).join(' L ')} L ${coords[coords.length - 1].x},${padTop + plotH} Z`;
-                    shapesSvg += `
-                        <defs>
-                            <linearGradient id="darkChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"/>
-                                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.01"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="${areaPath}" fill="url(#darkChartGrad)"/>
-                        <polyline fill="none" stroke="#22d3ee" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}"/>
-                    `;
-
-                    coords.forEach(c => {
-                        const isSelected = c.idx === selectedChartPointIndex;
-                        const isSpikeIn = maxInPoint && c.p === maxInPoint;
-                        const isSpikeOut = maxOutPoint && c.p === maxOutPoint;
-
-                        if (isSelected) {
-                            shapesSvg += `<line x1="${c.x}" y1="${padTop}" x2="${c.x}" y2="${padTop + plotH}" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 2"/>`;
-                        }
-
-                        const dotFill = isSelected ? '#fbbf24' : (isSpikeIn ? '#10b981' : (isSpikeOut ? '#f43f5e' : '#0b1220'));
-                        const dotStroke = isSelected ? '#ffffff' : (isSpikeIn ? '#34d399' : (isSpikeOut ? '#fb7185' : '#22d3ee'));
-                        const dotRadius = isSelected ? 6 : ((isSpikeIn || isSpikeOut) ? 5 : 3.8);
-
-                        shapesSvg += `
-                            <g class="cursor-pointer" onclick="selectChartPoint(${c.idx})">
-                                <circle cx="${c.x}" cy="${c.y}" r="18" fill="transparent"/>
-                                <circle cx="${c.x}" cy="${c.y}" r="${dotRadius}" fill="${dotFill}" stroke="${dotStroke}" stroke-width="2.3"/>
-                            </g>
-                        `;
-                    });
-                }
-            }
-
-            let labelsSvg = '';
-            points.forEach((p, idx) => {
-                const cx = getX(idx);
-                const isSelected = idx === selectedChartPointIndex;
-                labelsSvg += `
-                    <text x="${cx}" y="${svgHeight - 12}" text-anchor="middle" fill="${isSelected ? '#38bdf8' : '#94a3b8'}" font-size="9.5" font-weight="${isSelected ? '800' : '600'}" font-family="Inter, sans-serif">
-                        ${escapeHTML(p.label)}
-                    </text>
-                `;
-            });
-
-            document.getElementById('trend-chart-canvas').innerHTML = `
-                <svg viewBox="0 0 ${svgWidth} ${svgHeight}" style="width: ${svgWidth}px; height: ${svgHeight}px;" class="block select-none">
-                    ${gridSvg}
-                    ${shapesSvg}
-                    ${labelsSvg}
-                </svg>
-            `;
-        }
-
         // ==================== 14. HITUNG & RENDER LAPORAN BULANAN KAS ====================
         function getMonthlyReport() {
             const period = appState.selectedPeriod;
@@ -6532,7 +5945,6 @@ return req('./index');})();
             donutOut.setAttribute('stroke-dasharray', `${outLen} ${C}`);
             donutOut.setAttribute('stroke-dashoffset', `${-inLen}`);
 
-            renderTrendChart();
             renderCombinedSection(report);
             renderAccountsSections(report);
 
@@ -7626,7 +7038,6 @@ return req('./index');})();
         // ==================== 18. MODAL PENGATURAN LENGKAP (IKON RODA GIGI) ====================
         function openSettingsModal() {
 
-            document.getElementById('setting-chart-enabled').checked = appState.chartEnabled !== false;
             document.getElementById('setting-json-folder-name').value = appState.jsonFolderName || 'json';
             applyUiPrefs();
 
@@ -11829,8 +11240,8 @@ function setPeran(r){
  currentLoggedInUser=isEditMode?{id:user?user.uid:'',name:user?(user.displayName||user.email):''}:null;
  var nm=user?(user.displayName||user.email):'', h=hakAsli();
  var label=NAMA[h]+(h!=='viewer'&&!bukaSekarang?' (terkunci)':'');
- $('kop-peran').textContent=label;$('kop-nama').textContent=nm;
- $('ak-saya').textContent=user?nm+' · '+user.email+' · '+label+'. '+KET[r]:'Belum masuk';
+ 
+ $('ak-saya').style.whiteSpace='pre-line';$('ak-saya').textContent=user?nm+'\n'+user.email+'\n'+label+'. '+KET[r]:'Belum masuk';
  $('ak-buka').hidden=h==='viewer';$('ak-buka').textContent=bukaSekarang?'Kunci mode edit':'Buka mode edit';
  $('ak-sandi').hidden=!bukaSekarang;
  updateEditModeUI();renderAll();renderInventoryPage();if(activeAppModule==='reminder')renderReminderPage();
