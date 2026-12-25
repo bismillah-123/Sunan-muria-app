@@ -25,7 +25,6 @@ var hp=/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMed
 m=m==='pro'?'pro':'lite';
 var i=/^[0-6]$/.test(t)?+t:(new Date().getDay()+6)%7;
 var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classList.add('formal');})();</script>
-    <script>try{var _p=JSON.parse(localStorage.getItem('media_sunan_muria_ui_prefs_v1')||'{}');if(_p.darkMode&&!document.documentElement.classList.contains('mode-lite'))document.documentElement.classList.add('lg-dark-boot');}catch(e){}</script>
     <style>
         * {
             box-sizing: border-box;
@@ -435,33 +434,6 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
         #lg-syncbar.on{opacity:1;}
         @keyframes lgSync{from{transform:translateX(-100%);}to{transform:translateX(280%);}}
 
-        /* ===== Animasi loading: tetesan cair ===== */
-        #lg-loader{position:fixed;inset:0;z-index:30000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-            background:linear-gradient(160deg,#dbf0ff,#d3ecff 50%,#dcf1ff);transition:opacity .6s ease,transform .6s var(--lg-ease),filter .6s ease;}
-        #lg-loader::before,#lg-loader::after{content:"";position:absolute;border-radius:50%;pointer-events:none;}
-        #lg-loader::before{width:70vmax;height:70vmax;left:-20vmax;top:-24vmax;background:radial-gradient(circle,rgba(14,95,187,.5),transparent 62%);}
-        #lg-loader::after{width:60vmax;height:60vmax;right:-22vmax;bottom:-26vmax;background:radial-gradient(circle,rgba(61,156,243,.45),transparent 62%);}
-        body.dark-mode #lg-loader{background:linear-gradient(160deg,#071732,#081937 50%,#081938);}
-        #lg-loader.is-leaving{opacity:0;transform:scale(1.04);filter:blur(10px);pointer-events:none;}
-        .lg-lens{position:relative;width:132px;height:132px;display:grid;place-items:center;border-radius:42px;
-            background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.85);
-            box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -10px 24px rgba(255,255,255,.2),0 24px 60px -18px rgba(9,27,59,.45);
-            -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);animation:lgFloat 3.2s ease-in-out infinite;}
-        body.dark-mode .lg-lens{background:linear-gradient(145deg,rgba(13,61,123,.7),rgba(9,27,59,.45));border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px -18px rgba(0,0,0,.8);}
-        @keyframes lgFloat{50%{transform:translateY(-7px);}}
-        .lg-goo{position:absolute;inset:0;filter:url(#lg-goo-filter);}
-        .lg-goo b{position:absolute;left:50%;top:50%;border-radius:50%;background:linear-gradient(135deg,#0e5fbb,#3d9cf3);}
-        .lg-goo b:nth-child(1){width:44px;height:44px;margin:-22px 0 0 -22px;animation:lgPulse 2.4s ease-in-out infinite;}
-        .lg-goo b:nth-child(2){width:24px;height:24px;margin:-12px 0 0 -12px;animation:lgOrbit 2.2s linear infinite;}
-        .lg-goo b:nth-child(3){width:18px;height:18px;margin:-9px 0 0 -9px;animation:lgOrbit 3.1s linear infinite reverse;background:linear-gradient(135deg,#3d9cf3,#87c5fe);}
-        .lg-goo b:nth-child(4){width:14px;height:14px;margin:-7px 0 0 -7px;animation:lgOrbit 1.7s linear infinite;animation-delay:-.8s;}
-        @keyframes lgOrbit{from{transform:rotate(0) translateX(40px) rotate(0);}to{transform:rotate(360deg) translateX(40px) rotate(-360deg);}}
-        @keyframes lgPulse{50%{transform:scale(1.25);}}
-        .lg-loader-title{font-weight:800;font-size:18px;letter-spacing:-.01em;color:#0a224a;text-align:center;}
-        .lg-loader-sub{font-size:12px;font-weight:600;color:#0d52a3;text-align:center;margin-top:4px;min-height:16px;}
-        body.dark-mode .lg-loader-title{color:#9bcfff;} body.dark-mode .lg-loader-sub{color:#54abf8;}
-        .lg-loader-track{width:150px;height:5px;border-radius:99px;background:rgba(19,115,220,.22);overflow:hidden;margin:0 auto;}
-        .lg-loader-track::after{content:"";display:block;width:45%;height:100%;border-radius:99px;background:linear-gradient(90deg,#0e5fbb,#3d9cf3);animation:lgSync 1.2s ease-in-out infinite;}
 
         /* ===== Drawer pengaturan (geser dari kiri) ===== */
         #settings-modal.modal-overlay{justify-content:flex-start!important;align-items:stretch!important;padding:0!important;}
@@ -559,18 +531,15 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
         body.dark-mode .rem-time-chip{color:#c6e5ff;background:rgba(91,175,249,.2);}
 
         @media (prefers-reduced-motion:reduce){
-            #lg-bg i,.lg-goo b,.lg-lens,#lg-syncbar::after,.lg-loader-track::after{animation:none!important;}
+            #lg-syncbar::after{animation:none!important;}
             .lg-ripple{display:none!important;}
         }
-        @media print{#lg-bg,#lg-loader,#lg-syncbar,.lg-ripple,#settings-modal{display:none!important;}}
+        @media print{#lg-syncbar,.lg-ripple,#settings-modal{display:none!important;}}
 
         .lg-action.bad{background:linear-gradient(135deg,#e11d48,#f43f5e);}
         body.dark-mode .lg-acc-pad .text-emerald-700{color:#5caff9!important;}
         body.dark-mode .lg-note{color:#54abf8;}
         /* Tampilan awal saat mode gelap (sebelum JS menerapkan kelas dark-mode) */
-        html.lg-dark-boot #lg-loader{background:linear-gradient(160deg,#071732,#081937 50%,#081938);}
-        html.lg-dark-boot .lg-lens{background:linear-gradient(145deg,rgba(13,61,123,.7),rgba(9,27,59,.45));border-color:rgba(255,255,255,.16);}
-        html.lg-dark-boot .lg-loader-title{color:#9bcfff;} html.lg-dark-boot .lg-loader-sub{color:#54abf8;}
         @media (max-width:640px){
             .app-card-surface,#trend-chart-section{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);}
         }
@@ -855,21 +824,28 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
 @media print{html.mode-pro *{box-shadow:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style id="gate">
+#ak-gate{position:fixed;inset:0;z-index:30000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;background:linear-gradient(160deg,#0a1f44,#0d3e7c 55%,#1579e6)}
+#ak-gate[hidden],.msm-dots[hidden]{display:none}
+#ak-gate>div{width:100%;max-width:380px}
+#ak-gate h2{font-size:22px;font-weight:800;color:#fff}
+#ak-gate small{display:block;margin:4px 0 16px;color:#d8efff}
+#ak-gate button{width:100%;margin-top:18px;padding:14px 22px;border:0;border-radius:10px;background:#fff;color:#0d3e7c;font-weight:800}
+.msm-dots{display:flex;justify-content:center;gap:9px;height:40px;padding-top:18px}
+#ak-gate .msm-dots i{width:12px;height:12px;border-radius:50%;background:#fff;animation:msmLompat 1s ease-in-out infinite!important}
+#ak-gate .msm-dots i:nth-child(2){background:#b9deff;animation-delay:.15s!important}
+#ak-gate .msm-dots i:nth-child(3){background:#8cc8ff;animation-delay:.3s!important}
+@keyframes msmLompat{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-12px)}}
+</style>
 </head>
 <body class="pb-16">
+<div id="ak-gate" role="dialog" aria-modal="true"><div><h2>Media Sunan Muria</h2><small>Sistem Informasi Kas, Inventaris, dan Agenda Kegiatan</small><p id="ak-pesan">Memeriksa akun...</p><div class="msm-dots" id="ak-dots" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" id="ak-masuk" hidden>Masuk dengan Google</button></div></div>
     <div id="kop"><span id="kop-logo">MSM</span><div><b>Media Sunan Muria</b><span>Sistem Informasi Kas, Inventaris, dan Agenda Kegiatan</span></div><button type="button" id="kop-user" aria-label="Buka menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 
-    <!-- Latar cair, bar sinkron & animasi loading (Liquid Glass) -->
+    <!-- Latar cair, bar sinkron & (Liquid Glass) -->
     
     <div id="lg-syncbar" aria-hidden="true"></div>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-        <filter id="lg-goo-filter" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter>
-    </defs></svg>
-    <div id="lg-loader" role="status" aria-live="polite">
-        <div class="lg-loader-title">Media Sunan Muria</div>
-        <div class="msm-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="lg-loader-sub" id="lg-loader-sub">Menyiapkan data...</div>
-    </div>
+
 
     <nav id="ui-nav" hidden></nav>
 
@@ -7513,9 +7489,9 @@ return req('./index');})();
 
             // 4 Kartu Ringkasan Total Keseluruhan
             const cardY = 168;
-            const cardW = 272;
+            const gap = 26;
+            const cardW = (F4_W - 100 - gap * 3) / 4;
             const cardH = 92;
-            const gap = 17;
 
             const summaryCards = [
                 { label: 'KAS AWAL PERIODE', val: formatRupiah(dataset.openingTotal), bg: '#f8fafc', border: '#add8ff', color: '#091b3b' },
@@ -7544,11 +7520,11 @@ return req('./index');})();
             });
 
             // Bagian Rincian Per Masing-Masing Akun (Kas Awal, Pemasukan, Pengeluaran, Kas Akhir)
-            let curY = 282;
+            let curY = cardY + cardH + 58; // jarak dari kartu ringkasan
             ctx.fillStyle = '#091b3b';
             ctx.font = 'bold 15px Inter, sans-serif';
             ctx.fillText('RINCIAN SALDO & ARUS KAS PER AKUN (KAS AWAL, PEMASUKAN, PENGELUARAN, KAS AKHIR)', 50, curY);
-            curY += 12;
+            curY += 22;
 
             // Header Tabel Ringkasan Akun
             ctx.fillStyle = '#0a244f';
@@ -7595,7 +7571,7 @@ return req('./index');})();
                 curY += rowH;
             });
 
-            curY += 18;
+            curY += 46;
 
             // Diagram Proporsi Input vs Output
             const totalFlow = dataset.totalIn + dataset.totalOut;
@@ -7628,7 +7604,7 @@ return req('./index');})();
                 ctx.fillRect(barX + (inPct / 100) * barW, barY, (outPct / 100) * barW, 20);
             }
 
-            curY += 116;
+            curY += 96 + 46;
 
             if (dataset.renderPart !== 'diagram') {
                 ctx.fillStyle = '#0a224a';
@@ -10359,7 +10335,6 @@ return req('./index');})();
             refreshAllAfterDataSync();
             initFirebaseCloudSync();
             setTimeout(() => triggerReminderCheck(false), 600);
-            if (typeof lgHideLoader === 'function') lgHideLoader();
         });
 
         // ===== NAV DOCK: sinkron app aktif + smart hide =====
@@ -10389,33 +10364,6 @@ return req('./index');})();
     (function () {
         const $ = (id) => document.getElementById(id);
         const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // ---------- Animasi masuk setelah loading ----------
-        function lgReplayEntrance() {
-            if (reduceMotion || msmIsLite()) return;
-            const wrap = $('app-main-wrapper');
-            if (!wrap) return;
-            Array.from(wrap.children).filter(el => !el.classList.contains('hidden')).slice(0, 8).forEach((el, i) => {
-                el.animate(
-                    [{ opacity: 0, transform: 'translateY(18px) scale(.985)', filter: 'blur(6px)' },
-                     { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-                    { duration: 620, delay: i * 70, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }
-                );
-            });
-        }
-
-        window.lgHideLoader = function () {
-            const el = $('lg-loader');
-            if (!el || el.dataset.done) return;
-            el.dataset.done = '1';
-            const wait = Math.max(0, 1100 - performance.now()); // tampil minimal ±1 detik agar tidak berkedip
-            setTimeout(() => {
-                el.classList.add('is-leaving');
-                setTimeout(() => el.remove(), 700);
-                lgReplayEntrance();
-            }, wait);
-        };
-        setTimeout(() => window.lgHideLoader(), 9000); // pengaman: loader tidak akan menutup layar selamanya
 
         // ---------- Riak cair saat disentuh ----------
         document.addEventListener('pointerdown', (e) => {
@@ -10540,8 +10488,6 @@ return req('./index');})();
             }
             const bar = $('lg-syncbar');
             if (bar) bar.classList.toggle('on', status === 'syncing');
-            const ls = $('lg-loader-sub');
-            if (ls) ls.textContent = label;
         });
         wrap('switchActiveApp', function (target) {
             lgSyncDrawer();
@@ -10696,8 +10642,6 @@ if('IntersectionObserver' in window){
 })();
 </script>
 <script>window.msmStyleSet=function(){};</script>
-<style>#ak-gate{position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
-#ak-gate[hidden]{display:none}#ak-gate button{margin-top:18px;padding:14px 22px;border:0;border-radius:16px;color:#fff;font-weight:800}</style>
 <style id="peran-css">
 /* warna identitas per peran (mode Lite) */
 html.formal[data-role="editor"]{--n:#0a244d;--g:#126ed5;--t1:#0a244d;--t2:#0d3d7a;--t-rgb:13,74,58}
@@ -10749,11 +10693,6 @@ body.lg-drawer-open #reminder-popup-stack{display:none!important}
 .akun{padding:12px;display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .akun .mini{min-height:42px;font-size:13px}.akun .keluar{border-color:#b91c1c;color:#b91c1c}
 .ak-me{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:12px;overflow-wrap:anywhere}
-/* gerbang masuk */
-#ak-gate{background:#0a224b!important;color:#0a1e43!important}
-#ak-gate>div{background:#fff;max-width:380px;width:100%;padding:30px 24px;border-top:6px solid #126ed5;border-radius:8px}
-#ak-gate h2{font-size:22px;font-weight:800;color:#0a224b}#ak-gate small{display:block;color:#0d5cb6;margin:4px 0 16px}
-#ak-gate button{width:100%;background:#0a224b!important;border-radius:6px!important}
 body.dark-mode :is(.pg,.row,.mini,.cari,#sd-form){background:#091c3e;color:#def1ff;border-color:#0d3d7b}
 body.dark-mode .seg{background:#081937}body.dark-mode .seg button{color:#add8ff}body.dark-mode .seg button[aria-pressed="true"]{background:#0a244f;color:#fff}
 body.dark-mode :is(.row .info span,.pg-head p){color:#76bdfc}
@@ -10764,25 +10703,12 @@ html.mode-pro #trend-chart-section :is(h2,h3,h4,p){color:var(--clay-ink)!importa
 </style>
 <style id="glacier">
 html,html.formal,html.formal[data-role]{--n:#0d3e7c;--g:#5baff9;--t1:#0d5bb5;--t2:#1579e6;--t-rgb:21,121,230;--rc:#0d3e7c;--card-alpha:1;--p1:#0a1f44;--p2:#0d3e7c;--p3:#1579e6;--p4:#5baff9;--p5:#b9deff;--p6:#eaf6ff}
-#ak-gate{background:linear-gradient(160deg,#0a1f44,#0d3e7c 55%,#1579e6)!important}
-#ak-gate>div{border-top-color:#5baff9}#ak-gate h2{color:#0d3e7c}#ak-gate button{background:#1579e6!important}
-html #lg-loader,html.lg-dark-boot #lg-loader,body.dark-mode #lg-loader{background:#eaf6ff;gap:14px}
-html #lg-loader::before,html #lg-loader::after{display:none}
-html #lg-loader .lg-loader-title{color:#0d3e7c}html #lg-loader .lg-loader-sub{color:#0d5bb5}
-.msm-dots{display:flex;justify-content:center;gap:9px;padding-top:14px;height:40px}
-.msm-dots[hidden]{display:none}
-.msm-dots i{width:12px;height:12px;border-radius:50%;background:#1579e6}
-#ak-gate .msm-dots i,#lg-loader .msm-dots i{animation:msmLompat 1s ease-in-out infinite!important}
-#ak-gate .msm-dots i:nth-child(2),#lg-loader .msm-dots i:nth-child(2){animation-delay:.15s!important;background:#5baff9}
-#ak-gate .msm-dots i:nth-child(3),#lg-loader .msm-dots i:nth-child(3){animation-delay:.3s!important;background:#0d3e7c}
-@keyframes msmLompat{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-12px)}}
 </style>
 <div id="sd-gate" role="dialog" aria-modal="true" hidden><form id="sd-form"><h2 id="sd-judul"></h2><p id="sd-ket"></p><div id="sd-isi"></div><button type="submit" class="btn-p">Lanjut</button><button type="button" class="mini" id="sd-batal">Nanti saja</button></form></div>
-<div id="ak-gate" role="dialog" aria-modal="true"><div><h2>Media Sunan Muria</h2><small>Sistem Informasi Kas, Inventaris, dan Agenda Kegiatan</small><p id="ak-pesan">Memeriksa akun...</p><div class="msm-dots" id="ak-dots" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" id="ak-masuk" hidden>Masuk dengan Google</button></div></div>
 <script>/* 15 detik tanpa Firebase: tetap masuk (hanya lihat) */
 setTimeout(function(){var g=document.getElementById('ak-gate'),b=document.getElementById('ak-masuk');
  if(g.hidden||(window.msmTerhubung&&!b.hidden))return;
- window.msmLewati=true;g.hidden=true;var l=document.getElementById('lg-loader');if(l)l.remove();
+ window.msmLewati=true;g.hidden=true;
  if(window.showToast)showToast('Belum terhubung ke server. Masuk dalam mode lihat saja.');},15000);</script>
 <script>/* Peran (admin / petugas / pengunjung), sandi, izin user, dan preferensi tampilan */
 (function(){
@@ -11034,6 +10960,64 @@ html body .geser-btn:hover{background:#1579e6}
 html #app-main-wrapper.geser-kiri{animation:geserKiri .22s ease-out!important}
 html #app-main-wrapper.geser-kanan{animation:geserKanan .22s ease-out!important}
 </style>
+<style id="kendali-keyboard">
+html body .kb-pilih{scale:1.05!important;outline:3px solid #1579e6!important;outline-offset:2px;scroll-margin:96px 12px 24px}
+</style>
+<script>/* panah = pindah pilihan, Enter = tekan, Esc = batal */
+(function(){
+var pilih=null, H={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+var SEL='button,a[href],input:not([type=hidden]):not([type=file]),select,textarea,summary,label,[onclick],[role=button],[tabindex]';
+function $(i){return document.getElementById(i);}
+function lingkup(){
+ if(!$('ak-gate').hidden)return $('ak-gate');
+ if(!$('sd-gate').hidden)return $('sd-gate');
+ var m=document.querySelectorAll('.modal-overlay.is-open');return m.length?m[m.length-1]:document.body;}
+function daftar(root){return [].filter.call(root.querySelectorAll(SEL),function(e){
+ if(e.disabled||e.matches('.modal-overlay,.geser-btn,[tabindex="-1"]'))return false;
+ if(e.tagName==='LABEL'&&!e.querySelector('input[type=file]'))return false;
+ var r=e.getBoundingClientRect(),c=getComputedStyle(e);
+ return r.width>4&&r.height>4&&c.visibility!=='hidden'&&!e.closest('[hidden],.hidden,.lg-acc:not(.is-open) .lg-acc-body')&&(root!==document.body||!e.closest('.modal-overlay'));});}
+function lepas(){if(pilih){pilih.classList.remove('kb-pilih');pilih=null;}}
+function set(e){lepas();if(!e)return;pilih=e;if(!e.matches('button,a[href],input,select,textarea,summary')&&!e.hasAttribute('tabindex'))e.tabIndex=0;
+ e.classList.add('kb-pilih');e.focus({preventScroll:true});e.scrollIntoView({block:'nearest',inline:'nearest'});}
+function awal(root){var d=daftar(root);return d.filter(function(e){var r=e.getBoundingClientRect();return r.top>=60&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth;})[0]||d[0];}
+function tetangga(root,x,y){
+ var a=pilih.getBoundingClientRect(),best=null,nilai=1e9;
+ daftar(root).forEach(function(e){if(e===pilih)return;var b=e.getBoundingClientRect();
+  var dx=(b.left+b.right-a.left-a.right)/2,dy=(b.top+b.bottom-a.top-a.bottom)/2,maju=dx*x+dy*y;if(maju<=2)return;
+  var sela=x?Math.max(0,b.top-a.bottom,a.top-b.bottom):Math.max(0,b.left-a.right,a.left-b.right);
+  if(x&&sela>0)return;
+  if(y&&(y>0?b.top<a.bottom-6:b.bottom>a.top+6))return;
+  var n=maju+sela*3+(x?0:Math.abs(dx)*.2);if(n<nilai){nilai=n;best=e;}});
+ return best;}
+document.addEventListener('keydown',function(e){
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+ var root=lingkup();if(pilih&&(!pilih.isConnected||!root.contains(pilih)||!pilih.getClientRects().length))lepas();
+ var el=document.activeElement, menu=root.id==='settings-modal';
+ if(e.key==='Escape'){lepas();if(el&&el.blur)el.blur();if(menu)closeSettingsModal();
+  else if(root!==document.body){var tutup=root.querySelector('[onclick^="close"]:not(.modal-overlay)');if(tutup)tutup.click();}
+  return;}
+ if(e.key==='Enter'){
+  if(!pilih||el!==pilih)return;
+  if(pilih.tagName==='SELECT'){e.preventDefault();try{pilih.showPicker();}catch(x){}}
+  else if(pilih.matches('input[type=checkbox],input[type=radio]')){e.preventDefault();pilih.click();}
+  else if(!pilih.matches('button,a[href],input,textarea,summary')){e.preventDefault();pilih.click();}
+  return;}
+ var a=H[e.key];if(!a||e.shiftKey)return;var x=a[0],y=a[1];
+ if(el&&el.matches('textarea,[contenteditable]'))return;
+ if(x&&el&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])'))return;
+ e.preventDefault();
+ var t=pilih?tetangga(root,x,y):(y||root!==document.body)?awal(root):null;
+ if(t){set(t);return;}
+ if(!x||e.repeat)return;
+ if(menu){if(x>0){lepas();closeSettingsModal();}return;}
+ if(root!==document.body)return;
+ lepas();if(el&&el.blur)el.blur();msmPindah(x);
+ if(x<0&&$('settings-modal').classList.contains('is-open'))setTimeout(function(){set($('settings-modal').querySelector('.menu-app button'));},350);
+});
+document.addEventListener('pointerdown',lepas,true);
+})();
+</script>
 <button type="button" class="geser-btn" id="geser-prev" aria-label="Sebelumnya" title="Sebelumnya">&#8249;</button>
 <button type="button" class="geser-btn" id="geser-next" aria-label="Berikutnya" title="Berikutnya">&#8250;</button>
 <script>/* geser layar: Kas <-> Inventaris <-> Pengingat */
@@ -11055,13 +11039,7 @@ function pindah(arah){
  w.classList.remove('geser-kiri','geser-kanan');void w.offsetWidth;w.classList.add(arah>0?'geser-kiri':'geser-kanan');}
 document.getElementById('geser-prev').onclick=function(){pindah(-1);};
 document.getElementById('geser-next').onclick=function(){pindah(1);};
-document.addEventListener('keydown',function(e){
- var arah=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
- if(!arah||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,select,textarea,[contenteditable]'))return;
- if(!document.getElementById('ak-gate').hidden||!document.getElementById('sd-gate').hidden)return;
- var buka=document.querySelectorAll('.modal-overlay.is-open');
- if(buka.length){if(arah>0&&buka.length===1&&buka[0].id==='settings-modal'){e.preventDefault();closeSettingsModal();}return;}
- e.preventDefault();pindah(arah);});
+window.msmPindah=pindah;
 w.addEventListener('animationend',function(e){if(e.target===w)w.classList.remove('geser-kiri','geser-kanan');});
 })();</script>
 <style id="seragam">
@@ -11072,15 +11050,6 @@ html body #settings-modal #settings-drawer .menu-app button{display:flex;align-i
 html body #settings-modal #settings-drawer .lg-acc-head{padding-top:0;padding-bottom:0}
 html body #settings-modal #settings-drawer .lg-card-title{font-size:14px!important}
 html body #settings-modal #settings-drawer .menu-app{gap:8px}
-/* layar loading & periksa akun: biru penuh, tanpa kotak putih */
-html body #ak-gate,html body #lg-loader,html.lg-dark-boot body #lg-loader,html body.dark-mode #lg-loader{background:linear-gradient(160deg,#0a1f44,#0d3e7c 55%,#1579e6)!important}
-html body #ak-gate>div{background:transparent!important;border:0!important;box-shadow:none!important}
-html body #ak-gate :is(h2,p),html body #lg-loader .lg-loader-title{color:#fff!important}
-html body #ak-gate small,html body #lg-loader .lg-loader-sub{color:#d8efff!important}
-html body #ak-gate button{background:#fff!important;color:#0d3e7c!important}
-html body #ak-gate .msm-dots i,html body #lg-loader .msm-dots i{background:#fff!important}
-html body #ak-gate .msm-dots i:nth-child(2),html body #lg-loader .msm-dots i:nth-child(2){background:#b9deff!important}
-html body #ak-gate .msm-dots i:nth-child(3),html body #lg-loader .msm-dots i:nth-child(3){background:#8cc8ff!important}
 </style>
 <style id="lite-timbul">
 /* mode Lite: bayangan tipis agar tidak datar (tanpa animasi, tetap ringan) */
