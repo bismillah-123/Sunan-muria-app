@@ -10827,6 +10827,15 @@ function lencana(){
  var k=$('kop-user');if(k){if(n)k.setAttribute('data-pesan',n>9?'9+':n);else k.removeAttribute('data-pesan');}
  $('ak-pesan-chat').textContent=admin?(n?'Pesan masuk ('+n+')':'Pesan masuk'):(n?'Ada balasan admin ('+n+')':'Minta akses? / Tanya sesuatu?');
 }
+/* notifikasi HP untuk pesan pribadi baru, selama aplikasi masih berjalan */
+var terakhir={}, sudahInfo=false;
+function kabari(id,info,baru,judul){
+ var w=info.waktu||0, sebelum=terakhir[id];if(sebelum===undefined&&admin&&sudahInfo)sebelum=0;terakhir[id]=w;
+ if(sebelum===undefined||w<=sebelum||!baru)return;
+ if(!document.hidden&&terbuka()&&tab==='pribadi'&&lawan===id)return;
+ if(!window.Notification||Notification.permission!=='granted')return;
+ showSystemNotification(judul,{body:'Ketuk untuk membuka aplikasi.',tag:'chat-'+id,renotify:true}).catch(function(e){console.warn(e);});
+}
 function tandaiDibaca(){
  if(!terbuka()||tab!=='pribadi'||!lawan||document.hidden)return;
  var info=admin?daftar[lawan]:infoSaya, k=admin?'baruAdmin':'baruUser';
@@ -10924,7 +10933,7 @@ function mintaAkses(){
  buka();
 }
 function bersih(){lepas.forEach(function(f){f();});lepas=[];if(lepasPesan){lepasPesan();lepasPesan=null;}if(lepasGrup){lepasGrup();lepasGrup=null;}
- daftar={};infoSaya={};pesan=[];grup=[];semat={};nama={};lawan=null;namaSaya='';admin=blokir=siapPakai=cepat=false;hapusku={};tutupMenu();tab='pribadi';$('chat-box').hidden=true;$('chat-fab').hidden=true;lencana();}
+ daftar={};infoSaya={};pesan=[];grup=[];semat={};nama={};lawan=null;namaSaya='';admin=blokir=siapPakai=cepat=false;hapusku={};terakhir={};sudahInfo=false;tutupMenu();tab='pribadi';$('chat-box').hidden=true;$('chat-fab').hidden=true;lencana();}
 function mulai(){
  if(typeof firebase==='undefined'||!firebase.auth)return;
  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
@@ -10938,8 +10947,8 @@ function mulai(){
    lepas.push(dengar(db.ref('akses/'+u.uid+'/nama'),function(s){namaSaya=s.val()||'';gambar();}));
    if(admin){
     lepas.push(dengar(db.ref('akses'),function(s){nama={};s.forEach(function(c){var v=c.val(),p=v.profil||{};nama[c.key]=v.nama||p.nama||p.email;});gambar();}));
-    lepas.push(dengar(db.ref('chat_info'),function(s){daftar=s.val()||{};gambar();tandaiDibaca();}));
-   }else{lepas.push(dengar(db.ref('chat_info/'+u.uid),function(s){infoSaya=s.val()||{};gambar();tandaiDibaca();}));bukaUtas(u.uid);}
+    lepas.push(dengar(db.ref('chat_info'),function(s){daftar=s.val()||{};Object.keys(daftar).forEach(function(k){kabari(k,daftar[k],daftar[k].baruAdmin,'Pesan baru dari '+(nama[k]||daftar[k].nama||'pengguna'));});sudahInfo=true;gambar();tandaiDibaca();}));
+   }else{lepas.push(dengar(db.ref('chat_info/'+u.uid),function(s){infoSaya=s.val()||{};kabari(u.uid,infoSaya,infoSaya.baruUser,'Admin membalas pesan Anda');gambar();tandaiDibaca();}));bukaUtas(u.uid);}
   }
   if(email===ADMIN)siap(true,false);
   else db.ref('peran_email/'+email.replace(/\./g,',')).once('value').then(function(s){var j=(s.val()||{}).jenis;siap(j==='admin',j==='hitam');},function(){siap(false,false);});
