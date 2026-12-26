@@ -2210,7 +2210,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                 
                 </div>
             <section class="lg-glass-card akun" id="nama-box" hidden><span class="lg-card-title" id="nama-saya"></span>
-<button type="button" class="mini admin-only" id="nama-ubah">Ubah nama</button></section>
+<button type="button" class="mini" id="nama-ubah">Ubah nama</button></section>
 <section class="lg-glass-card akun" id="akun-box"><span class="lg-card-title">Akun</span>
 <p class="lg-note" id="ak-saya">Belum masuk</p>
 <button type="button" class="mini" id="ak-buka" hidden>Buka mode edit</button>
@@ -10413,7 +10413,7 @@ function isiNama(uid,lama,wajib){
  var i=$('sd-isi').querySelector('input');i.type='text';i.maxLength=30;i.value=lama||'';$('sd-batal').hidden=wajib;
 }
 function tampilNama(){$('nama-box').hidden=!namaSaya;$('nama-saya').textContent=namaSaya||'';}
-$('nama-ubah').onclick=function(){if(role==='admin'&&user){closeSettingsModal();isiNama(user.uid,namaSaya,false);}};
+$('nama-ubah').onclick=function(){if(user){closeSettingsModal();isiNama(user.uid,namaSaya,false);}};
 function simpanSandi(v){sandi=v;sesi(v);tulis(db.ref('akses/'+user.uid+'/sandi'),v,'Kata sandi gagal disimpan. Cek Rules Firebase.').then(function(){showToast('Kata sandi tersimpan');},function(){sandi=null;sesi(null);hitungPeran();});hitungPeran();}
 function buatSandi(){dialog('Buat kata sandi edit','Minimal 4 karakter. Admin dapat melihatnya, jadi jangan pakai sandi akun lain.',['Kata sandi baru','Ulangi kata sandi'],function(v){
  if(v[0].length<4)return 'Minimal 4 karakter.';if(v[0]!==v[1])return 'Kedua isian belum sama.';simpanSandi(v[0]);});}
@@ -10779,6 +10779,13 @@ setTimeout(masuk,400);
 body.dark-mode #chat-box,body.dark-mode .chat-b:not(.saya),body.dark-mode .chat-t,body.dark-mode #chat-teks{background:#1e293b;color:#f1f5f9}
 body.dark-mode #chat-isi{background:#0f172a}
 #chat-box [hidden]{display:none!important}
+#chat-cepat{padding:8px 10px 0;flex:none}
+#chat-cepat button{border:1px solid #1065c5;border-radius:999px;background:#fff;color:#1065c5;font-weight:700;font-size:13px;padding:7px 16px}
+#chat-menu{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(5,15,35,.45);padding:10px;gap:6px}
+#chat-menu button{border:0;border-radius:12px;background:#fff;color:#0f172a;font-weight:700;font-size:14px;padding:13px}
+#chat-menu button.bahaya{color:#be123c}
+.chat-b[role=button]{cursor:pointer}
+.chat-b.hilang{font-style:italic;opacity:.7}
 #chat-tab{display:flex;background:#0d3e7c;padding:0 10px 8px;gap:8px}
 #chat-tab button{flex:1;border:0;border-radius:10px;padding:7px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:13px}
 #chat-tab button.on{background:#fff;color:#0d3e7c}
@@ -10795,14 +10802,16 @@ body.dark-mode #chat-isi{background:#0f172a}
  <div id="chat-tab"><button type="button" id="chat-t1">Admin</button><button type="button" id="chat-t2">Obrolan Grup</button></div>
  <div id="chat-semat" hidden></div>
  <div id="chat-isi"></div>
+ <div id="chat-cepat" hidden><button type="button">min,minta akses</button></div>
  <form id="chat-form" autocomplete="off"><input id="chat-teks" maxlength="500" placeholder="Tulis pesan..." aria-label="Tulis pesan"><button type="submit">Kirim</button></form>
+ <div id="chat-menu" hidden></div>
 </div>
 <script>/* Chat: pribadi (pengguna <-> admin) dan obrolan grup */
 (function(){
 var ADMIN='nawaumam627@gmail.com', MINTA='min,minta akses';
 var $=function(i){return document.getElementById(i);};
 var db,user,admin=false,blokir=false,siapPakai=false,tab='pribadi',lawan=null,namaSaya='';
-var daftar={},infoSaya={},pesan=[],grup=[],semat={},nama={},lepas=[],lepasPesan=null,lepasGrup=null,antre=false,pesanSiap=false;
+var daftar={},infoSaya={},pesan=[],grup=[],semat={},nama={},lepas=[],lepasPesan=null,lepasGrup=null,cepat=false,hapusku={};
 function el(tag,cls,teks){var e=document.createElement(tag);if(cls)e.className=cls;if(teks!=null)e.textContent=teks;return e;}
 function jam(t){return t?new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';}
 function ditolak(e){console.warn(e);showToast('Chat belum bisa diakses. Cek Rules Firebase.');}
@@ -10831,19 +10840,17 @@ function gambar(){
  isi.textContent='';
  $('chat-tab').hidden=blokir;$('chat-t1').className=g?'':'on';$('chat-t2').className=g?'on':'';
  $('chat-t1').textContent=admin?'Pesan masuk':'Admin';
- $('chat-form').hidden=daftarMode;$('chat-balik').hidden=!(!g&&admin&&lawan);
+ $('chat-form').hidden=daftarMode;$('chat-cepat').hidden=!(cepat&&!g&&!admin);$('chat-balik').hidden=!(!g&&admin&&lawan);
  $('chat-judul').textContent=g?'Obrolan Grup':daftarMode?'Pesan masuk':admin?(nama[lawan]||(daftar[lawan]||{}).nama||'Pengguna'):'Chat Admin';
  var sm=$('chat-semat');sm.textContent='';
- var kunci=Object.keys(semat);sm.hidden=!(g&&kunci.length);
+ var kunci=Object.keys(semat).filter(function(id){return !hapusku[id];});sm.hidden=!(g&&kunci.length);
  if(g){
   kunci.forEach(function(id){var m=semat[id],r=el('div','chat-s');r.appendChild(el('span',null,'\ud83d\udccc '+namaTampil(m)+': '+m.teks));
    if(admin){var x=el('button',null,'Lepas');x.type='button';x.onclick=function(){db.ref('chat_sematan/'+id).set(null).catch(ditolak);};r.appendChild(x);}
    sm.appendChild(r);});
-  if(!grup.length)isi.appendChild(el('div','chat-b','Belum ada obrolan.'));
-  grup.forEach(function(m){var b=gelembung(m,m.uid===user.uid);b.appendChild(el('em',null,namaTampil(m)));b.appendChild(document.createTextNode(m.teks));
-   b.appendChild(el('small',null,jam(m.waktu)));
-   if(admin&&!semat[m.id]){var x=el('button','chat-pin','Sematkan');x.type='button';x.onclick=function(){sematkan(m);};b.appendChild(x);}
-   isi.appendChild(b);});
+  var tg=grup.filter(function(m){return !hapusku[m.id];});
+  if(!tg.length)isi.appendChild(el('div','chat-b','Belum ada obrolan.'));
+  tg.forEach(function(m){var milik=m.uid===user.uid,b=gelembung(m,milik);b.appendChild(el('em',null,namaTampil(m)));isiPesan(b,m,true,milik);isi.appendChild(b);});
   isi.scrollTop=isi.scrollHeight;return;
  }
  if(daftarMode){
@@ -10854,14 +10861,15 @@ function gambar(){
    b.onclick=function(){bukaUtas(id);};isi.appendChild(b);});
   return;
  }
- if(!pesan.length)isi.appendChild(el('div','chat-b',admin?'Belum ada pesan.':'Silakan tulis pesan untuk admin.'));
- pesan.forEach(function(m){var b=gelembung(m,m.dari===(admin?'admin':'user'));b.textContent=m.teks;b.appendChild(el('small',null,jam(m.waktu)));isi.appendChild(b);});
+ var tp=pesan.filter(function(m){return !hapusku[m.id];});
+ if(!tp.length)isi.appendChild(el('div','chat-b',admin?'Belum ada pesan.':'Silakan tulis pesan untuk admin.'));
+ tp.forEach(function(m){var milik=m.dari===(admin?'admin':'user'),b=gelembung(m,milik);isiPesan(b,m,false,milik);isi.appendChild(b);});
  isi.scrollTop=isi.scrollHeight;
 }
 function bukaUtas(id){
  if(lepasPesan){lepasPesan();lepasPesan=null;}
- lawan=id;pesan=[];pesanSiap=false;
- if(id)lepasPesan=dengar(db.ref('chat_pesan/'+id).limitToLast(100),function(s){pesan=[];s.forEach(function(c){pesan.push(c.val());});pesanSiap=true;gambar();tandaiDibaca();kirimAntre();});
+ lawan=id;pesan=[];tutupMenu();
+ if(id)lepasPesan=dengar(db.ref('chat_pesan/'+id).limitToLast(100),function(s){pesan=[];s.forEach(function(c){var v=c.val();v.id=c.key;pesan.push(v);});gambar();tandaiDibaca();});
  gambar();tandaiDibaca();
 }
 function dengarGrup(){
@@ -10880,22 +10888,43 @@ function kirimPribadi(teks){
 function kirimGrup(teks){
  return db.ref('chat_grup').push().set({uid:user.uid,nama:admin?'Admin':sensor(namaKu()),admin:admin,teks:teks,waktu:Date.now()});
 }
-/* tombol instan: kirim "min,minta akses" sekali; tidak diulang bila itu masih pesan terakhir */
-function kirimAntre(){
- if(!antre||!pesanSiap||admin)return;antre=false;
- var akhir=pesan[pesan.length-1];
- if(akhir&&akhir.dari==='user'&&akhir.teks===MINTA)return;
- kirimPribadi(MINTA).catch(function(e){console.warn(e);showToast('Pesan gagal terkirim. Cek Rules Firebase.');});
+function tutupMenu(){$('chat-menu').hidden=true;}
+function gagal(e){console.warn(e);showToast('Gagal. Cek Rules Firebase.');}
+function hapusSaya(m){db.ref('chat_hapus/'+user.uid+'/'+m.id).set(true).catch(gagal);}
+function hapusSemua(m,g){
+ var ubah={};
+ if(g){ubah['chat_grup/'+m.id]={uid:m.uid,nama:m.nama,admin:!!m.admin,teks:'',waktu:m.waktu,hapus:true};ubah['chat_sematan/'+m.id]=null;}
+ else ubah['chat_pesan/'+lawan+'/'+m.id]={teks:'',dari:m.dari,waktu:m.waktu,hapus:true};
+ db.ref().update(ubah).catch(gagal);
 }
-function buka(){$('chat-box').hidden=false;$('chat-fab').hidden=true;gambar();tandaiDibaca();}
+function menuPesan(m,g,milik){
+ var box=$('chat-menu');box.textContent='';
+ function opsi(t,fn,cls){var b=el('button',cls,t);b.type='button';b.onclick=function(){tutupMenu();if(fn)fn();};box.appendChild(b);}
+ if(!m.hapus){
+  opsi('Salin',function(){if(navigator.clipboard)navigator.clipboard.writeText(m.teks).then(function(){showToast('Disalin');},function(){showToast('Tidak bisa menyalin');});});
+  if(g&&admin)opsi(semat[m.id]?'Lepas sematan':'Sematkan',function(){if(semat[m.id])db.ref('chat_sematan/'+m.id).set(null).catch(gagal);else sematkan(m);});
+ }
+ opsi('Hapus untuk saya',function(){hapusSaya(m);},'bahaya');
+ if(!m.hapus&&(milik||(g&&admin)))opsi('Hapus untuk semua orang',function(){if(confirm('Hapus pesan ini untuk semua orang?'))hapusSemua(m,g);},'bahaya');
+ opsi('Batal');box.hidden=false;
+}
+function isiPesan(b,m,g,milik){
+ if(m.hapus){b.className+=' hilang';b.appendChild(document.createTextNode('Pesan ini telah dihapus'));}
+ else b.appendChild(document.createTextNode(m.teks));
+ b.appendChild(el('small',null,jam(m.waktu)));
+ b.setAttribute('role','button');b.tabIndex=0;b.onclick=function(){menuPesan(m,g,milik);};
+ b.onkeydown=function(e){if(e.key==='Enter')menuPesan(m,g,milik);};
+}
+function buka(){$('chat-box').hidden=false;$('chat-fab').hidden=true;tutupMenu();gambar();tandaiDibaca();}
+/* tombol pintas: hanya membuka chat admin; "min,minta akses" dikirim bila ditekan */
 function mintaAkses(){
  if(!user||!siapPakai){showToast('Chat belum siap, coba sebentar lagi.');return;}
- closeSettingsModal();tab='pribadi';
- if(!admin){antre=true;if(!lawan)bukaUtas(user.uid);}
- buka();kirimAntre();
+ closeSettingsModal();tab='pribadi';cepat=!admin;
+ if(!admin&&!lawan)bukaUtas(user.uid);
+ buka();
 }
 function bersih(){lepas.forEach(function(f){f();});lepas=[];if(lepasPesan){lepasPesan();lepasPesan=null;}if(lepasGrup){lepasGrup();lepasGrup=null;}
- daftar={};infoSaya={};pesan=[];grup=[];semat={};nama={};lawan=null;namaSaya='';admin=blokir=siapPakai=antre=false;tab='pribadi';$('chat-box').hidden=true;$('chat-fab').hidden=true;lencana();}
+ daftar={};infoSaya={};pesan=[];grup=[];semat={};nama={};lawan=null;namaSaya='';admin=blokir=siapPakai=cepat=false;hapusku={};tutupMenu();tab='pribadi';$('chat-box').hidden=true;$('chat-fab').hidden=true;lencana();}
 function mulai(){
  if(typeof firebase==='undefined'||!firebase.auth)return;
  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
@@ -10905,6 +10934,7 @@ function mulai(){
   var email=String(u.email||'').toLowerCase();
   function siap(a,b){
    if(user!==u)return;admin=a;blokir=b;siapPakai=true;$('chat-fab').hidden=false;lencana();
+   lepas.push(dengar(db.ref('chat_hapus/'+u.uid),function(s){hapusku=s.val()||{};gambar();}));
    lepas.push(dengar(db.ref('akses/'+u.uid+'/nama'),function(s){namaSaya=s.val()||'';gambar();}));
    if(admin){
     lepas.push(dengar(db.ref('akses'),function(s){nama={};s.forEach(function(c){var v=c.val(),p=v.profil||{};nama[c.key]=v.nama||p.nama||p.email;});gambar();}));
@@ -10915,10 +10945,15 @@ function mulai(){
   else db.ref('peran_email/'+email.replace(/\./g,',')).once('value').then(function(s){var j=(s.val()||{}).jenis;siap(j==='admin',j==='hitam');},function(){siap(false,false);});
  });
 }
-$('chat-fab').onclick=function(){buka();if(tab==='grup')dengarGrup();};
+$('chat-fab').onclick=function(){cepat=false;buka();if(tab==='grup')dengarGrup();};
 $('ak-chat').onclick=mintaAkses;
 $('ak-pesan-chat').onclick=mintaAkses;
 $('chat-tutup').onclick=function(){$('chat-box').hidden=true;$('chat-fab').hidden=false;};
+$('chat-menu').onclick=function(e){if(e.target===this)tutupMenu();};
+$('chat-cepat').firstElementChild.onclick=function(){
+ if(!lawan)return;cepat=false;gambar();
+ kirimPribadi(MINTA).catch(function(e){console.warn(e);cepat=true;gambar();showToast('Pesan gagal terkirim. Cek Rules Firebase.');});
+};
 $('chat-balik').onclick=function(){bukaUtas(null);};
 $('chat-t1').onclick=function(){tab='pribadi';gambar();tandaiDibaca();};
 $('chat-t2').onclick=function(){tab='grup';dengarGrup();gambar();};
