@@ -2214,6 +2214,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
 <section class="lg-glass-card akun" id="akun-box"><span class="lg-card-title">Akun</span>
 <p class="lg-note" id="ak-saya">Belum masuk</p>
 <button type="button" class="mini" id="ak-buka" hidden>Buka mode edit</button>
+<button type="button" class="mini" id="ak-jari" hidden>Aktifkan sidik jari</button>
 <button type="button" class="mini" id="ak-sandi" hidden>Ganti kata sandi</button>
 <button type="button" class="mini" id="ak-pesan-chat">Minta akses? / Tanya sesuatu?</button>
 <button type="button" class="mini" id="ak-ganti">Ganti akun</button>
@@ -10423,7 +10424,41 @@ function bukaKunci(){
  dialog('Masukkan kata sandi','Untuk menambah atau mengubah data.',['Kata sandi'],function(v){if(v[0]!==sandi)return 'Kata sandi salah. Bila lupa, tanyakan atau minta reset ke admin.';sesi(v[0]);hitungPeran();showToast('Mode edit terbuka');});
 }
 window.openLoginModal=bukaKunci;
-$('ak-buka').onclick=function(){if(bukaSekarang){sesi(null);hitungPeran();showToast('Mode edit dikunci');}else bukaKunci();};
+$('ak-buka').onclick=function(){if(bukaSekarang){sesi(null);hitungPeran();showToast('Mode edit dikunci');}else if(sandi&&hakAsli()!=='viewer'&&jariData())bukaJari();else bukaKunci();};
+
+/* ===================== SIDIK JARI (WebAuthn) ===================== */
+/* Pengganti ketik kata sandi, berlaku per perangkat dan per akun. Bila sandi diganti/direset, harus diaktifkan ulang. */
+var adaSensor=false;
+function kunciJari(){return 'msm_jari_'+(user?user.uid:'');}
+function jariData(){try{return adaSensor?JSON.parse(ls(kunciJari())):null;}catch(e){return null;}}
+function keB64(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)));}
+function dariB64(t){return Uint8Array.from(atob(t),function(c){return c.charCodeAt(0);});}
+function acak(){return crypto.getRandomValues(new Uint8Array(32));}
+function cap(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(keB64);}
+function tombolJari(){$('ak-jari').hidden=!(adaSensor&&bukaSekarang);$('ak-jari').textContent=jariData()?'Matikan sidik jari':'Aktifkan sidik jari';}
+function aktifkanJari(){
+ var u=user,s=sandi,k=kunciJari();
+ navigator.credentials.create({publicKey:{challenge:acak(),rp:{name:'Media Sunan Muria'},
+  user:{id:new TextEncoder().encode(u.uid),name:u.email,displayName:u.displayName||u.email},
+  pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+  authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}})
+ .then(function(c){return cap(s).then(function(h){ls(k,JSON.stringify({id:keB64(c.rawId),h:h}));tombolJari();showToast('Sidik jari aktif di perangkat ini');});})
+ .catch(function(e){console.warn(e);showToast('Sidik jari gagal diaktifkan');});
+}
+function bukaJari(){
+ var d=jariData(),u=user;
+ navigator.credentials.get({publicKey:{challenge:acak(),allowCredentials:[{type:'public-key',id:dariB64(d.id),transports:['internal']}],userVerification:'required',timeout:60000}})
+ .then(function(a){
+  if(!(new Uint8Array(a.response.authenticatorData)[32]&4))throw new Error('tanpa verifikasi');
+  return cap(sandi||'').then(function(h){
+   if(user!==u||!sandi)return;
+   if(h!==d.h){try{localStorage.removeItem(kunciJari());}catch(e){}showToast('Kata sandi sudah berubah. Masukkan sandi, lalu aktifkan sidik jari lagi.');bukaKunci();return;}
+   sesi(sandi);hitungPeran();showToast('Mode edit dibuka');});
+ }).catch(function(e){console.warn(e);bukaKunci();});  /* batal atau gagal: pakai kata sandi */
+}
+$('ak-jari').onclick=function(){if(jariData()){try{localStorage.removeItem(kunciJari());}catch(e){}tombolJari();showToast('Sidik jari dimatikan');}else aktifkanJari();};
+if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)
+ PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(ada){adaSensor=ada;tombolJari();});
 $('ak-sandi').onclick=buatSandi;
 
 /* ===================== PERAN ===================== */
@@ -10436,7 +10471,7 @@ function setPeran(r){
  
  $('ak-saya').style.whiteSpace='pre-line';$('ak-saya').textContent=user?nm+'\n'+user.email+'\n'+label+'. '+KET[r]:'Belum masuk';
  $('ak-buka').hidden=h==='viewer';$('ak-buka').textContent=bukaSekarang?'Kunci mode edit':'Buka mode edit';
- $('ak-sandi').hidden=!bukaSekarang;
+ $('ak-sandi').hidden=!bukaSekarang;tombolJari();
  updateEditModeUI();renderAll();renderInventoryPage();if(activeAppModule==='reminder')renderReminderPage();
  if(r!=='admin'&&activeAppModule==='izin')switchActiveApp('kas');
  if(lama!==r)terapkan();
