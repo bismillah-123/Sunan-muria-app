@@ -845,14 +845,16 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
 <body class="pb-16">
 <style>
 .msm-robot{display:inline-block;animation:msmBob 2.6s ease-in-out infinite}
-.msm-robot-head{position:relative;display:flex;align-items:center;justify-content:center;gap:12%;border-radius:50%;background:linear-gradient(180deg,#eef3fb,#cfd9ea);border:3px solid #0a224a;box-shadow:0 6px 14px rgba(10,34,74,.18)}
-.msm-robot-lg .msm-robot-head{width:84px;height:84px;margin:0 auto}
-.msm-robot-sm .msm-robot-head{width:30px;height:30px;border-width:2px}
-.msm-robot-eye{background:#0a224a;border-radius:40%;position:relative;overflow:hidden;animation:msmBlink 4.6s ease-in-out infinite}
-.msm-robot-lg .msm-robot-eye{width:14px;height:28px}
-.msm-robot-sm .msm-robot-eye{width:5px;height:10px}
-.msm-robot-eye:nth-child(2){animation-delay:.2s}
-.msm-robot-pupil{position:absolute;left:50%;top:50%;width:34%;height:22%;border-radius:50%;background:#bcd4ff;transform:translate(-50%,-50%);transition:transform .08s linear}
+.msm-robot-head{position:relative;display:flex;align-items:center;justify-content:center;gap:12%;border-radius:32%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3px),linear-gradient(160deg,#fdfefe 0%,#c3ccd8 38%,#8793a5 62%,#d5dce6 100%);border:3px solid #5d6879;box-shadow:inset 0 3px 2px #fff,inset 0 -5px 8px rgba(30,40,60,.45),0 8px 14px rgba(5,15,40,.4)}
+.msm-robot-head::before{content:"";position:absolute;left:50%;bottom:100%;width:14%;height:14%;transform:translate(-50%,-2px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ff5a4a 35%,#8e0f08);box-shadow:0 0 8px rgba(255,80,60,.7),0 5px 0 -2px #6b7688}
+.msm-robot-head::after{content:"";position:absolute;left:31%;right:31%;bottom:9%;height:9%;border-radius:4px;background:repeating-linear-gradient(90deg,#2b3443 0 3px,#aab3c1 3px 5px);box-shadow:inset 0 1px 2px #000,0 1px 0 #fff}
+.msm-robot-lg .msm-robot-head{width:84px;height:84px;margin:12px auto 0}
+.msm-robot-sm .msm-robot-head{width:30px;height:30px;border-width:1px}
+.msm-robot-eye{background:radial-gradient(circle at 50% 55%,#1d5fb8,#07152f 70%);border-radius:50%;position:relative;overflow:hidden;box-shadow:0 0 0 3px #76839a,0 0 0 4px #eef2f7,inset 0 3px 5px #000;animation:msmBlink 4.6s ease-in-out infinite}
+.msm-robot-lg .msm-robot-eye{width:21px;height:24px}
+.msm-robot-sm .msm-robot-eye{width:7px;height:9px;box-shadow:0 0 0 1px #5d6879,inset 0 1px 2px #000}
+.msm-robot-eye::after{content:"";position:absolute;left:20%;top:12%;width:28%;height:22%;border-radius:50%;background:#fff;opacity:.85}
+.msm-robot-pupil{position:absolute;left:50%;top:50%;width:36%;height:32%;border-radius:50%;background:radial-gradient(circle,#fff,#6fd0ff 55%,#1579e6);box-shadow:0 0 5px #6fd0ff;transform:translate(-50%,-50%);transition:transform .08s linear}
 @keyframes msmBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
 @keyframes msmBlink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
 #ak-blok[hidden],#ak-gate-normal[hidden]{display:none!important}
@@ -10412,11 +10414,14 @@ body.dark-mode :is(.row .info span,.pg-head p){color:#76bdfc}
 html,html.formal,html.formal[data-role]{--n:#0d3e7c;--g:#5baff9;--t1:#0d5bb5;--t2:#1579e6;--t-rgb:21,121,230;--rc:#0d3e7c;--card-alpha:1;--p1:#0a1f44;--p2:#0d3e7c;--p3:#1579e6;--p4:#5baff9;--p5:#b9deff;--p6:#eaf6ff}
 </style>
 <div id="sd-gate" role="dialog" aria-modal="true" hidden><form id="sd-form"><h2 id="sd-judul"></h2><p id="sd-ket"></p><div id="sd-isi"></div><button type="submit" class="btn-p">Lanjut</button><button type="button" class="mini" id="sd-batal">Nanti saja</button></form></div>
-<script>/* 15 detik tanpa Firebase: tetap masuk (hanya lihat) */
-setTimeout(function(){var g=document.getElementById('ak-gate'),b=document.getElementById('ak-masuk');
- if(g.hidden||(window.msmTerhubung&&!b.hidden))return;
- window.msmLewati=true;g.hidden=true;
- if(window.showToast)showToast('Belum terhubung ke server. Masuk dalam mode lihat saja.');},15000);</script>
+<script>/* 15 detik tanpa jawaban server: gerbang TETAP terkunci */
+function msmTerkunci(){var g=document.getElementById('ak-gate'),n=document.getElementById('ak-gate-normal'),m=document.getElementById('ak-masuk');
+ if(g.hidden||n.hidden||!m.hidden)return;
+ document.getElementById('ak-pesan').textContent='Belum terhubung ke server. Periksa internet, lalu coba lagi.';
+ document.getElementById('ak-dots').hidden=true;
+ if(document.getElementById('ak-ulang'))return;
+ var b=document.createElement('button');b.type='button';b.id='ak-ulang';b.textContent='Coba lagi';b.onclick=function(){location.reload();};n.appendChild(b);}
+setTimeout(msmTerkunci,15000);</script>
 <script>/* Peran (admin / petugas / pengunjung), sandi, izin user, dan preferensi tampilan */
 (function(){
 var ADMIN_EMAIL='nawaumam627@gmail.com';   /* email Google Admin Utama (huruf kecil) */
@@ -10634,7 +10639,7 @@ document.querySelectorAll('#iz-seg button').forEach(function(b){b.onclick=functi
 
 /* ===================== LOGIN ===================== */
 function pesan(t,btn){$('ak-blok').hidden=true;$('ak-gate-normal').hidden=false;$('ak-dots').hidden=!!btn;
- if(window.msmLewati&&(!btn||(!window.msmTerhubung&&!user)))return;
+ var ul=$('ak-ulang');if(ul)ul.remove();
  $('ak-pesan').textContent=t;$('ak-masuk').hidden=!btn;$('ak-chat').hidden=true;$('ak-gate').hidden=false;}
 function msmTampilBlokir(){$('ak-gate-normal').hidden=true;$('ak-blok').hidden=false;$('ak-gate').hidden=false;}
 window.msmTampilBlokir=msmTampilBlokir;
@@ -10675,7 +10680,7 @@ function dengarAdmin(aktif){
 }
 function mulai(){
  setPeran('viewer');
- if(typeof firebase==='undefined'||!firebase.auth){$('ak-gate').hidden=true;return;}  /* offline: hanya baca data tersimpan */
+ if(typeof firebase==='undefined'||!firebase.auth){msmTerkunci();return;}  /* tanpa Firebase: tetap terkunci */
  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
  db=firebase.database();
  db.ref('.info/connected').on('value',function(s){if(s.val()===true)window.msmTerhubung=true;});
@@ -10687,7 +10692,7 @@ function mulai(){
   var adaPeran=false,adaAkses=false;
   function lanjut(){
    if(!adaPeran||!adaAkses)return;
-   var msmBoleh=(u.email===ADMIN_EMAIL)||jenis==='admin'||jenis==='putih'||jenis==='hijau'||bolehEdit;
+   var msmBoleh=(u.email===ADMIN_EMAIL)||(jenis!=='hitam'&&(jenis==='admin'||jenis==='putih'||jenis==='hijau'||bolehEdit));
    if(!msmBoleh){bolehEdit=false;sesi(null);if(sync){location.reload();return;}hitungPeran();msmTampilBlokir();return;}
    $('ak-gate').hidden=true;sudahDimuat=true;hitungPeran();dengarAdmin(role==='admin');
    if(!sync){sync=true;mulaiSync();}
@@ -11185,7 +11190,7 @@ window.msmGantiGoogle=msmGantiGoogle;
    var dx=mx-cx, dy=my-cy, dist=Math.sqrt(dx*dx+dy*dy)||1;
    var maxR=Math.min(r.width,r.height)*0.18;
    var px=(dx/dist)*Math.min(maxR,dist*0.12), py=(dy/dist)*Math.min(maxR,dist*0.12);
-   var pup=eye.querySelector('.msm-robot-pupil');if(pup)pup.style.transform='translate('+px.toFixed(1)+'px,'+py.toFixed(1)+'px)';
+   var pup=eye.querySelector('.msm-robot-pupil');if(pup)pup.style.transform='translate(calc(-50% + '+px.toFixed(1)+'px),calc(-50% + '+py.toFixed(1)+'px))';
   });
  }
  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(update);});
