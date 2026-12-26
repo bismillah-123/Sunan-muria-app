@@ -84,16 +84,7 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
             scrollbar-width: none;
         }
         /* Background Random Photo Layer untuk Mode Sedang & Setengah Layar */
-        #bg-random-photo-layer {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            pointer-events: none;
-            transition: opacity 0.35s ease, background-image 0.4s ease;
-        }
+        
         /* Layout Modes (Lebar / Sedang / Setengah Layar PC) */
         #app-shell-container {
             position: relative;
@@ -245,10 +236,9 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
                 margin: 0 !important;
                 padding: 0 !important;
             }
-            #bg-random-photo-layer,
             #app-shell-container,
             .modal-overlay,
-            #toast {
+            #toast{
                 display: none !important;
             }
             #dedicated-print-sheet {
@@ -276,7 +266,7 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
         h1,h2,h3{letter-spacing:-.02em;}
         /* Kartu */
         .rounded-3xl{border-radius:var(--ui-radius)!important;}
-        .app-card-surface,#trend-chart-section{box-shadow:var(--ui-shadow)!important;border-color:rgba(84,171,248,.28)!important;transition:box-shadow .25s ease,transform .25s ease;}
+        .app-card-surface{box-shadow:var(--ui-shadow)!important;border-color:rgba(84,171,248,.28)!important;transition:box-shadow .25s ease,transform .25s ease;}
         @media (hover:hover){.app-card-surface:hover{box-shadow:var(--ui-shadow-hover)!important;}}
         /* Header: kilau halus tanpa menimpa warna dari JS */
         /* Tombol: umpan balik sentuh yang jelas */
@@ -352,22 +342,21 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
         body.dark-mode{background-color:transparent!important;}
 
         /* Latar cair: tiga gumpalan warna yang bergerak pelan */
-        #lg-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-            background:linear-gradient(160deg,#dbf0ff 0%,#d3ecff 48%,#dcf1ff 100%);}
-        #lg-bg i{position:absolute;border-radius:50%;will-change:transform;}
-        #lg-bg i:nth-child(1){width:70vmax;height:70vmax;left:-22vmax;top:-26vmax;background:radial-gradient(circle at 40% 40%,rgba(14,95,187,.55),rgba(14,95,187,0) 62%);animation:lgDrift1 26s ease-in-out infinite alternate;}
-        #lg-bg i:nth-child(2){width:62vmax;height:62vmax;right:-24vmax;top:6vmax;background:radial-gradient(circle at 50% 50%,rgba(61,156,243,.50),rgba(61,156,243,0) 62%);animation:lgDrift2 31s ease-in-out infinite alternate;}
-        #lg-bg i:nth-child(3){width:58vmax;height:58vmax;left:12vmax;bottom:-30vmax;background:radial-gradient(circle at 50% 50%,rgba(135,197,254,.42),rgba(135,197,254,0) 62%);animation:lgDrift3 36s ease-in-out infinite alternate;}
+        
+        
+        
+        
+        
         @keyframes lgDrift1{to{transform:translate(14vmax,10vmax) scale(1.12);}}
         @keyframes lgDrift2{to{transform:translate(-12vmax,14vmax) scale(.92);}}
         @keyframes lgDrift3{to{transform:translate(10vmax,-12vmax) scale(1.1);}}
-        body.dark-mode #lg-bg{background:linear-gradient(160deg,#071732 0%,#081937 50%,#081938 100%);}
-        body.dark-mode #lg-bg i:nth-child(1){background:radial-gradient(circle at 40% 40%,rgba(14,95,187,.30),rgba(14,95,187,0) 62%);}
-        body.dark-mode #lg-bg i:nth-child(2){background:radial-gradient(circle at 50% 50%,rgba(20,119,227,.26),rgba(20,119,227,0) 62%);}
-        body.dark-mode #lg-bg i:nth-child(3){background:radial-gradient(circle at 50% 50%,rgba(89,174,249,.26),rgba(89,174,249,0) 62%);}
+        
+        
+        
+        
 
         /* Kartu kaca. Transparansi tetap mengikuti slider (--card-alpha), termasuk per kartu. */
-        .app-card-surface,#trend-chart-section{
+        .app-card-surface{
             --mx:50%;--my:0%;
             background:
                 radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,calc(var(--lg-glow) * .55)),rgba(255,255,255,0) 55%),
@@ -381,7 +370,7 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
         .app-card-subsurface{background-color:rgba(255,255,255,calc(var(--card-alpha) * .42))!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.55)!important;}
         .app-card-inner{background-color:rgba(255,255,255,calc(var(--card-alpha) * .45))!important;border-color:rgba(255,255,255,.6)!important;}
         .app-card-surface .bg-white,.app-card-surface .bg-slate-50{background-color:rgba(255,255,255,.5)!important;}
-        body.dark-mode .app-card-surface,body.dark-mode #trend-chart-section{
+        body.dark-mode .app-card-surface{
             background:
                 radial-gradient(420px circle at var(--mx) var(--my),rgba(148,204,255,calc(var(--lg-glow) * .16)),rgba(148,204,255,0) 55%),
                 linear-gradient(140deg,rgba(10,36,79,calc(var(--card-alpha) * .72)),rgba(9,27,59,calc(var(--card-alpha) * .55))) !important;
@@ -541,7 +530,7 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
         body.dark-mode .lg-note{color:#54abf8;}
         /* Tampilan awal saat mode gelap (sebelum JS menerapkan kelas dark-mode) */
         @media (max-width:640px){
-            .app-card-surface,#trend-chart-section{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);}
+            .app-card-surface{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);}
         }
 
         /* ==================================================================== */
@@ -614,19 +603,19 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
         #lg-active-app[data-app="reminder"]{background:rgba(91,175,249,.16);color:#1a7ee8;border-color:rgba(91,175,249,.4);}
         #lg-active-app[data-app="reminder"] i{background:#5baff9;}
         body.dark-mode #lg-active-app{color:#5caff9;} body.dark-mode #lg-active-app[data-app="inventory"]{color:#7cc0fd;} body.dark-mode #lg-active-app[data-app="reminder"]{color:#a2d3ff;}
-        .lg-bgprev{display:block;height:46px;border-radius:12px;margin-bottom:8px;border:1px solid rgba(84,171,248,.35);}
-        .lg-bgprev-liquid{background:radial-gradient(circle at 20% 30%,rgba(14,95,187,.55),transparent 55%),radial-gradient(circle at 80% 40%,rgba(61,156,243,.5),transparent 55%),radial-gradient(circle at 50% 105%,rgba(135,197,254,.45),transparent 60%),linear-gradient(160deg,#dbf0ff,#d3ecff 50%,#dcf1ff);}
-        .lg-bgprev-bubbles{background:radial-gradient(circle at 22% 62%,rgba(14,95,187,.75) 0 9px,transparent 10px),radial-gradient(circle at 48% 28%,rgba(61,156,243,.75) 0 13px,transparent 14px),radial-gradient(circle at 74% 66%,rgba(135,197,254,.75) 0 10px,transparent 11px),radial-gradient(circle at 90% 25%,rgba(48,146,239,.8) 0 7px,transparent 8px),#fff;}
-        body.dark-mode .lg-bgprev-bubbles{background-color:#081835;}
+        
+        
+        
+        
 
         /* ===== Latar "Gelembung Interaktif": putih + gelembung warna yang bereaksi pada scroll & sentuhan ===== */
-        #lg-bubbles{position:absolute;inset:0;width:100%;height:100%;display:none;}
-        body[data-lgbg="bubbles"] #lg-bubbles{display:block;}
-        body[data-lgbg="bubbles"] #lg-bg{background:#ffffff;}
-        body[data-lgbg="bubbles"] #lg-bg i{display:none;}
+        
+        
+        
+        
         /* Foto latar kustom disembunyikan saat mode Gelembung, kalau tidak ia menutupi gelembung */
-        body[data-lgbg="bubbles"] #bg-random-photo-layer{display:none!important;}
-        body.dark-mode[data-lgbg="bubbles"] #lg-bg{background:#081835;}
+        
+        
         html:has(body[data-lgbg="bubbles"]){background:#ffffff;}
         html:has(body.dark-mode[data-lgbg="bubbles"]){background:#081835;}
 
@@ -687,12 +676,12 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
 
 
         /* ==================== PILIHAN MODE & TEMA DI PENGATURAN ==================== */
-        #acc-tampilan b{font-size:12px;}
-        .msm-row{display:flex;flex-wrap:wrap;gap:6px;}
-        .msm-btn{flex:1;min-width:64px;padding:8px 6px;border-radius:12px;border:2px solid rgba(19,115,220,.3);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;}
-        .msm-btn i{width:12px;height:12px;border-radius:50%;flex:none;}
-        .msm-btn.is-on{border-color:var(--t1);box-shadow:inset 0 0 0 1px var(--t1);}
-        .msm-note{font-size:10.5px;color:#1373dc;}
+        
+        
+        
+        
+        
+        
 
         /* ==================== DUA KALENDER ==================== */
         .rem-cal-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:18px;}
@@ -700,9 +689,9 @@ var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classL
         .rem-cal-head{padding:2px 4px 6px;}
 
         /* ==================== MODE LITE: ringan, tanpa animasi, latar putih ==================== */
-        html.mode-lite *,html.mode-lite *::before,html.mode-lite *::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;scroll-behavior:auto!important;}
+        html.mode-lite *,html.mode-lite *::before,html.mode-lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;scroll-behavior:auto!important;}
         html.mode-lite,html[data-theme].mode-lite body{background:#fff!important;}
-        html.mode-lite #lg-bg,html.mode-lite #bg-random-photo-layer,html.mode-lite .lg-ripple{display:none!important;}
+        html.mode-lite .lg-ripple{display:none!important;}
         html.mode-lite .app-card-surface,html.mode-lite .app-card-subsurface,html.mode-lite .hdr-card,html.mode-lite .lg-glass-card,html.mode-lite #ui-nav,html.mode-lite #settings-drawer{background:#fff!important;border:1px solid #d3ecff!important;}
         html.mode-lite button:hover,html.mode-lite .app-card-surface:hover{transform:none!important;filter:none!important;}
         html.mode-lite #btn-toggle-dark-mode{display:none!important;}
@@ -731,14 +720,14 @@ html.formal{--n:#0a224b;--g:#126ed5;--ink:#0a1e43;--mute:#0d5cb6;--line:#afd9ff;
 html.formal,html.formal body{background:var(--bg)!important;color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif!important}
 html.formal body{padding-top:68px!important}
 html.formal h1,html.formal h2,html.formal h3,html.formal #kop b{font-family:'Source Serif 4',Georgia,serif!important;letter-spacing:0}
-html.formal #acc-tampilan{display:none}
+
 #kop{position:fixed;left:0;right:0;top:0;height:68px;z-index:44;display:flex;align-items:center;gap:12px;padding:0 max(14px,calc((100% - 1180px)/2));background:var(--n);color:#fff;border-bottom:4px solid var(--g)}
 #kop-logo{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--g);display:grid;place-items:center;overflow:hidden;font-size:12px;font-weight:800}
 #kop-logo img{width:100%;height:100%;object-fit:cover}
 #kop b{display:block;font-size:18px;line-height:1.2}#kop div span{display:block;font-size:11.5px;color:#b0daff;line-height:1.3}
 html.formal #app-main-wrapper{max-width:1180px;margin:0 auto}
 html.formal [class*="rounded"]:not(.rounded-full),html.formal input,html.formal select,html.formal textarea,html.formal button:not(.rounded-full){border-radius:4px!important}
-html.formal .app-card-surface,html.formal .hdr-card,html.formal .lg-glass-card,html.formal #trend-chart-section{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:4px!important}
+html.formal .app-card-surface,html.formal .hdr-card,html.formal .lg-glass-card{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:4px!important}
 html.formal .hdr-card{border-top:3px solid var(--n)!important}
 html.formal #main-app-header{--hdr-ink:var(--ink)!important;--hdr-mute:var(--mute)!important;--hdr-accent:var(--n)!important}
 html.formal .hdr-title{color:var(--n);border-left:5px solid var(--g);padding-left:10px}
@@ -750,14 +739,14 @@ html.formal .hdr-cta,html.formal .lg-btn:not(.is-warn),html.formal .lg-action:no
 html.formal thead th{background:var(--n)!important;color:#fff!important;text-transform:none}
 html.formal td{border-bottom:1px solid var(--line)}
 /* grafik: kartu terang, bidang grafik tetap navy */
-html.formal #trend-chart-section .text-white,html.formal #trend-chart-section .text-slate-400,html.formal #trend-chart-section [class*="text-cyan"],html.formal #chart-point-tx-list *{color:var(--ink)!important}
-html.formal #trend-chart-section [class*="bg-[#091c3e]"],html.formal #trend-chart-section [class*="bg-slate-900"],html.formal #trend-chart-section [class*="bg-emerald-950"],html.formal #trend-chart-section [class*="bg-rose-950"]{background:#f6f8fa!important;border-color:var(--line)!important}
-html.formal #trend-chart-section [class*="border-slate"]{border-color:var(--line)!important}
-html.formal #trend-chart-section [class*="text-emerald"]{color:#0a2b5b!important}html.formal #trend-chart-section [class*="text-rose"]{color:#9f1239!important}
-html.formal #trend-chart-scroll-box{background:var(--n)!important}
-html.formal #chart-model-switch button[class*="bg-cyan"],html.formal #chart-interval-tabs button[class*="bg-emerald"]{background:var(--n)!important;color:#fff!important}
-html.formal #chart-model-switch button[class*="bg-cyan"] *{color:#fff!important}
-html.formal #trend-chart-section .animate-pulse{display:none}
+
+
+
+
+
+
+
+
 /* navigasi */
 html.formal #ui-nav{background:#fff!important;border:1px solid var(--line)!important;border-top:3px solid var(--n)!important;border-radius:0!important;box-shadow:none!important;left:0;right:0;bottom:0;width:100%;transform:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 html.formal #ui-nav .ui-nav-item.is-active{background:var(--n)!important;color:#fff!important;box-shadow:none!important}
@@ -795,11 +784,11 @@ html.mode-pro{--t1:var(--p3);--t2:var(--p4);--clay:linear-gradient(180deg,#fff,v
  --clay-in:inset 0 3px 6px rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.8);
  --spring:cubic-bezier(.34,1.56,.64,1);background:var(--clay-bg)}
 html.mode-pro body{font-family:'Nunito',system-ui,sans-serif;background:transparent!important;padding-top:68px!important}
-html.mode-pro #kaki,html.mode-pro #acc-tampilan{display:none}
+html.mode-pro #kaki{display:none}
 html.mode-pro #kop{background:linear-gradient(180deg,var(--p3),var(--p2));color:#fff;border-bottom:1px solid var(--p1);box-shadow:0 4px 10px rgba(0,0,0,.25)}
 html.mode-pro #kop-logo{border-color:var(--p5);background:var(--p5);color:var(--p1)}
 html.mode-pro #kop div span,html.mode-pro #kop-user small{color:var(--p6)}
-html.mode-pro :is(.hdr-card,.lg-glass-card,.app-card-surface,#trend-chart-section,#ui-nav){border-radius:14px!important;border:1px solid color-mix(in srgb,var(--p1) 45%,transparent)!important;box-shadow:var(--clay-up)!important}
+html.mode-pro :is(.hdr-card,.lg-glass-card,.app-card-surface,#ui-nav){border-radius:14px!important;border:1px solid color-mix(in srgb,var(--p1) 45%,transparent)!important;box-shadow:var(--clay-up)!important}
 html.mode-pro :is(.hdr-card,.lg-glass-card,#ui-nav){background:var(--clay)!important;color:var(--clay-ink)}
 html.mode-pro .app-card-subsurface{border-radius:10px!important;box-shadow:var(--clay-in)!important}
 html.mode-pro .modal-overlay>*{border-radius:16px!important;box-shadow:var(--clay-up)!important}
@@ -836,6 +825,17 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
 #ak-gate .msm-dots i:nth-child(2){background:#b9deff;animation-delay:.15s!important}
 #ak-gate .msm-dots i:nth-child(3){background:#8cc8ff;animation-delay:.3s!important}
 @keyframes msmLompat{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-12px)}}
+</style>
+<style id="animasi-halus">
+@media (prefers-reduced-motion:no-preference){
+ #app-main-wrapper>*:not(.hidden){animation:msmMuncul .35s ease-out backwards}
+ #app-main-wrapper>*:nth-child(2):not(.hidden){animation-delay:.05s}
+ #app-main-wrapper>*:nth-child(n+3):not(.hidden){animation-delay:.1s}
+ .modal-overlay.is-open>*:not(#settings-drawer){animation:msmMuncul .22s ease-out backwards}
+ button{transition:scale .15s ease,background-color .2s ease,box-shadow .2s ease}
+ button:active{scale:.96}
+ @keyframes msmMuncul{from{opacity:0;translate:0 10px}}
+}
 </style>
 </head>
 <body class="pb-16">
@@ -1120,7 +1120,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                                 <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
                                     <circle cx="60" cy="60" r="46" fill="transparent" stroke="#d3ecff" stroke-width="16"></circle>
                                     <circle id="svg-donut-in" cx="60" cy="60" r="46" fill="transparent"
-                                            stroke="#16a34a" stroke-width="16" stroke-dasharray="0 289.03" stroke-dashoffset="0"></circle>
+                                            stroke="#0d5bb5" stroke-width="16" stroke-dasharray="0 289.03" stroke-dashoffset="0"></circle>
                                     <circle id="svg-donut-out" cx="60" cy="60" r="46" fill="transparent"
                                             stroke="#dc2626" stroke-width="16" stroke-dasharray="0 289.03" stroke-dashoffset="0"></circle>
                                 </svg>
@@ -1135,7 +1135,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                             <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-xs font-bold text-emerald-800 uppercase flex items-center gap-2">
-                                        <span class="w-3 h-3 rounded-full inline-block" style="background:#16a34a"></span>
+                                        <span class="w-3 h-3 rounded-full inline-block" style="background:#0d5bb5"></span>
                                         Total Input (Pemasukan)
                                     </span>
                                     <div class="flex items-center gap-2">
@@ -1147,7 +1147,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                                 </div>
                                 <div id="summary-in-amount" class="font-extrabold text-xl sm:text-2xl text-emerald-800 font-mono-num">Rp 0</div>
                                 <div class="w-full h-2 bg-emerald-200/70 rounded-full mt-2.5 overflow-hidden">
-                                    <div id="bar-in-fill" class="h-full rounded-full transition-all duration-300" style="background:#16a34a;width: 0%"></div>
+                                    <div id="bar-in-fill" class="h-full rounded-full transition-all duration-300" style="background:#0d5bb5;width: 0%"></div>
                                 </div>
                             </div>
 
@@ -1602,187 +1602,54 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
     </div>
 
     <!-- ==================== MODAL CETAK INVENTARIS JPG RASIO KERTAS F4 ==================== -->
-    <div id="inv-export-modal" class="modal-overlay" onclick="if(event.target === this) closeInvExportModal()">
-        <div class="bg-white w-full max-w-md rounded-3xl shadow-xl overflow-y-auto max-h-[92vh]">
-            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
-                <div>
-                    <h3 class="font-bold text-base sm:text-lg">Cetak Laporan Inventaris</h3>
-                    <p class="text-xs text-slate-300">Download JPG berasio kertas F4 (215 x 330 mm)</p>
-                </div>
-                <button type="button" onclick="closeInvExportModal()" class="p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-white">
-                    <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <div class="p-5 space-y-4">
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-800 uppercase mb-1.5">Pilih Divisi yang Dicetak</label>
-                    <div class="max-h-52 overflow-y-auto rounded-xl border border-slate-300">
-                        <table class="w-full text-left text-xs">
-                            <thead>
-                                <tr class="bg-slate-100 text-slate-700">
-                                    <th class="py-2 px-3 w-10"><input type="checkbox" id="inv-export-all" onchange="invExportToggleAll(this.checked)" aria-label="Pilih semua divisi"></th>
-                                    <th class="py-2 px-2">Divisi (pilih semua)</th>
-                                    <th class="py-2 px-3 text-right">Unit</th>
-                                </tr>
-                            </thead>
-                            <tbody id="inv-export-division-rows"></tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-sky-950 space-y-1">
-                    <span class="font-extrabold block">Format Output:</span>
-                    <p class="text-[11px] text-sky-800">
-                        &bull; Ukuran &amp; proporsi gambar presisi rasio <strong>Kertas F4 (215 &times; 330 mm)</strong><br>
-                        &bull; Mencakup rekap status unit, diagram persebaran divisi &amp; tabel daftar barang
-                    </p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <label class="flex items-center gap-2 text-xs font-extrabold text-slate-800"><input type="checkbox" id="inv-export-qr-on"> Cantumkan QR Code web</label>
-                    <input type="text" id="inv-export-qr-url" placeholder="https://alamat-web-anda" aria-label="Alamat web untuk QR Code" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900">
-                </div>
-                <!-- Ukuran Font JPG (custom) -->
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <label class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Ukuran Font JPG</label>
-                        <div class="flex items-center gap-1">
-                            <input type="number" min="60" max="160" step="5" value="100" oninput="setJpgFontScale(this.value, true)" onchange="setJpgFontScale(this.value)" class="jpg-font-scale-input w-16 px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-mono-num font-extrabold text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
-                            <span class="text-xs font-bold text-slate-600">%</span>
-                        </div>
-                    </div>
-                    <input type="range" min="60" max="160" step="5" value="100" oninput="setJpgFontScale(this.value)" class="jpg-font-scale-slider w-full accent-amber-500">
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="setJpgFontScale(85)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Kecil</button>
-                        <button type="button" onclick="setJpgFontScale(100)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Normal</button>
-                        <button type="button" onclick="setJpgFontScale(125)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Besar</button>
-                        <button type="button" onclick="setJpgFontScale(150)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Sangat Besar</button>
-                    </div>
-                    <p class="text-[10px] text-slate-500">100% = ukuran standar. Teks yang terlalu panjang untuk kolomnya akan dipadatkan otomatis agar tidak bertabrakan. Pilihan ini diingat di perangkat ini.</p>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button type="button" onclick="downloadInventoryAsF4Jpg()" class="py-3 px-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs flex flex-col items-center justify-center gap-1 shadow-sm transition">
-                        <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                        <span>Download JPG (F4)</span>
-                    </button>
-                    <button type="button" onclick="printInventoryDirectly()" class="py-3 px-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs flex flex-col items-center justify-center gap-1 shadow-sm transition">
-                        <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                        <span>Cetak Langsung</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
     <!-- ==================== MODAL CETAK & UNDUH LAPORAN KAS ==================== -->
-    <div id="export-report-modal" class="modal-overlay" onclick="if(event.target === this) closeExportReportModal()">
-        <div class="bg-white w-full max-w-lg rounded-3xl shadow-xl overflow-hidden flex flex-col max-h-[92vh]">
-            <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-2.5">
-                    <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                    <div>
-                        <h3 class="font-bold text-base sm:text-lg">Cetak & Unduh Laporan Kas (Rasio F4)</h3>
-                        <p class="text-xs text-emerald-200">Pilih bulan, tahun &amp; bagian laporan yang akan dirender</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeExportReportModal()" class="p-2 rounded-full bg-emerald-800 hover:bg-emerald-700 text-white">
-                    <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+    <div id="cetak-modal" class="modal-overlay" onclick="if(event.target === this) closeCetak()">
+        <div class="ct-box">
+            <div class="ct-head"><h3 id="cetak-judul">Cetak</h3><button type="button" onclick="closeCetak()" aria-label="Tutup">&#10005;</button></div>
+            <div class="ct-body" id="cetak-l1">
+                <p class="ct-tanya">Mau yang mana?</p>
+                <button type="button" class="ct-btn" onclick="cetakFormat('jpg')">Download JPG</button>
+                <button type="button" class="ct-btn" onclick="cetakFormat('excel')">Download Excel</button>
+                <button type="button" class="ct-btn" onclick="cetakFormat('word')">Download Word</button>
+                <button type="button" class="ct-btn" onclick="cetakFormat('print')">Cetak Langsung</button>
             </div>
-
-            <div class="p-5 overflow-y-auto space-y-4 flex-1">
-                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2">
-                    <label class="block text-xs font-extrabold text-emerald-900 uppercase tracking-wider">1. Pilih Tahun Laporan</label>
-                    <select id="export-year-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-extrabold font-mono-num text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+            <div class="ct-body" id="cetak-l2" hidden>
+                <div id="cetak-periode">
+                    <p class="ct-tanya">Pilih tahun dan bulan data</p>
+                    <select id="cetak-tahun" class="ct-isian" aria-label="Tahun"></select>
+                    <div class="ct-grid" id="cetak-bulan"></div>
                 </div>
-
-                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider">2. Pilih Bulan (1 atau Banyak Bulan)</label>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="selectExportMonthsPreset('current')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-slate-300 text-[11px] font-bold text-slate-700">Bulan Aktif</button>
-                            <button type="button" onclick="selectExportMonthsPreset('all')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-slate-300 text-[11px] font-bold text-slate-700">Semua Bulan</button>
-                        </div>
-                    </div>
-                    <div id="export-months-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
-                </div>
-
-                <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-300 space-y-2.5">
-                    <label class="block text-xs font-extrabold text-amber-950 uppercase tracking-wider">3. Pilih Bagian yang Dirender (Rasio Kertas F4)</label>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-slate-800">
-                            <input type="radio" name="export-render-part" value="all" checked class="accent-emerald-700">
-                            <span>Semuanya</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-slate-800">
-                            <input type="radio" name="export-render-part" value="diagram" class="accent-emerald-700">
-                            <span>Diagram Saja</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-slate-800">
-                            <input type="radio" name="export-render-part" value="combined" class="accent-emerald-700">
-                            <span>Kolom Campuran</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-slate-800">
-                            <input type="radio" name="export-render-part" value="bank" class="accent-emerald-700">
-                            <span>Kolom Bank</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-slate-800 col-span-2 sm:col-span-2">
-                            <input type="radio" name="export-render-part" value="treasurer" class="accent-emerald-700">
-                            <span>Kolom Bendahara</span>
-                        </label>
-                    </div>
-                    <p class="text-[11px] text-amber-900">Ukuran gambar JPG otomatis disesuaikan proporsi <strong>kertas F4 (215 &times; 330 mm)</strong> lengkap dengan kas awal, pemasukan, pengeluaran &amp; kas akhir masing-masing akun.</p>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <label class="flex items-center gap-2 text-xs font-extrabold text-slate-800"><input type="checkbox" id="export-qr-on"> Cantumkan QR Code web</label>
-                    <input type="text" id="export-qr-url" placeholder="https://alamat-web-anda" aria-label="Alamat web untuk QR Code" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900">
-                </div>
-                <!-- Ukuran Font JPG (custom) -->
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <label class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Ukuran Font JPG</label>
-                        <div class="flex items-center gap-1">
-                            <input type="number" min="60" max="160" step="5" value="100" oninput="setJpgFontScale(this.value, true)" onchange="setJpgFontScale(this.value)" class="jpg-font-scale-input w-16 px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-mono-num font-extrabold text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
-                            <span class="text-xs font-bold text-slate-600">%</span>
-                        </div>
-                    </div>
-                    <input type="range" min="60" max="160" step="5" value="100" oninput="setJpgFontScale(this.value)" class="jpg-font-scale-slider w-full accent-amber-500">
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="setJpgFontScale(85)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Kecil</button>
-                        <button type="button" onclick="setJpgFontScale(100)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Normal</button>
-                        <button type="button" onclick="setJpgFontScale(125)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Besar</button>
-                        <button type="button" onclick="setJpgFontScale(150)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700">Sangat Besar</button>
-                    </div>
-                    <p class="text-[10px] text-slate-500">100% = ukuran standar. Teks yang terlalu panjang untuk kolomnya akan dipadatkan otomatis agar tidak bertabrakan. Pilihan ini diingat di perangkat ini.</p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                    <button type="button" onclick="executeReportExport('jpg')" class="py-3 px-3 rounded-2xl bg-amber-400 hover:bg-amber-500 active:bg-amber-500 text-slate-950 font-extrabold text-xs flex flex-col items-center justify-center gap-1 shadow-sm transition">
-                        <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                            <circle cx="8.5" cy="8.5" r="1.5"/>
-                            <polyline points="21 15 16 10 5 21"/>
-                        </svg>
-                        <span>Download JPG (F4)</span>
-                    </button>
-
-                    <button type="button" onclick="executeReportExport('excel')" class="py-3 px-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white font-extrabold text-xs flex flex-col items-center justify-center gap-1 shadow-sm transition">
-                        <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
-                        <span>Simpan Excel (.xls)</span>
-                    </button>
-
-                    <button type="button" onclick="executeReportExport('print')" class="py-3 px-3 rounded-2xl bg-slate-800 hover:bg-slate-900 active:bg-slate-950 text-white font-extrabold text-xs flex flex-col items-center justify-center gap-1 shadow-sm transition">
-                        <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-                        </svg>
-                        <span>Cetak Langsung</span>
-                    </button>
-                </div>
+                <div id="cetak-divisi"><p class="ct-tanya">Pilih divisi</p><div class="ct-grid" id="cetak-divisi-list"></div></div>
+                <div class="ct-grid"><button type="button" class="ct-kecil" onclick="cetakSemua(true)">Pilih semua</button><button type="button" class="ct-kecil" onclick="cetakSemua(false)">Kosongkan</button></div>
+                <div class="ct-grid"><button type="button" class="ct-kecil" onclick="cetakLangkah(1)">Kembali</button><button type="button" class="ct-btn" onclick="cetakLangkah(3)">Lanjut</button></div>
+            </div>
+            <div class="ct-body" id="cetak-l3" hidden>
+                <p class="ct-tanya">Ukuran font (%)</p>
+                <input type="number" min="60" max="160" step="5" value="100" aria-label="Ukuran font" class="ct-isian jpg-font-scale-input" oninput="setJpgFontScale(this.value, true)" onchange="setJpgFontScale(this.value)">
+                <input type="range" min="60" max="160" step="5" value="100" aria-label="Geser ukuran font" class="jpg-font-scale-slider" oninput="setJpgFontScale(this.value)">
+                <label class="ct-cek"><input type="checkbox" id="cetak-qr-on"> Tambahkan QR Code</label>
+                <input type="text" id="cetak-qr-url" class="ct-isian" placeholder="https://alamat-web-anda" aria-label="Isi QR Code">
+                <div class="ct-grid"><button type="button" class="ct-kecil" onclick="cetakLangkah(2)">Kembali</button><button type="button" class="ct-btn" id="cetak-jalan" onclick="cetakJalan()">Cetak</button></div>
             </div>
         </div>
     </div>
+
+    <style>
+        .ct-box{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;border-radius:18px;background:#fff;color:#0a1f44}
+        .ct-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#0d3e7c;color:#fff;font-weight:800;font-size:17px}
+        .ct-head button{width:34px;height:34px;border-radius:50%}
+        .ct-body,.ct-body>div:not(.ct-grid){display:flex;flex-direction:column;gap:10px}
+        .ct-body{padding:18px}
+        .ct-body[hidden],.ct-body>div[hidden]{display:none!important}
+        .ct-tanya{font-weight:800;font-size:14px}
+        .ct-btn,.ct-kecil{min-height:48px;border-radius:10px;font-weight:800;font-size:14px;background:#1579e6;color:#fff}
+        .ct-kecil{background:#d8efff;color:#0d3e7c}
+        .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .ct-cek{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #b9deff;border-radius:10px;font-size:13px;font-weight:700}
+        .ct-isian{width:100%;padding:10px 12px;border:1px solid #b9deff;border-radius:10px;font-size:14px;background:#fff;color:#0a1f44}
+    </style>
 
     <!-- ==================== MODAL CUSTOM WARNA & LOGO KARTU AKUN / CAMPURAN ==================== -->
     <div id="card-style-modal" class="modal-overlay" onclick="if(event.target === this) closeCardStyleModal()">
@@ -2031,12 +1898,12 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                 
 
                 <div class="lg-sec-label">Utama</div>
-<div class="menu-app"><button type="button" class="lg-glass-card" data-app-menu="kas">💰 App Kas</button><button type="button" class="lg-glass-card" data-app-menu="inventory">📦 App Inventaris</button><button type="button" class="lg-glass-card" data-app-menu="reminder">⏰ App Pengingat</button></div>
+<div class="menu-app"><button type="button" class="lg-glass-card lg-link-card" data-app-menu="kas"><span class="lg-card-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M16 14.5h2"/></svg></span><span class="lg-card-title">App Kas</span></button><button type="button" class="lg-glass-card lg-link-card" data-app-menu="inventory"><span class="lg-card-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/></svg></span><span class="lg-card-title">App Inventaris</span></button><button type="button" class="lg-glass-card lg-link-card" data-app-menu="reminder"><span class="lg-card-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3L2 6M22 6l-3-3"/></svg></span><span class="lg-card-title">App Pengingat</span></button></div>
                 <!-- Perangkat ini: selalu tampil -->
                 <div id="settings-group-visitor" class="flex flex-col gap-2.5">
                     <div class="lg-sec-label">Perangkat ini</div>
 <div class="lg-acc lg-glass-card" id="acc-mode">
-<button type="button" class="lg-acc-head" id="btn-pindah-mode" onclick="msmSetViewMode(document.documentElement.classList.contains('mode-pro')?'lite':'pro')"><span class="lg-card-ico" aria-hidden="true">🔁</span><span class="lg-card-title"><span class="ke-lite">Pindah ke mode Lite?</span><span class="ke-pro">Pindah ke mode Pro?</span></span></button></div>
+<button type="button" class="lg-acc-head" id="btn-pindah-mode" onclick="msmSetViewMode(document.documentElement.classList.contains('mode-pro')?'lite':'pro')"><span class="lg-card-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/></svg></span><span class="lg-card-title"><span class="ke-lite">Pindah ke mode Lite?</span><span class="ke-pro">Pindah ke mode Pro?</span></span></button></div>
                 
                 <div class="lg-acc lg-glass-card" id="acc-notif">
                     <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-notif-body" onclick="lgToggleAcc('notif')">
@@ -2102,7 +1969,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
 <div class="flex gap-1.5"><button type="button" class="lg-chip" data-font="s">Kecil</button><button type="button" class="lg-chip" data-font="m">Normal</button><button type="button" class="lg-chip" data-font="l">Besar</button></div>
 <button type="button" class="lg-chip" id="tp-reset">Kembalikan ke default admin</button>
                             <button type="button" onclick="toggleDarkMode()" id="btn-toggle-dark-mode" class="lg-toggle-btn">
-                                <span id="dark-mode-btn-icon">🌙</span>
+                                <span id="dark-mode-btn-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></span>
                                 <span id="dark-mode-btn-label">Mode Gelap</span>
                             </button>
                         </div></div>
@@ -2111,7 +1978,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                 </div>
 
                 <div class="lg-sec-label">Pengaturan</div>
-                <button type="button" class="lg-glass-card lg-link-card admin-only" data-app-menu="izin"><span class="lg-card-ico">👥</span><span class="lg-card-title">Pengguna &amp; Akses</span></button>
+                <button type="button" class="lg-glass-card lg-link-card admin-only" data-app-menu="izin"><span class="lg-card-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15a7 7 0 0 1 4 6"/></svg></span><span class="lg-card-title">Pengguna &amp; Akses</span></button>
                 <!-- Riwayat (tampil di Mode Baca maupun Mode Edit) -->
                 <button type="button" class="lg-glass-card lg-link-card staff-only" onclick="lgOpenHistory()">
                     <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -4252,7 +4119,7 @@ return req('./index');})();
             }
         };
 
-        const DIVISION_COLORS = ['#0e5fbb', '#0d478e', '#116ace', '#3697f1', '#e11d48', '#0d4a94', '#3999f2', '#1a7ee8'];
+        const DIVISION_COLORS = ['#0a2c5e', '#1579e6', '#8cc8ff', '#0d5bb5', '#5baff9', '#b9deff', '#0d3e7c', '#3294f0'];
 
         const defaultInvState = {
             divisions: [
@@ -4573,120 +4440,10 @@ return req('./index');})();
             applyScreenLayout();
         }
 
-        function handleBgOpacityChange(val) {
-            const num = Math.max(0, Math.min(100, Number(val) || 0));
-            screenLayoutState.bgOpacity = num / 100;
-            appState.sharedBgSettings = {
-                bgOpacity: screenLayoutState.bgOpacity,
-                currentBgIndex: screenLayoutState.currentBgIndex,
-                mode: screenLayoutState.mode
-            };
-            saveScreenLayoutSettings();
-            savePersistedData(true);
-            applyScreenLayout();
-        }
 
-        function compressBgImageSmallest(img) {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            let maxDim = 960;
-            let quality = 0.58;
-            const TARGET_MAX_CHARS = 180000; // ~130 KB agar jernih & tetap cepat tersinkron ke Firebase Cloud
 
-            const renderAttempt = (dim, q) => {
-                let w = img.width;
-                let h = img.height;
-                if (w > dim || h > dim) {
-                    if (w > h) { h = Math.round((h * dim) / w); w = dim; }
-                    else { w = Math.round((w * dim) / h); h = dim; }
-                }
-                canvas.width = Math.max(1, w);
-                canvas.height = Math.max(1, h);
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                return canvas.toDataURL('image/jpeg', q);
-            };
 
-            let dataUrl = renderAttempt(maxDim, quality);
-            while (dataUrl.length > TARGET_MAX_CHARS && (quality > 0.20 || maxDim > 360)) {
-                if (quality > 0.22) {
-                    quality = Math.max(0.20, Number((quality - 0.08).toFixed(2)));
-                } else {
-                    maxDim = Math.max(360, Math.round(maxDim * 0.8));
-                }
-                dataUrl = renderAttempt(maxDim, quality);
-            }
-            return dataUrl;
-        }
 
-        function handleBgRandomPhotosUpload(input) {
-            const files = Array.from(input.files || []);
-            if (files.length === 0) return;
-
-            let processed = 0;
-            files.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = async () => {
-                        const compressedDataUrl = compressBgImageSmallest(img);
-                        bgRandomPhotosList.push(compressedDataUrl);
-                        processed++;
-                        if (processed === files.length) {
-                            appState.bgRandomPhotos = [...bgRandomPhotosList];
-                            screenLayoutState.currentBgIndex = bgRandomPhotosList.length - 1;
-                            appState.sharedBgSettings = {
-                                bgOpacity: screenLayoutState.bgOpacity ?? 0.35,
-                                currentBgIndex: screenLayoutState.currentBgIndex,
-                                mode: screenLayoutState.mode
-                            };
-                            await idbSet(BG_PHOTOS_KEY, bgRandomPhotosList);
-                            saveScreenLayoutSettings();
-                            savePersistedData(true);
-                            applyScreenLayout();
-                            showToast(`${files.length} foto background terunggah ke Cloud & tampil di semua perangkat!`);
-                            input.value = '';
-                        }
-                    };
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        function pickNextRandomBgPhoto() {
-            if (bgRandomPhotosList.length === 0) {
-                showToast('Belum ada foto latar yang diunggah.');
-                return;
-            }
-            if (bgRandomPhotosList.length === 1) {
-                screenLayoutState.currentBgIndex = 0;
-            } else {
-                let nextIdx = screenLayoutState.currentBgIndex;
-                while (nextIdx === screenLayoutState.currentBgIndex) {
-                    nextIdx = Math.floor(Math.random() * bgRandomPhotosList.length);
-                }
-                screenLayoutState.currentBgIndex = nextIdx;
-            }
-            appState.sharedBgSettings = {
-                bgOpacity: screenLayoutState.bgOpacity,
-                currentBgIndex: screenLayoutState.currentBgIndex,
-                mode: screenLayoutState.mode
-            };
-            saveScreenLayoutSettings();
-            savePersistedData(true);
-            applyScreenLayout();
-            showToast('Foto latar belakang diacak & disinkronkan ke Cloud');
-        }
-
-        async function clearAllBgRandomPhotos() {
-            bgRandomPhotosList = [];
-            appState.bgRandomPhotos = [];
-            await idbSet(BG_PHOTOS_KEY, []);
-            savePersistedData(true);
-            applyScreenLayout();
-            showToast('Semua foto latar dihapus permanen');
-        }
 
         // ==================== 6. SWITCH APLIKASI (KAS <-> INVENTARIS <-> PENGINGAT) ====================
         function switchActiveApp(targetApp) {
@@ -4742,14 +4499,6 @@ return req('./index');})();
                 
             }
             updateEditModeUI();
-        }
-
-        function handleHeaderPrintButtonClick() {
-            if (activeAppModule === 'inventory') {
-                openInvExportModal();
-            } else {
-                openExportReportModal();
-            }
         }
 
         // ==================== 7. SISTEM KUNCI / MODE EDIT (IKON PENSIL) & MODAL RIWAYAT JAM ====================
@@ -5198,36 +4947,7 @@ return req('./index');})();
             }
         }
 
-        function applyPresetColor(hexColor) {
-            if (!requireEditMode()) return;
-            const targetId = document.getElementById('style-target-id').value;
-            document.getElementById('custom-card-color-picker').value = hexColor;
 
-            if (targetId === 'combined') {
-                appState.combinedThemeColor = hexColor;
-            } else {
-                const acc = appState.accounts.find(a => a.id === targetId);
-                if (acc) acc.themeColor = hexColor;
-            }
-            savePersistedData(false, 'Mengubah warna tema kartu kas');
-            updateCardStylePreview();
-            renderAll();
-        }
-
-        function resetCardColorToDefault() {
-            if (!requireEditMode()) return;
-            const targetId = document.getElementById('style-target-id').value;
-            if (targetId === 'combined') {
-                appState.combinedThemeColor = '#0a244f';
-            } else {
-                const acc = appState.accounts.find(a => a.id === targetId);
-                if (acc) acc.themeColor = acc.type === 'bank' ? '#0e5fbb' : '#0d478e';
-            }
-            savePersistedData(false, 'Mengembalikan warna kartu kas ke bawaan');
-            updateCardStylePreview();
-            renderAll();
-            showToast('Warna dikembalikan ke bawaan.');
-        }
 
         function handleCardLogoUpload(input) {
             if (!requireEditMode()) return;
@@ -5292,15 +5012,6 @@ return req('./index');})();
             return (num < 0 ? '-Rp ' : 'Rp ') + absStr;
         }
 
-        function formatShortRupiah(amount) {
-            const num = Number(amount) || 0;
-            const abs = Math.abs(num);
-            const sign = num < 0 ? '-' : '';
-            if (abs >= 1000000000) return sign + (abs / 1000000000).toFixed(1).replace('.0', '') + 'M';
-            if (abs >= 1000000) return sign + (abs / 1000000).toFixed(1).replace('.0', '') + 'jt';
-            if (abs >= 1000) return sign + Math.round(abs / 1000) + 'rb';
-            return sign + abs.toString();
-        }
 
         function formatCurrencyField(input) {
             const digits = input.value.replace(/\D/g, '');
@@ -5798,85 +5509,15 @@ return req('./index');})();
         }
 
         // Transparansi khusus per kartu (null = ikut pengaturan global)
-        function getCardAlphaStyle(raw) {
-            return '';
-            if (raw === null || raw === undefined || raw === '') return '';
-            const n = Number(raw);
-            if (!Number.isFinite(n)) return '';
-            return ` --card-alpha: ${Math.max(25, Math.min(100, n)) / 100};`;
-        }
+        function getCardAlphaStyle(raw) { return ''; }
 
-        function getCardOpacityOverride(targetId) {
-            return null;
-            let raw;
-            if (targetId === 'combined') raw = appState.combinedCardOpacity;
-            else {
-                const acc = (appState.accounts || []).find(a => a.id === targetId);
-                raw = acc ? acc.cardOpacity : null;
-            }
-            if (raw === null || raw === undefined || raw === '') return null;
-            const n = Number(raw);
-            return Number.isFinite(n) ? Math.max(25, Math.min(100, n)) : null;
-        }
+        function getCardOpacityOverride(targetId) { return null; }
 
-        function setCardOpacityOverride(targetId, value) {
-            if (targetId === 'combined') {
-                appState.combinedCardOpacity = value;
-            } else {
-                const acc = (appState.accounts || []).find(a => a.id === targetId);
-                if (acc) acc.cardOpacity = value;
-            }
-        }
 
-        function applyCardOpacityLive(targetId) {
-            const ov = getCardOpacityOverride(targetId);
-            const el = targetId === 'combined'
-                ? document.getElementById('combined-section-card')
-                : document.querySelector(`[data-acc-card="${targetId}"]`);
-            if (!el) return;
-            if (ov === null) el.style.removeProperty('--card-alpha');
-            else el.style.setProperty('--card-alpha', String(ov / 100));
-        }
 
-        function updateCardStyleOpacityUI(targetId) {
-            const follow = document.getElementById('card-style-opacity-follow');
-            const slider = document.getElementById('card-style-opacity-slider');
-            const label = document.getElementById('card-style-opacity-label');
-            if (!follow || !slider || !label) return;
-            const ov = getCardOpacityOverride(targetId);
-            follow.checked = (ov === null);
-            slider.disabled = (ov === null);
-            slider.value = ov === null ? getSharedCardOpacity() : ov;
-            label.textContent = ov === null ? `Ikut Global (${getSharedCardOpacity()}%)` : `${ov}%`;
-        }
 
-        function handleCardStyleOpacityFollow(checked) {
-            if (!requireEditMode()) { updateCardStyleOpacityUI(document.getElementById('style-target-id').value); return; }
-            const targetId = document.getElementById('style-target-id').value;
-            setCardOpacityOverride(targetId, checked ? null : getSharedCardOpacity());
-            savePersistedData(false, checked ? 'Transparansi kartu kembali ikut global' : 'Mengatur transparansi khusus kartu');
-            updateCardStyleOpacityUI(targetId);
-            applyCardOpacityLive(targetId);
-        }
 
-        function handleCardStyleOpacityInput(val) {
-            if (!isEditMode) return;
-            const targetId = document.getElementById('style-target-id').value;
-            const v = Math.max(25, Math.min(100, Math.round(Number(val) || 100)));
-            setCardOpacityOverride(targetId, v);
-            const label = document.getElementById('card-style-opacity-label');
-            if (label) label.textContent = `${v}%`;
-            applyCardOpacityLive(targetId);
-        }
 
-        function handleCardStyleOpacityCommit(val) {
-            if (!requireEditMode()) return;
-            const targetId = document.getElementById('style-target-id').value;
-            const v = Math.max(25, Math.min(100, Math.round(Number(val) || 100)));
-            setCardOpacityOverride(targetId, v);
-            savePersistedData(false, `Mengubah transparansi kartu menjadi ${v}% (berlaku untuk semua perangkat)`);
-            showToast(`Transparansi kartu ${v}% disimpan untuk semua perangkat`);
-        }
 
         function renderAccountsSections(report) {
             const container = document.getElementById('accounts-sections-container');
@@ -7223,54 +6864,8 @@ return req('./index');})();
         }
 
         // ==================== 19. CETAK & UNDUH LAPORAN KAS (RASIO KERTAS F4 + RINCIAN PER AKUN) ====================
-        function openExportReportModal() {
-            msmQrFill('export');
-            const [curY, curM] = appState.selectedPeriod.split('-');
-            const years = getAllAvailableYears();
-
-            const yearSelect = document.getElementById('export-year-select');
-            yearSelect.innerHTML = years.map(y => `<option value="${y}">Tahun ${y}</option>`).join('');
-            yearSelect.value = curY || '2026';
-
-            const monthsGrid = document.getElementById('export-months-grid');
-            monthsGrid.innerHTML = Object.entries(MONTH_NAMES).map(([mCode, mName]) => {
-                const isChecked = mCode === curM;
-                return `
-                    <label class="flex items-center gap-2 p-2.5 rounded-xl border ${isChecked ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white'} text-xs font-bold text-slate-800 select-none">
-                        <input type="checkbox" name="export-month-chk" value="${mCode}" ${isChecked ? 'checked' : ''} onchange="highlightMonthCheckbox(this)" class="w-4 h-4 accent-emerald-700">
-                        <span>${mName}</span>
-                    </label>
-                `;
-            }).join('');
-
-            document.getElementById('export-report-modal').classList.add('is-open');
-        }
-
-        function closeExportReportModal() {
-            document.getElementById('export-report-modal').classList.remove('is-open');
-        }
-
-        function highlightMonthCheckbox(chk) {
-            const lbl = chk.closest('label');
-            if (!lbl) return;
-            if (chk.checked) {
-                lbl.classList.remove('border-slate-200', 'bg-white');
-                lbl.classList.add('border-emerald-600', 'bg-emerald-50');
-            } else {
-                lbl.classList.remove('border-emerald-600', 'bg-emerald-50');
-                lbl.classList.add('border-slate-200', 'bg-white');
-            }
-        }
-
-        function selectExportMonthsPreset(mode) {
-            const [, curM] = appState.selectedPeriod.split('-');
-            document.querySelectorAll('input[name="export-month-chk"]').forEach(chk => {
-                chk.checked = (mode === 'all') ? true : (chk.value === curM);
-                highlightMonthCheckbox(chk);
-            });
-        }
-
-        function buildMultiMonthReportDataset(selectedYear, selectedMonthsArr, renderPart) {
+        function buildMultiMonthReportDataset(selectedYear, selectedMonthsArr) {
+            const renderPart = 'all';
             const sortedMonths = [...selectedMonthsArr].sort();
             const firstMonth = sortedMonths[0];
             const lastMonth = sortedMonths[sortedMonths.length - 1];
@@ -7358,20 +6953,11 @@ return req('./index');})();
                 else if (t.type === 'transfer') totalTransfer += amt;
             });
 
-            const partLabels = {
-                all: 'Laporan Lengkap (Semua Bagian)',
-                diagram: 'Diagram & Ringkasan Arus Kas',
-                combined: 'Kolom Transaksi Campuran',
-                bank: 'Kolom Rekening Bank',
-                treasurer: 'Kolom Bendahara (Uang Tunai)'
-            };
-
             return {
                 selectedYear,
                 sortedMonths,
                 periodTitle,
                 renderPart,
-                partLabel: partLabels[renderPart] || 'Laporan Kas',
                 openingTotal,
                 closingTotal,
                 totalIn,
@@ -7380,32 +6966,6 @@ return req('./index');})();
                 perAccountDetails,
                 transactions: filteredTxs
             };
-        }
-
-        function executeReportExport(format) {
-            const selectedYear = document.getElementById('export-year-select').value;
-            const checkedMonths = Array.from(document.querySelectorAll('input[name="export-month-chk"]:checked')).map(c => c.value);
-            const renderPartRadio = document.querySelector('input[name="export-render-part"]:checked');
-            const renderPart = renderPartRadio ? renderPartRadio.value : 'all';
-
-            if (checkedMonths.length === 0) {
-                showToast('Pilih minimal 1 bulan untuk dicetak atau diunduh.');
-                return;
-            }
-
-            const qrUrl = format === 'excel' ? '' : msmQrRead('export');
-            if (qrUrl === null) return;
-            const dataset = buildMultiMonthReportDataset(selectedYear, checkedMonths, renderPart);
-            dataset.qrUrl = qrUrl;
-            closeExportReportModal();
-
-            if (format === 'jpg') {
-                downloadReportAsF4Jpg(dataset);
-            } else if (format === 'excel') {
-                downloadReportAsExcel(dataset);
-            } else if (format === 'print') {
-                printReportDirectly(dataset);
-            }
         }
 
         // ==================== UKURAN FONT JPG CETAK (CUSTOM) ====================
@@ -7474,17 +7034,14 @@ return req('./index');})();
             ctx.fillStyle = '#0a224a';
             ctx.fillRect(0, 0, F4_W, 145);
 
-            ctx.fillStyle = '#3092ef';
-            ctx.font = 'bold 16px Inter, sans-serif';
-            ctx.fillText('MEDIA SUNAN MURIA — LAPORAN KEUANGAN RESMI (FORMAT KERTAS F4)', 50, 44);
 
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 30px Inter, sans-serif';
-            ctx.fillText(`Kas Media Sunan Muria — ${dataset.periodTitle}`, 50, 86, dataset.qrUrl ? F4_W - 240 : F4_W - 100);
+            ctx.fillText(`Kas Media Sunan Muria — ${dataset.periodTitle}`, 50, 70, dataset.qrUrl ? F4_W - 240 : F4_W - 100);
 
             ctx.fillStyle = '#9bcfff';
             ctx.font = '15px Inter, sans-serif';
-            ctx.fillText(`Bagian: ${dataset.partLabel}  •  Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 118, dataset.qrUrl ? F4_W - 240 : F4_W - 100);
+            ctx.fillText(`Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 108, dataset.qrUrl ? F4_W - 240 : F4_W - 100);
             if (dataset.qrUrl) msmDrawQr(ctx, dataset.qrUrl, F4_W - 180, 8, 130);
 
             // 4 Kartu Ringkasan Total Keseluruhan
@@ -7596,11 +7153,11 @@ return req('./index');})();
             ctx.fillStyle = '#d3ecff';
             ctx.fillRect(barX, barY, barW, 20);
             if (inPct > 0) {
-                ctx.fillStyle = '#0d478e';
+                ctx.fillStyle = '#0d5bb5';
                 ctx.fillRect(barX, barY, (inPct / 100) * barW, 20);
             }
             if (outPct > 0) {
-                ctx.fillStyle = '#e11d48';
+                ctx.fillStyle = '#dc2626';
                 ctx.fillRect(barX + (inPct / 100) * barW, barY, (outPct / 100) * barW, 20);
             }
 
@@ -7704,182 +7261,233 @@ return req('./index');})();
             showToast('Gambar JPG Laporan Kas (F4) berhasil diunduh!');
         }
 
-        function downloadReportAsExcel(dataset) {
-            const perAccRows = (dataset.perAccountDetails || []).map(acc => `
-                <tr>
-                    <td><b>${escapeHTML(acc.name)}</b> (${acc.type === 'bank' ? 'Bank' : 'Tunai'})</td>
-                    <td align="right">${acc.opening}</td>
-                    <td align="right">${acc.totalIn}</td>
-                    <td align="right">${acc.totalOut}</td>
-                    <td align="right"><b>${acc.closing}</b></td>
-                </tr>
-            `).join('');
+        // ==================== CETAK & UNDUH: format -> data -> font & QR ====================
+        let cetak = { format: '', inv: false };
+        const CETAK_NAMA = { jpg: 'Download JPG', excel: 'Download Excel', word: 'Download Word', print: 'Cetak Langsung' };
 
-            const rowsHtml = dataset.transactions.map((t, i) => {
-                const jenis = t.type === 'in' ? 'Pemasukan' : (t.type === 'out' ? 'Pengeluaran' : 'Pindah Kas');
-                const akun = t.type === 'transfer'
-                    ? `${getAccountName(t.fromAccountId)} -> ${getAccountName(t.toAccountId)}`
-                    : getAccountName(t.accountId);
-                return `
-                    <tr>
-                        <td>${i + 1}</td>
-                        <td>${escapeHTML(t.date)}</td>
-                        <td>${jenis}</td>
-                        <td>${escapeHTML(t.category || 'Umum')}</td>
-                        <td>${escapeHTML(t.description)}</td>
-                        <td>${escapeHTML(akun)}</td>
-                        <td align="right">${Number(t.amount) || 0}</td>
-                    </tr>
-                `;
-            }).join('');
-
-            const excelHtml = `
-                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
-                <head><meta charset="utf-8"></head>
-                <body>
-                    <h2>LAPORAN KAS MEDIA SUNAN MURIA</h2>
-                    <p><b>Periode:</b> ${escapeHTML(dataset.periodTitle)} | <b>Bagian:</b> ${escapeHTML(dataset.partLabel)}</p>
-                    <table border="1" cellpadding="6" cellspacing="0">
-                        <tr style="background:#0a224a;color:#ffffff;">
-                            <th>Kas Awal</th><th>Total Pemasukan</th><th>Total Pengeluaran</th><th>Kas Akhir</th>
-                        </tr>
-                        <tr>
-                            <td>${dataset.openingTotal}</td>
-                            <td>${dataset.totalIn}</td>
-                            <td>${dataset.totalOut}</td>
-                            <td>${dataset.closingTotal}</td>
-                        </tr>
-                    </table>
-                    <br>
-                    <h3>Rincian Saldo & Arus Kas per Akun</h3>
-                    <table border="1" cellpadding="6" cellspacing="0">
-                        <tr style="background:#0a244f;color:#ffffff;">
-                            <th>Nama Akun</th><th>Kas Awal Bulan</th><th>Pemasukan</th><th>Pengeluaran</th><th>Kas Akhir Bulan</th>
-                        </tr>
-                        ${perAccRows}
-                    </table>
-                    <br>
-                    <table border="1" cellpadding="6" cellspacing="0">
-                        <tr style="background:#0a244f;color:#ffffff;">
-                            <th>No</th><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Akun Kas</th><th>Nominal (Rp)</th>
-                        </tr>
-                        ${rowsHtml}
-                    </table>
-                </body>
-                </html>
-            `;
-
-            const blob = new Blob([excelHtml], { type: 'application/vnd.ms-excel' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Laporan_Kas_${dataset.periodTitle.replace(/\s+/g, '_')}.xls`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('File Excel (.xls) berhasil disimpan!');
+        function handleHeaderPrintButtonClick() {
+            cetak = { format: '', inv: activeAppModule === 'inventory' };
+            const el = (id) => document.getElementById(id);
+            el('cetak-judul').textContent = cetak.inv ? 'Cetak Inventaris' : 'Cetak Kas';
+            el('cetak-periode').hidden = cetak.inv;
+            el('cetak-divisi').hidden = !cetak.inv;
+            const kotak = (nama, nilai, teks, pilih) => `<label class="ct-cek"><input type="checkbox" name="${nama}" value="${escapeHTML(nilai)}" ${pilih ? 'checked' : ''}> ${escapeHTML(teks)}</label>`;
+            if (cetak.inv) {
+                el('cetak-divisi-list').innerHTML = invState.divisions.map(d => kotak('ct-div', d.id, d.name, true)).join('');
+            } else {
+                const [y, m] = appState.selectedPeriod.split('-');
+                el('cetak-tahun').innerHTML = getAllAvailableYears().map(t => `<option value="${t}">${t}</option>`).join('');
+                el('cetak-tahun').value = y;
+                el('cetak-bulan').innerHTML = Object.entries(MONTH_NAMES).sort().map(([k, n]) => kotak('ct-bulan', k, n, k === m)).join('');
+            }
+            msmQrFill('cetak');
+            syncJpgFontScaleControls(false);
+            cetakLangkah(1);
+            el('cetak-modal').classList.add('is-open');
         }
 
-        function printReportDirectly(dataset) {
+        function closeCetak() {
+            document.getElementById('cetak-modal').classList.remove('is-open');
+        }
+
+        function cetakLangkah(n) {
+            if (n === 3 && !cetakTerpilih().length) { showToast(cetak.inv ? 'Pilih minimal 1 divisi.' : 'Pilih minimal 1 bulan.'); return; }
+            [1, 2, 3].forEach(i => { document.getElementById('cetak-l' + i).hidden = i !== n; });
+        }
+
+        function cetakFormat(f) {
+            cetak.format = f;
+            document.getElementById('cetak-jalan').textContent = CETAK_NAMA[f];
+            cetakLangkah(2);
+        }
+
+        function cetakSemua(aktif) {
+            document.querySelectorAll(`input[name="${cetak.inv ? 'ct-div' : 'ct-bulan'}"]`).forEach(c => { c.checked = aktif; });
+        }
+
+        function cetakTerpilih() {
+            return [...document.querySelectorAll(`input[name="${cetak.inv ? 'ct-div' : 'ct-bulan'}"]:checked`)].map(c => c.value);
+        }
+
+        function cetakJalan() {
+            const pilih = cetakTerpilih();
+            const qrUrl = msmQrRead('cetak');
+            if (qrUrl === null) return;
+            let data, model;
+            if (cetak.inv) {
+                const semua = pilih.length === invState.divisions.length;
+                data = {
+                    items: (invState.items || []).filter(it => semua || pilih.includes(it.divisionId)),
+                    title: semua ? 'Semua Divisi' : pilih.map(getDivisionName).join(', '),
+                    qrUrl
+                };
+                model = modelInventaris(data);
+            } else {
+                data = buildMultiMonthReportDataset(document.getElementById('cetak-tahun').value, pilih);
+                data.qrUrl = qrUrl;
+                model = modelKas(data);
+            }
+            closeCetak();
+            if (cetak.format === 'jpg') (cetak.inv ? downloadInventoryAsF4Jpg : downloadReportAsF4Jpg)(data);
+            else if (cetak.format === 'excel') unduhExcel(model);
+            else if (cetak.format === 'word') unduhWord(model);
+            else cetakLangsung(model);
+        }
+
+        const tanggalCetak = () => 'Dicetak: ' + formatIndoDate(new Date().toISOString().slice(0, 10));
+        const namaBerkas = (s) => s.replace(/[^\w\-]+/g, '_').slice(0, 80);
+        const isiSel = (v, uang) => (uang && typeof v === 'number') ? formatRupiah(v) : String(v);
+
+        function modelKas(d) {
+            return {
+                judul: `Kas Media Sunan Muria — ${d.periodTitle}`, berkas: 'Laporan_Kas_' + namaBerkas(d.periodTitle), qrUrl: d.qrUrl,
+                ringkas: [['Kas Awal', d.openingTotal], ['Total Pemasukan', d.totalIn], ['Total Pengeluaran', d.totalOut], ['Kas Akhir', d.closingTotal]], ringkasUang: true,
+                tabel: [{
+                    judul: 'Rincian Saldo & Arus Kas per Akun', uang: [1, 2, 3, 4],
+                    kepala: ['Akun Kas', 'Kas Awal', 'Pemasukan', 'Pengeluaran', 'Kas Akhir'],
+                    baris: d.perAccountDetails.map(a => [a.name, a.opening, a.totalIn, a.totalOut, a.closing])
+                }, {
+                    judul: 'Daftar Transaksi', uang: [6],
+                    kepala: ['No', 'Tanggal', 'Jenis', 'Kategori', 'Keterangan', 'Akun Kas', 'Nominal'],
+                    baris: d.transactions.map((t, i) => [i + 1, formatIndoDate(t.date),
+                        t.type === 'in' ? 'Pemasukan' : (t.type === 'out' ? 'Pengeluaran' : 'Pindah Kas'),
+                        t.category || 'Umum', t.description || '',
+                        t.type === 'transfer' ? `${getAccountName(t.fromAccountId)} → ${getAccountName(t.toAccountId)}` : getAccountName(t.accountId),
+                        Number(t.amount) || 0])
+                }]
+            };
+        }
+
+        function modelInventaris(d) {
+            const jml = (arr) => arr.reduce((s, x) => s + (Number(x.qty) || 1), 0);
+            return {
+                judul: `Inventaris Media Sunan Muria — ${d.title}`, berkas: 'Laporan_Inventaris_' + namaBerkas(d.title), qrUrl: d.qrUrl,
+                ringkas: [['Total Unit', jml(d.items)], ...(invState.conditions || DEFAULT_CONDITIONS).map(c => [c.label, jml(d.items.filter(it => it.status === c.id))])],
+                tabel: [{
+                    judul: 'Daftar Barang', uang: [],
+                    kepala: ['No', 'Kode', 'Nama Unit', 'Divisi', 'Lokasi/Catatan', 'Penanggung Jawab', 'Jml', 'Kondisi'],
+                    baris: d.items.map((it, i) => [i + 1, it.code || '-', it.name, getDivisionName(it.divisionId), it.note || '-', it.pic || '-', Number(it.qty) || 1, getConditionObj(it.status).label])
+                }]
+            };
+        }
+
+        function cetakLangsung(m) {
+            const sel = (t, c) => `<${t} style="border:1px solid #9bbbe0;padding:5px 7px;text-align:left">${escapeHTML(c)}</${t}>`;
+            const tabel = (kepala, baris) => `<table style="width:100%;border-collapse:collapse;margin-bottom:18px"><thead><tr style="background:#d8efff">${kepala.map(k => sel('th', k)).join('')}</tr></thead><tbody>${baris.map(b => `<tr>${b.map(v => sel('td', v)).join('')}</tr>`).join('')}</tbody></table>`;
             const sheet = document.getElementById('dedicated-print-sheet');
-            const perAccHtml = (dataset.perAccountDetails || []).map(acc => `
-                <tr class="border-b border-slate-200">
-                    <td class="py-2 px-3 font-bold">${escapeHTML(acc.name)} <span class="text-xs font-normal text-slate-500">(${acc.type === 'bank' ? 'Bank' : 'Tunai'})</span></td>
-                    <td class="py-2 px-3 text-right font-mono-num">${formatRupiah(acc.opening)}</td>
-                    <td class="py-2 px-3 text-right font-mono-num text-emerald-700 font-bold">+${formatRupiah(acc.totalIn)}</td>
-                    <td class="py-2 px-3 text-right font-mono-num text-rose-700 font-bold">-${formatRupiah(acc.totalOut)}</td>
-                    <td class="py-2 px-3 text-right font-mono-num text-blue-800 font-extrabold">${formatRupiah(acc.closing)}</td>
-                </tr>
-            `).join('');
-
-            const txRows = dataset.transactions.map((t, i) => {
-                const jenis = t.type === 'in' ? 'Pemasukan' : (t.type === 'out' ? 'Pengeluaran' : 'Pindah Kas');
-                const akun = t.type === 'transfer'
-                    ? `${getAccountName(t.fromAccountId)} → ${getAccountName(t.toAccountId)}`
-                    : getAccountName(t.accountId);
-                const nom = t.type === 'in' ? `+${formatRupiah(t.amount)}` : (t.type === 'out' ? `-${formatRupiah(t.amount)}` : formatRupiah(t.amount));
-                return `
-                    <tr class="border-b border-slate-200 text-xs">
-                        <td class="py-2 px-2.5 font-mono-num">${i + 1}</td>
-                        <td class="py-2 px-2.5 font-mono-num whitespace-nowrap">${formatIndoDate(t.date)}</td>
-                        <td class="py-2 px-2.5 font-bold">${jenis}</td>
-                        <td class="py-2 px-2.5">${escapeHTML(t.description)} <span class="text-slate-500">(${escapeHTML(t.category || 'Umum')})</span></td>
-                        <td class="py-2 px-2.5">${escapeHTML(akun)}</td>
-                        <td class="py-2 px-2.5 text-right font-mono-num font-bold whitespace-nowrap">${nom}</td>
-                    </tr>
-                `;
-            }).join('');
-
-            sheet.innerHTML = `
-                <div class="space-y-4">
-                    <div class="border-b-2 border-emerald-900 pb-3 flex items-center justify-between">
-                        <div>
-                            <h1 class="text-xl font-extrabold text-emerald-950">LAPORAN KAS MEDIA SUNAN MURIA</h1>
-                            <p class="text-xs text-slate-600">Periode: <strong>${escapeHTML(dataset.periodTitle)}</strong> &bull; Bagian: <strong>${escapeHTML(dataset.partLabel)}</strong></p>
-                        </div>
-                        <div class="text-right">${dataset.qrUrl ? msmQrSvg(dataset.qrUrl) : ''}<span class="block text-xs font-mono-num text-slate-500">Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}</span></div>
-                    </div>
-
-                    <div class="grid grid-cols-4 gap-3 text-xs">
-                        <div class="p-3 border border-slate-300 rounded-xl">
-                            <span class="text-slate-500 block">Kas Awal</span>
-                            <strong class="text-sm font-mono-num">${formatRupiah(dataset.openingTotal)}</strong>
-                        </div>
-                        <div class="p-3 border border-emerald-300 bg-emerald-50 rounded-xl">
-                            <span class="text-emerald-700 block">Total Pemasukan</span>
-                            <strong class="text-sm font-mono-num text-emerald-800">+${formatRupiah(dataset.totalIn)}</strong>
-                        </div>
-                        <div class="p-3 border border-rose-300 bg-rose-50 rounded-xl">
-                            <span class="text-rose-700 block">Total Pengeluaran</span>
-                            <strong class="text-sm font-mono-num text-rose-800">-${formatRupiah(dataset.totalOut)}</strong>
-                        </div>
-                        <div class="p-3 border border-blue-300 bg-blue-50 rounded-xl">
-                            <span class="text-blue-700 block">Kas Akhir</span>
-                            <strong class="text-sm font-mono-num text-blue-900">${formatRupiah(dataset.closingTotal)}</strong>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 class="text-xs font-extrabold uppercase text-slate-700 mb-1.5">Rincian Saldo & Arus Kas per Akun</h3>
-                        <table class="w-full text-left border-collapse border border-slate-300 text-xs">
-                            <thead>
-                                <tr class="bg-slate-800 text-white">
-                                    <th class="py-2 px-3">Akun Kas</th>
-                                    <th class="py-2 px-3 text-right">Kas Awal Bulan</th>
-                                    <th class="py-2 px-3 text-right">Pemasukan</th>
-                                    <th class="py-2 px-3 text-right">Pengeluaran</th>
-                                    <th class="py-2 px-3 text-right">Kas Akhir Bulan</th>
-                                </tr>
-                            </thead>
-                            <tbody>${perAccHtml}</tbody>
-                        </table>
-                    </div>
-
-                    ${dataset.renderPart !== 'diagram' ? `
-                        <table class="w-full text-left border-collapse border border-slate-300">
-                            <thead>
-                                <tr class="bg-emerald-900 text-white text-xs">
-                                    <th class="py-2 px-2.5">No</th>
-                                    <th class="py-2 px-2.5">Tanggal</th>
-                                    <th class="py-2 px-2.5">Jenis</th>
-                                    <th class="py-2 px-2.5">Keterangan</th>
-                                    <th class="py-2 px-2.5">Akun Kas</th>
-                                    <th class="py-2 px-2.5 text-right">Nominal</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${txRows || `<tr><td colspan="6" class="p-4 text-center text-xs text-slate-500">Tidak ada transaksi pada periode ini.</td></tr>`}
-                            </tbody>
-                        </table>
-                    ` : ''}
+            sheet.innerHTML = `<div style="zoom:${jpgFontScalePercent / 100};font-size:12px;color:#0a1f44">
+                <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:16px">
+                    <div><h1 style="font-size:20px;font-weight:800">${escapeHTML(m.judul)}</h1><p>${tanggalCetak()}</p></div>
+                    ${m.qrUrl ? msmQrSvg(m.qrUrl) : ''}
                 </div>
-            `;
-
-            setTimeout(() => {
-                window.print();
-            }, 120);
+                ${tabel(m.ringkas.map(r => r[0]), [m.ringkas.map(r => isiSel(r[1], m.ringkasUang))])}
+                ${m.tabel.map(t => `<h3 style="font-weight:800;margin-bottom:6px">${escapeHTML(t.judul)}</h3>` + tabel(t.kepala, t.baris.map(b => b.map((v, i) => isiSel(v, t.uang.includes(i)))))).join('')}
+            </div>`;
+            setTimeout(() => window.print(), 250);
         }
+
+        // ---------- Berkas .xlsx / .docx (ZIP tanpa kompresi, tanpa pustaka tambahan) ----------
+        function buatZip(berkas) {
+            const enc = new TextEncoder(), crcT = [...Array(256)].map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+            const angka = (...p) => { const out = []; p.forEach(([v, n]) => { for (let i = 0; i < n; i++) out.push((v >>> (8 * i)) & 255); }); return new Uint8Array(out); };
+            const isi = [], dir = []; let pos = 0;
+            Object.entries(berkas).forEach(([nama, data]) => {
+                const n = enc.encode(nama), d = typeof data === 'string' ? enc.encode(data) : data;
+                let c = -1; for (const b of d) c = crcT[(c ^ b) & 255] ^ (c >>> 8); c = (c ^ -1) >>> 0;
+                const info = [[20, 2], [0x0800, 2], [0, 2], [0, 2], [33, 2], [c, 4], [d.length, 4], [d.length, 4], [n.length, 2], [0, 2]];
+                const lokal = angka([0x04034b50, 4], ...info);
+                isi.push(lokal, n, d);
+                dir.push(angka([0x02014b50, 4], [20, 2], ...info, [0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]), n);
+                pos += lokal.length + n.length + d.length;
+            });
+            const besar = dir.reduce((s, x) => s + x.length, 0), jumlah = dir.length / 2;
+            return [...isi, ...dir, angka([0x06054b50, 4], [0, 4], [jumlah, 2], [jumlah, 2], [besar, 4], [pos, 4], [0, 2])];
+        }
+
+        function simpanBerkas(bagian, nama, tipe) {
+            const url = URL.createObjectURL(new Blob(bagian, { type: tipe }));
+            const a = document.createElement('a');
+            a.href = url; a.download = nama;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(nama + ' diunduh.');
+        }
+
+        const xml = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const XML_HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+        const NS_R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+        const relasi = (daftar) => `${XML_HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${daftar.map(([id, tipe, tuju]) => `<Relationship Id="${id}" Type="${NS_R}/${tipe}" Target="${tuju}"/>`).join('')}</Relationships>`;
+        const jenisIsi = (daftar) => `${XML_HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>${daftar.map(([p, t]) => `<Override PartName="${p}" ContentType="application/vnd.openxmlformats-${t}+xml"/>`).join('')}</Types>`;
+
+        function qrPng(teks) {
+            const c = document.createElement('canvas'); c.width = c.height = 300;
+            msmDrawQr(c.getContext('2d'), teks, 0, 0, 300);
+            return Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]), x => x.charCodeAt(0));
+        }
+        const gambar = (rid) => `<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="QR"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1100000" cy="1100000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>`;
+
+        function unduhWord(m) {
+            const ukuran = Math.round(18 * jpgFontScalePercent / 100); // setengah poin
+            const p = (teks, tebal, besar) => `<w:p><w:pPr><w:spacing w:after="80"/></w:pPr><w:r><w:rPr>${tebal ? '<w:b/>' : ''}<w:sz w:val="${besar || ukuran}"/></w:rPr><w:t xml:space="preserve">${xml(teks)}</w:t></w:r></w:p>`;
+            const tabel = (kepala, baris) => {
+                const garis = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="4" w:color="9BBBE0"/>`).join('');
+                const tr = (b, kep) => `<w:tr>${kep ? '<w:trPr><w:tblHeader/></w:trPr>' : ''}${b.map(v => `<w:tc><w:tcPr>${kep ? '<w:shd w:val="clear" w:fill="D8EFFF"/>' : ''}</w:tcPr>${p(v, kep)}</w:tc>`).join('')}</w:tr>`;
+                return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${garis}</w:tblBorders></w:tblPr><w:tblGrid>${kepala.map(() => '<w:gridCol/>').join('')}</w:tblGrid>${tr(kepala, true)}${baris.map(b => tr(b)).join('')}</w:tbl>${p('')}`;
+            };
+            const qr = m.qrUrl ? `<w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:drawing><wp:inline><wp:extent cx="1100000" cy="1100000"/><wp:docPr id="1" name="QR"/>${gambar('rId1')}</wp:inline></w:drawing></w:r></w:p>` : '';
+            const badan = qr + p(m.judul, true, ukuran + 14) + p(tanggalCetak())
+                + tabel(m.ringkas.map(r => r[0]), [m.ringkas.map(r => isiSel(r[1], m.ringkasUang))])
+                + m.tabel.map(t => p(t.judul, true, ukuran + 4) + tabel(t.kepala, t.baris.map(b => b.map((v, i) => isiSel(v, t.uang.includes(i)))))).join('');
+            const berkas = {
+                '[Content_Types].xml': jenisIsi([['/word/document.xml', 'officedocument.wordprocessingml.document.main']]),
+                '_rels/.rels': relasi([['rId1', 'officeDocument', 'word/document.xml']]),
+                'word/document.xml': `${XML_HEAD}<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="${NS_R}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${badan}<w:sectPr><w:pgSz w:w="12189" w:h="18709"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`
+            };
+            if (m.qrUrl) {
+                berkas['word/_rels/document.xml.rels'] = relasi([['rId1', 'image', 'media/qr.png']]);
+                berkas['word/media/qr.png'] = qrPng(m.qrUrl);
+            }
+            simpanBerkas(buatZip(berkas), m.berkas + '.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+        }
+
+        function unduhExcel(m) {
+            const uk = Math.round(11 * jpgFontScalePercent / 100);
+            const baris = []; // gaya: 0 biasa, 1 judul, 2 kepala, 3 rupiah, 4 bergaris
+            const tambah = (nilai, gaya) => baris.push(nilai.map((v, i) => [v, typeof gaya === 'function' ? gaya(v, i) : gaya]));
+            tambah([m.judul], 1); tambah([tanggalCetak()], 0); tambah([], 0);
+            tambah(m.ringkas.map(r => r[0]), 2);
+            tambah(m.ringkas.map(r => r[1]), m.ringkasUang ? 3 : 4);
+            m.tabel.forEach(t => {
+                tambah([], 0); tambah([t.judul], 1); tambah(t.kepala, 2);
+                t.baris.forEach(b => tambah(b, (v, i) => t.uang.includes(i) ? 3 : 4));
+            });
+            const kolom = Math.max(...baris.map(b => b.length));
+            const huruf = (i) => String.fromCharCode(65 + i);
+            const sel = baris.map((b, r) => `<row r="${r + 1}">${b.map(([v, g], c) => typeof v === 'number'
+                ? `<c r="${huruf(c)}${r + 1}" s="${g}"><v>${v}</v></c>`
+                : `<c r="${huruf(c)}${r + 1}" s="${g}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`).join('')}</row>`).join('');
+            const lebar = Math.round(20 * Math.max(1, jpgFontScalePercent / 100));
+            const font = (besar, tebal) => `<font>${tebal ? '<b/>' : ''}<sz val="${besar}"/><name val="Calibri"/></font>`;
+            const xf = (f, fill, border, num) => `<xf numFmtId="${num}" fontId="${f}" fillId="${fill}" borderId="${border}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyNumberFormat="1"/>`;
+            const sisi = ['left', 'right', 'top', 'bottom'].map(s => `<${s} style="thin"><color rgb="FF9BBBE0"/></${s}>`).join('');
+            const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+            const berkas = {
+                '[Content_Types].xml': jenisIsi([['/xl/workbook.xml', 'officedocument.spreadsheetml.sheet.main'], ['/xl/worksheets/sheet1.xml', 'officedocument.spreadsheetml.worksheet'], ['/xl/styles.xml', 'officedocument.spreadsheetml.styles'], ...(m.qrUrl ? [['/xl/drawings/drawing1.xml', 'officedocument.drawing']] : [])]),
+                '_rels/.rels': relasi([['rId1', 'officeDocument', 'xl/workbook.xml']]),
+                'xl/workbook.xml': `${XML_HEAD}<workbook xmlns="${NS}" xmlns:r="${NS_R}"><sheets><sheet name="Laporan" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+                'xl/_rels/workbook.xml.rels': relasi([['rId1', 'worksheet', 'worksheets/sheet1.xml'], ['rId2', 'styles', 'styles.xml']]),
+                'xl/styles.xml': `${XML_HEAD}<styleSheet xmlns="${NS}"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;Rp &quot;#,##0"/></numFmts><fonts count="3">${font(uk)}${font(uk + 3, true)}${font(uk, true)}</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD8EFFF"/></patternFill></fill></fills><borders count="2"><border/><border>${sisi}</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5">${xf(0, 0, 0, 0)}${xf(1, 0, 0, 0)}${xf(2, 2, 1, 0)}${xf(0, 0, 1, 164)}${xf(0, 0, 1, 0)}</cellXfs></styleSheet>`,
+                'xl/worksheets/sheet1.xml': `${XML_HEAD}<worksheet xmlns="${NS}" xmlns:r="${NS_R}"><cols><col min="1" max="${kolom}" width="${lebar}" customWidth="1"/></cols><sheetData>${sel}</sheetData><pageSetup paperSize="9" orientation="landscape"/>${m.qrUrl ? '<drawing r:id="rId1"/>' : ''}</worksheet>`
+            };
+            if (m.qrUrl) {
+                berkas['xl/worksheets/_rels/sheet1.xml.rels'] = relasi([['rId1', 'drawing', '../drawings/drawing1.xml']]);
+                berkas['xl/drawings/drawing1.xml'] = `${XML_HEAD}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:r="${NS_R}" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:oneCellAnchor><xdr:from><xdr:col>${kolom}</xdr:col><xdr:colOff>100000</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="1100000" cy="1100000"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="1" name="QR"/><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`;
+                berkas['xl/drawings/_rels/drawing1.xml.rels'] = relasi([['rId1', 'image', '../media/qr.png']]);
+                berkas['xl/media/qr.png'] = qrPng(m.qrUrl);
+            }
+            simpanBerkas(buatZip(berkas), m.berkas + '.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        }
+
 
         // ==================== 20. APLIKASI KEDUA: PENCATATAN INVENTARIS ====================
         function getDivisionName(divId) {
@@ -8099,7 +7707,7 @@ return req('./index');})();
             const svgEl = document.getElementById('inv-donut-svg');
             const legendEl = document.getElementById('inv-donut-legend-list');
             document.getElementById('inv-donut-center-value').textContent = `${totalQty} Unit`;
-            const PLACE_COLORS = ['#0e5fbb', '#0d478e', '#116ace', '#3697f1', '#e11d48', '#0d4a94', '#3999f2', '#1a7ee8', '#0d52a3', '#1476e2', '#0d57ad', '#2e91ef', '#0d52a3', '#0f61bf'];
+            const PLACE_COLORS = DIVISION_COLORS;
 
             let segments = [];
             if (invDonutMode === 'division') {
@@ -8128,13 +7736,12 @@ return req('./index');})();
             } else {
                 document.getElementById('inv-donut-center-label').textContent = 'Per Kondisi';
                 const conditions = invState.conditions || DEFAULT_CONDITIONS;
-                segments = conditions.map(c => {
-                    const tObj = getConditionThemeObj(c.theme);
+                segments = conditions.map((c, idx) => {
                     return {
                         id: c.id,
                         label: c.label,
                         value: statusCounts[c.id] || 0,
-                        color: tObj.hex
+                        color: DIVISION_COLORS[idx % DIVISION_COLORS.length]
                     };
                 });
             }
@@ -8591,57 +8198,10 @@ return req('./index');})();
         }
 
         // ==================== 21. CETAK & DOWNLOAD JPG INVENTARIS RASIO KERTAS F4 ====================
-        function openInvExportModal() {
-            const items = invState.items || [];
-            document.getElementById('inv-export-division-rows').innerHTML = invState.divisions.map(d => {
-                const units = items.filter(it => it.divisionId === d.id).reduce((s, x) => s + (Number(x.qty) || 1), 0);
-                return `<tr class="border-t border-slate-200">
-                    <td class="py-2 px-3"><input type="checkbox" class="inv-export-chk" value="${d.id}" id="invx-${d.id}" checked onchange="invExportSyncAll()"></td>
-                    <td class="py-2 px-2 font-bold"><label for="invx-${d.id}" class="block">${escapeHTML(d.name)}</label></td>
-                    <td class="py-2 px-3 text-right font-mono-num">${units}</td>
-                </tr>`;
-            }).join('');
-            invExportSyncAll();
-            msmQrFill('inv-export');
-            document.getElementById('inv-export-modal').classList.add('is-open');
-        }
-
-        function invExportToggleAll(on) {
-            document.querySelectorAll('.inv-export-chk').forEach(c => { c.checked = on; });
-        }
-
-        function invExportSyncAll() {
-            const all = Array.from(document.querySelectorAll('.inv-export-chk'));
-            const n = all.filter(c => c.checked).length;
-            const head = document.getElementById('inv-export-all');
-            head.checked = n === all.length;
-            head.indeterminate = n > 0 && n < all.length;
-        }
-
-        function invExportSelection() {
-            const all = Array.from(document.querySelectorAll('.inv-export-chk'));
-            const ids = all.filter(c => c.checked).map(c => c.value);
-            if (!ids.length) { showToast('Pilih minimal 1 divisi.'); return null; }
-            const qrUrl = msmQrRead('inv-export');
-            if (qrUrl === null) return null;
-            const isAll = ids.length === all.length;
-            const items = (invState.items || []).filter(it => isAll || ids.includes(it.divisionId));
-            const title = isAll ? 'Semua Divisi' : ids.map(getDivisionName).join(', ');
-            return { items, title, qrUrl };
-        }
-
-        function closeInvExportModal() {
-            document.getElementById('inv-export-modal').classList.remove('is-open');
-        }
-
-        function downloadInventoryAsF4Jpg() {
-            const selection = invExportSelection();
-            if (!selection) return;
+        function downloadInventoryAsF4Jpg(selection) {
             const { items: filteredItems, title: divTitle, qrUrl } = selection;
             const totalUnits = filteredItems.reduce((s, x) => s + (Number(x.qty) || 1), 0);
             const conditions = invState.conditions || DEFAULT_CONDITIONS;
-
-            closeInvExportModal();
 
             const F4_W = 1240;
             const F4_H = 1903;
@@ -8658,17 +8218,14 @@ return req('./index');})();
             ctx.fillStyle = '#091b3b';
             ctx.fillRect(0, 0, F4_W, 150);
 
-            ctx.fillStyle = '#3d9cf3';
-            ctx.font = 'bold 16px Inter, sans-serif';
-            ctx.fillText('MEDIA SUNAN MURIA — LAPORAN ASET & INVENTARIS RESMI (FORMAT KERTAS F4)', 50, 46);
 
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 30px Inter, sans-serif';
-            ctx.fillText(`Inventaris Media Sunan Muria — ${divTitle}`, 50, 88, qrUrl ? F4_W - 240 : F4_W - 100);
+            ctx.fillText(`Inventaris Media Sunan Muria — ${divTitle}`, 50, 72, qrUrl ? F4_W - 240 : F4_W - 100);
 
             ctx.fillStyle = '#add8ff';
             ctx.font = '15px Inter, sans-serif';
-            ctx.fillText(`Total Aset: ${totalUnits} Unit (${filteredItems.length} Jenis Alat)  •  Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 120, qrUrl ? F4_W - 240 : F4_W - 100);
+            ctx.fillText(`Total Aset: ${totalUnits} Unit (${filteredItems.length} Jenis Alat)  •  Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 110, qrUrl ? F4_W - 240 : F4_W - 100);
             if (qrUrl) msmDrawQr(ctx, qrUrl, F4_W - 180, 10, 130);
 
             // Kartu Ringkasan Kondisi
@@ -8799,70 +8356,6 @@ return req('./index');})();
             a.click();
             document.body.removeChild(a);
             showToast('Gambar JPG Laporan Inventaris (F4) berhasil diunduh!');
-        }
-
-        function printInventoryDirectly() {
-            const selection = invExportSelection();
-            if (!selection) return;
-            const { items: filteredItems, title: divTitle, qrUrl } = selection;
-            const totalUnits = filteredItems.reduce((s, x) => s + (Number(x.qty) || 1), 0);
-
-            closeInvExportModal();
-
-            const sheet = document.getElementById('dedicated-print-sheet');
-            const rowsHtml = filteredItems.map((it, i) => {
-                const cObj = getConditionObj(it.status);
-                return `
-                    <tr class="border-b border-slate-200 text-xs">
-                        <td class="py-2 px-2.5 font-mono-num">${i + 1}</td>
-                        <td class="py-2 px-2.5 font-mono-num font-bold">${escapeHTML(it.code || '-')}</td>
-                        <td class="py-2 px-2.5 font-bold">${escapeHTML(it.name)}</td>
-                        <td class="py-2 px-2.5">${escapeHTML(getDivisionName(it.divisionId))}</td>
-                        <td class="py-2 px-2.5">${escapeHTML(it.note || '-')}</td>
-                        <td class="py-2 px-2.5">${escapeHTML(it.pic || '-')}</td>
-                        <td class="py-2 px-2.5 text-center font-mono-num font-bold">${Number(it.qty) || 1}</td>
-                        <td class="py-2 px-2.5 font-bold">${escapeHTML(cObj.label)}</td>
-                    </tr>
-                `;
-            }).join('');
-
-            sheet.innerHTML = `
-                <div class="space-y-4">
-                    <div class="border-b-2 border-slate-900 pb-3 flex items-center justify-between">
-                        <div>
-                            <h1 class="text-xl font-extrabold text-slate-950">LAPORAN INVENTARIS MEDIA SUNAN MURIA</h1>
-                            <p class="text-xs text-slate-600">Cakupan: <strong>${escapeHTML(divTitle)}</strong> &bull; Total Aset: <strong>${totalUnits} Unit (${filteredItems.length} Jenis Alat)</strong></p>
-                        </div>
-                        <div class="text-right">${qrUrl ? msmQrSvg(qrUrl) : ''}<span class="block text-xs font-mono-num text-slate-500">Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}</span></div>
-                    </div>
-
-                    <div class="grid grid-cols-4 gap-2 text-xs">
-                        ${(invState.conditions || DEFAULT_CONDITIONS).map(c => `<div class="p-2 border border-slate-300 rounded-lg"><span class="block text-slate-500">${escapeHTML(c.label)}</span><strong class="font-mono-num text-sm">${filteredItems.filter(it => it.status === c.id).reduce((s, x) => s + (Number(x.qty) || 1), 0)} Unit</strong></div>`).join('')}
-                    </div>
-
-                    <table class="w-full text-left border-collapse border border-slate-300">
-                        <thead>
-                            <tr class="bg-slate-900 text-white text-xs">
-                                <th class="py-2 px-2.5">No</th>
-                                <th class="py-2 px-2.5">Kode</th>
-                                <th class="py-2 px-2.5">Nama Alat / Barang</th>
-                                <th class="py-2 px-2.5">Divisi</th>
-                                <th class="py-2 px-2.5">Tempat Barang</th>
-                                <th class="py-2 px-2.5">Penanggung Jawab</th>
-                                <th class="py-2 px-2.5 text-center">Jml</th>
-                                <th class="py-2 px-2.5">Kondisi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${rowsHtml || `<tr><td colspan="8" class="p-4 text-center text-xs text-slate-500">Belum ada unit inventaris pada divisi ini.</td></tr>`}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-
-            setTimeout(() => {
-                window.print();
-            }, 120);
         }
 
 
@@ -10176,19 +9669,11 @@ return req('./index');})();
             const dmIcon = document.getElementById('dark-mode-btn-icon');
             const dmLabel = document.getElementById('dark-mode-btn-label');
             if (dmIcon && dmLabel) {
-                dmIcon.textContent = uiPrefs.darkMode ? '☀️' : '🌙';
+                dmIcon.innerHTML = uiPrefs.darkMode ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.5 1.5M6.500 17.500L5 19"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
                 dmLabel.textContent = uiPrefs.darkMode ? 'Mode Terang' : 'Mode Gelap';
             }
 
-            const slider = document.getElementById('card-opacity-slider');
-            const valLbl = document.getElementById('card-opacity-value-label');
-            if (slider) {
-                slider.value = sharedOpacity;
-                slider.disabled = !isEditMode;
-            }
-            if (valLbl) valLbl.textContent = `${sharedOpacity}%`;
 
-            if (typeof window.lgApplyBg === 'function') window.lgApplyBg();
             updateMobileNotifButtonUI();
         }
 
@@ -10200,40 +9685,11 @@ return req('./index');})();
         }
 
         // Transparansi kartu = pengaturan BERSAMA (tersimpan di appState -> Firebase), bukan per perangkat
-        function getSharedCardOpacity() {
-            return 100; // transparansi kartu dihapus
-            const raw = appState && appState.sharedUiSettings ? Number(appState.sharedUiSettings.cardOpacity) : 100;
-            if (isNaN(raw)) return 100;
-            return Math.max(25, Math.min(100, Math.round(raw)));
-        }
+        function getSharedCardOpacity() { return 100; }
 
         // Saat slider digeser: hanya pratinjau lokal (belum disimpan)
-        function handleCardOpacityChange(val) {
-            if (!isEditMode) {
-                applyUiPrefs(); // kembalikan ke nilai bersama
-                return;
-            }
-            const v = Math.max(25, Math.min(100, Number(val) || 100));
-            document.documentElement.style.setProperty('--card-alpha', String(v / 100));
-            const valLbl = document.getElementById('card-opacity-value-label');
-            if (valLbl) valLbl.textContent = `${v}%`;
-        }
 
         // Saat slider dilepas: simpan ke state bersama + kirim ke cloud supaya semua perangkat ikut berubah
-        function commitCardOpacityChange(val) {
-            if (!requireEditMode()) {
-                applyUiPrefs();
-                return;
-            }
-            const v = Math.max(25, Math.min(100, Number(val) || 100));
-            if (!appState.sharedUiSettings || typeof appState.sharedUiSettings !== 'object') {
-                appState.sharedUiSettings = { cardOpacity: 100, bgStyle: 'liquid' };
-            }
-            appState.sharedUiSettings.cardOpacity = v;
-            savePersistedData(false, `Mengubah transparansi kartu menjadi ${v}% (berlaku untuk semua perangkat)`);
-            applyUiPrefs();
-            showToast(`Transparansi kartu ${v}% disimpan untuk semua perangkat`);
-        }
 
         function updateMobileNotifButtonUI() {
             const btn = document.getElementById('btn-enable-mobile-notif');
@@ -10603,13 +10059,11 @@ return req('./index');})();
             window.closeSettingsModal();
             setTimeout(() => { if (typeof openDivisionManagerModal === 'function') openDivisionManagerModal(); }, 200);
         };
-        window.lgApplyBg = function () {};
 
         // Keadaan awal
         const lg0 = $('header-logo-container'), lg1 = $('lg-drawer-logo');
         if (lg0 && lg1) lg1.innerHTML = lg0.innerHTML;
         lgSyncDrawer();
-        window.lgApplyBg();
     })();
     </script>
 <footer id="kaki">&copy; 2026 Media Sunan Muria</footer>
@@ -10641,7 +10095,6 @@ if('IntersectionObserver' in window){
 }
 })();
 </script>
-<script>window.msmStyleSet=function(){};</script>
 <style id="peran-css">
 /* warna identitas per peran (mode Lite) */
 html.formal[data-role="editor"]{--n:#0a244d;--g:#126ed5;--t1:#0a244d;--t2:#0d3d7a;--t-rgb:13,74,58}
@@ -10658,7 +10111,7 @@ html{--rc:#0d4385}html[data-role="admin"]{--rc:#0a224b}html[data-role="editor"]{
 body{padding-bottom:0!important}
 /* menu samping & sandi */
 body.lg-drawer-open #reminder-popup-stack{display:none!important}
-.menu-app{display:flex;flex-direction:column;gap:6px}.menu-app button{text-align:left;padding:13px 14px;font-weight:800;font-size:14px}
+.menu-app{display:flex;flex-direction:column;gap:8px}
 [data-app-menu].is-on{outline:2px solid #126ed5;outline-offset:-2px}
 #sd-gate{position:fixed;inset:0;z-index:29000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(9,27,59,.75)}
 #sd-gate[hidden]{display:none}#sd-form{background:#fff;color:#0a1e43;border-radius:10px;padding:22px 12px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px}
@@ -10688,8 +10141,8 @@ body.lg-drawer-open #reminder-popup-stack{display:none!important}
 .cari{width:calc(100% - 24px);margin:0 12px;border:1px solid #57acf8;border-radius:6px;padding:9px 11px;font-size:14px;background:#fff;color:#0a1e43}
 .kosong{padding:24px 16px;text-align:center;color:#1373dc;font-size:13px}
 /* pengaturan */
-.mode-sw{padding:12px}.mode-sw>span{display:block;font-weight:800;font-size:13px;margin-bottom:8px}
-.mode-sw .seg{border-radius:8px;padding:4px}
+
+
 .akun{padding:12px;display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .akun .mini{min-height:42px;font-size:13px}.akun .keluar{border-color:#b91c1c;color:#b91c1c}
 .ak-me{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:12px;overflow-wrap:anywhere}
@@ -10698,7 +10151,7 @@ body.dark-mode .seg{background:#081937}body.dark-mode .seg button{color:#add8ff}
 body.dark-mode :is(.row .info span,.pg-head p){color:#76bdfc}
 #reminder-popup-stack{top:76px!important;max-height:50vh;overflow-y:auto}
 @media(min-width:1024px){#reminder-popup-stack{top:126px!important}}
-html.mode-pro #trend-chart-section :is(h2,h3,h4,p){color:var(--clay-ink)!important}
+
 
 </style>
 <style id="glacier">
@@ -10743,7 +10196,6 @@ function terapkan(){
  H.classList.toggle('mode-lite',lite);H.classList.toggle('mode-pro',!lite);H.classList.toggle('formal',lite);
  H.style.fontSize=p.font==='s'?'14.5px':p.font==='l'?'17.5px':'';
  ls('msm_view_mode',p.mode);
- window.msmStyleSet('msm_style',p.style);window.msmStyleSet('msm_palette',p.palette);
  uiPrefs.darkMode=!!p.dark;applyUiPrefs();msmApplyTheme();
  screenLayoutState.mode=p.layout;screenLayoutState.halfSide=p.side;applyScreenLayout();
  document.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===p.mode));});
@@ -10994,6 +10446,9 @@ document.addEventListener('keydown',function(e){
  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
  var root=lingkup();if(pilih&&(!pilih.isConnected||!root.contains(pilih)||!pilih.getClientRects().length))lepas();
  var el=document.activeElement, menu=root.id==='settings-modal';
+ if(e.key==='Backspace'&&root===document.body&&!(el&&el.matches('input,textarea,select,[contenteditable]'))){
+  var x1=document.querySelector('#reminder-popup-stack [onclick^="dismissReminderPopup"]');
+  if(x1){e.preventDefault();if(!e.repeat){lepas();x1.click();}}return;}
  if(e.key==='Escape'){lepas();if(el&&el.blur)el.blur();if(menu)closeSettingsModal();
   else if(root!==document.body){var tutup=root.querySelector('[onclick^="close"]:not(.modal-overlay)');if(tutup)tutup.click();}
   return;}
@@ -11045,18 +10500,16 @@ w.addEventListener('animationend',function(e){if(e.target===w)w.classList.remove
 <style id="seragam">
 html body #settings-modal #settings-drawer #akun-box{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 /* semua kotak menu pengaturan setinggi 56px */
-html body #settings-modal #settings-drawer :is(.menu-app button,.lg-acc-head,#akun-box .mini){box-sizing:border-box;width:100%;height:56px!important;min-height:56px!important;margin:0;font-size:14px!important;font-weight:800;line-height:1.25}
-html body #settings-modal #settings-drawer .menu-app button{display:flex;align-items:center;padding:0 14px}
+html body #settings-modal #settings-drawer :is(.lg-acc-head,.lg-link-card,#akun-box .mini){box-sizing:border-box;width:100%;height:56px!important;min-height:56px!important;margin:0;font-size:14px!important;font-weight:800;line-height:1.25}
 html body #settings-modal #settings-drawer .lg-acc-head{padding-top:0;padding-bottom:0}
 html body #settings-modal #settings-drawer .lg-card-title{font-size:14px!important}
-html body #settings-modal #settings-drawer .menu-app{gap:8px}
 </style>
 <style id="lite-timbul">
 /* mode Lite: bayangan tipis agar tidak datar (tanpa animasi, tetap ringan) */
 html.mode-lite body{background:#eef4fb!important}
-html.mode-lite body #app-main-wrapper :is(.hdr-card,.app-card-surface,.lg-glass-card,#trend-chart-section){border-radius:12px!important;box-shadow:0 1px 2px rgba(10,31,68,.12),0 6px 16px rgba(10,31,68,.10)!important}
+html.mode-lite body #app-main-wrapper :is(.hdr-card,.app-card-surface,.lg-glass-card){border-radius:12px!important;box-shadow:0 1px 2px rgba(10,31,68,.12),0 6px 16px rgba(10,31,68,.10)!important}
 html.mode-lite body #main-app-header .hdr-card{background:linear-gradient(180deg,#fff,#dcefff)!important}
-html.mode-lite body #settings-modal #settings-drawer :is(.menu-app button,.lg-acc,#akun-box .mini,.lg-glass-card:not(#akun-box)){border-radius:12px!important;box-shadow:0 1px 2px rgba(10,31,68,.14),0 4px 10px rgba(10,31,68,.10)!important}
+html.mode-lite body #settings-modal #settings-drawer :is(.lg-acc,#akun-box .mini,.lg-glass-card:not(#akun-box)){border-radius:12px!important;box-shadow:0 1px 2px rgba(10,31,68,.14),0 4px 10px rgba(10,31,68,.10)!important}
 html.mode-lite body :is(.hdr-cta,.hdr-btn,#main-add-tx-btn,.geser-btn){border-radius:12px!important;box-shadow:0 3px 8px rgba(10,31,68,.22)!important}
 html.mode-lite body #kop{box-shadow:0 3px 10px rgba(10,31,68,.25)!important}
 </style>
