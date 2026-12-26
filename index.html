@@ -9600,7 +9600,7 @@ return req('./index');})();
         function dismissReminderPopup(popupKey) {
             dismissedReminderPopups.add(popupKey);
             const el = document.getElementById('popup_' + popupKey);
-            if (el) el.remove();
+            if (el) el.remove(); const st = document.getElementById('reminder-popup-stack'); if (st && !st.querySelector('.reminder-popup-card')) st.innerHTML = '';
         }
 
         // Pop-up Pengingat Pojok Kanan Atas (Muncul meskipun sedang di tab Kas maupun tab Inventaris)
