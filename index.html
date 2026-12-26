@@ -837,6 +837,10 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
  @keyframes msmMuncul{from{opacity:0;translate:0 10px}}
 }
 </style>
+<style id="urutan-barang">
+.inv-grip{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:6px;vertical-align:middle;border-radius:8px;background:#d8efff;color:#0d3e7c;cursor:grab;touch-action:none}
+.inv-digeser{background:#d8efff!important;outline:2px dashed #1579e6;outline-offset:-2px}
+</style>
 </head>
 <body class="pb-16">
 <div id="ak-gate" role="dialog" aria-modal="true"><div><h2>Media Sunan Muria</h2><small>Sistem Informasi Kas, Inventaris, dan Agenda Kegiatan</small><p id="ak-pesan">Memeriksa akun...</p><div class="msm-dots" id="ak-dots" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" id="ak-masuk" hidden>Masuk dengan Google</button></div></div>
@@ -972,15 +976,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                             <button type="button" class="rem-ctl-btn" onclick="remCalToday()">Hari ini</button>
                         </div>
                         <div class="rem-cal-row">
-                            <div class="rem-seg" role="group" aria-label="Jenis kalender">
-                                <button type="button" id="rem-mode-g" onclick="remCalSetMode('g')">Masehi</button>
-                                <button type="button" id="rem-mode-h" onclick="remCalSetMode('h')">Hijriah</button>
-                            </div>
-                            <label class="rem-ctl-lbl">Koreksi Hijriah/Jawa
-                                <select id="rem-hijri-offset" class="rem-ctl-sel" onchange="remCalSetOffset(this.value)">
-                                    <option value="-2">-2 hari</option><option value="-1">-1 hari</option><option value="0">Standar</option><option value="1">+1 hari</option><option value="2">+2 hari</option>
-                                </select>
-                            </label>
+                            <button type="button" id="rem-mode-toggle" class="rem-ctl-btn" style="width:100%" onclick="remCalSetMode(remCal.mode === 'g' ? 'h' : 'g')">Pindah ke Hijriah?</button>
                         </div>
                     </div>
 
@@ -1992,6 +1988,21 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                 <!-- Khusus Mode Edit: dibagikan ke semua perangkat -->
                 <div id="settings-group-admin" class="hidden flex flex-col gap-2.5">
                     <div class="lg-sec-label">Kelola data</div>
+                <div class="lg-acc lg-glass-card admin-only" id="acc-rem">
+                    <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-rem-body" onclick="lgToggleAcc('rem')">
+                        <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span>
+                        <span class="lg-card-title">Koreksi Tanggal Hijriah/Jawa</span>
+                        <svg class="lg-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <div class="lg-acc-body" id="acc-rem-body" role="region">
+                        <div class="lg-acc-inner"><div class="lg-acc-pad">
+                            <select id="rem-hijri-offset" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-bold" onchange="remCalSetOffset(this.value)" aria-label="Koreksi tanggal Hijriah dan Jawa">
+                                <option value="-2">-2 hari</option><option value="-1">-1 hari</option><option value="0">Standar</option><option value="1">+1 hari</option><option value="2">+2 hari</option>
+                            </select>
+                            <p class="lg-note">Geser jika tanggal Hijriah/Jawa di kalender beda dengan penetapan setempat. Berlaku untuk semua pengguna.</p>
+                        </div></div>
+                    </div>
+                </div>
                 <div class="lg-acc lg-glass-card" id="acc-kas">
                     <button type="button" class="lg-acc-head" aria-expanded="false" aria-controls="acc-kas-body" onclick="lgToggleAcc('kas')">
                         <span class="lg-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h3"/></svg></span>
@@ -7341,19 +7352,17 @@ return req('./index');})();
         function modelKas(d) {
             return {
                 judul: `Kas Media Sunan Muria — ${d.periodTitle}`, berkas: 'Laporan_Kas_' + namaBerkas(d.periodTitle), qrUrl: d.qrUrl,
-                ringkas: [['Kas Awal', d.openingTotal], ['Total Pemasukan', d.totalIn], ['Total Pengeluaran', d.totalOut], ['Kas Akhir', d.closingTotal]], ringkasUang: true,
+                ringkas: [['Kas Awal', d.openingTotal], ['Total Pemasukan', d.totalIn], ['Total Pengeluaran', d.totalOut], ['Kas Akhir', d.closingTotal]], ringkasUang: true, ttd: ['Ketua', 'Bendahara'],
                 tabel: [{
-                    judul: 'Rincian Saldo & Arus Kas per Akun', uang: [1, 2, 3, 4],
+                    judul: 'Rincian Saldo & Arus Kas per Akun', uang: [1, 2, 3, 4], total: [1, 2, 3, 4],
                     kepala: ['Akun Kas', 'Kas Awal', 'Pemasukan', 'Pengeluaran', 'Kas Akhir'],
                     baris: d.perAccountDetails.map(a => [a.name, a.opening, a.totalIn, a.totalOut, a.closing])
                 }, {
-                    judul: 'Daftar Transaksi', uang: [6],
-                    kepala: ['No', 'Tanggal', 'Jenis', 'Kategori', 'Keterangan', 'Akun Kas', 'Nominal'],
-                    baris: d.transactions.map((t, i) => [i + 1, formatIndoDate(t.date),
-                        t.type === 'in' ? 'Pemasukan' : (t.type === 'out' ? 'Pengeluaran' : 'Pindah Kas'),
-                        t.category || 'Umum', t.description || '',
+                    judul: 'Daftar Transaksi', uang: [5, 6, 7], total: [5, 6, 7],
+                    kepala: ['No', 'Tanggal', 'Kategori', 'Keterangan', 'Akun Kas', 'Pemasukan', 'Pengeluaran', 'Pindah Kas'],
+                    baris: d.transactions.map((t, i) => [i + 1, formatIndoDate(t.date), t.category || 'Umum', t.description || '',
                         t.type === 'transfer' ? `${getAccountName(t.fromAccountId)} → ${getAccountName(t.toAccountId)}` : getAccountName(t.accountId),
-                        Number(t.amount) || 0])
+                        ...['in', 'out', 'transfer'].map(j => t.type === j ? Number(t.amount) || 0 : '')])
                 }]
             };
         }
@@ -7361,10 +7370,10 @@ return req('./index');})();
         function modelInventaris(d) {
             const jml = (arr) => arr.reduce((s, x) => s + (Number(x.qty) || 1), 0);
             return {
-                judul: `Inventaris Media Sunan Muria — ${d.title}`, berkas: 'Laporan_Inventaris_' + namaBerkas(d.title), qrUrl: d.qrUrl,
+                judul: `Inventaris Media Sunan Muria — ${d.title}`, berkas: 'Laporan_Inventaris_' + namaBerkas(d.title), qrUrl: d.qrUrl, ttd: ['Ketua', 'Penanggung Jawab Inventaris'],
                 ringkas: [['Total Unit', jml(d.items)], ...(invState.conditions || DEFAULT_CONDITIONS).map(c => [c.label, jml(d.items.filter(it => it.status === c.id))])],
                 tabel: [{
-                    judul: 'Daftar Barang', uang: [],
+                    judul: 'Daftar Barang', uang: [], total: [6],
                     kepala: ['No', 'Kode', 'Nama Unit', 'Divisi', 'Lokasi/Catatan', 'Penanggung Jawab', 'Jml', 'Kondisi'],
                     baris: d.items.map((it, i) => [i + 1, it.code || '-', it.name, getDivisionName(it.divisionId), it.note || '-', it.pic || '-', Number(it.qty) || 1, getConditionObj(it.status).label])
                 }]
@@ -7426,62 +7435,160 @@ return req('./index');})();
         }
         const gambar = (rid) => `<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="QR"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1100000" cy="1100000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>`;
 
+        const ORG = 'MEDIA SUNAN MURIA';
+        const jumlahKolom = (t, i) => t.baris.reduce((s, b) => s + (Number(b[i]) || 0), 0);
+
         function unduhWord(m) {
-            const ukuran = Math.round(18 * jpgFontScalePercent / 100); // setengah poin
-            const p = (teks, tebal, besar) => `<w:p><w:pPr><w:spacing w:after="80"/></w:pPr><w:r><w:rPr>${tebal ? '<w:b/>' : ''}<w:sz w:val="${besar || ukuran}"/></w:rPr><w:t xml:space="preserve">${xml(teks)}</w:t></w:r></w:p>`;
-            const tabel = (kepala, baris) => {
-                const garis = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="4" w:color="9BBBE0"/>`).join('');
-                const tr = (b, kep) => `<w:tr>${kep ? '<w:trPr><w:tblHeader/></w:trPr>' : ''}${b.map(v => `<w:tc><w:tcPr>${kep ? '<w:shd w:val="clear" w:fill="D8EFFF"/>' : ''}</w:tcPr>${p(v, kep)}</w:tc>`).join('')}</w:tr>`;
-                return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${garis}</w:tblBorders></w:tblPr><w:tblGrid>${kepala.map(() => '<w:gridCol/>').join('')}</w:tblGrid>${tr(kepala, true)}${baris.map(b => tr(b)).join('')}</w:tbl>${p('')}`;
+            const sz = Math.round(18 * jpgFontScalePercent / 100); // setengah poin
+            const LEBAR = 17009; // F4 mendatar dikurangi margin (twip)
+            const run = (teks, o = {}) => `<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>${o.b ? '<w:b/>' : ''}<w:color w:val="${o.warna || '0A1F44'}"/><w:sz w:val="${o.sz || sz}"/></w:rPr><w:t xml:space="preserve">${xml(teks)}</w:t></w:r>`;
+            const par = (isi, o = {}) => `<w:p><w:pPr>${o.lanjut ? '<w:keepNext/>' : ''}${o.garis ? '<w:pBdr><w:bottom w:val="single" w:sz="18" w:space="6" w:color="0D3E7C"/></w:pBdr>' : ''}<w:spacing w:before="${o.atas || 0}" w:after="${o.bawah === undefined ? 40 : o.bawah}"/><w:jc w:val="${o.rata || 'left'}"/></w:pPr>${isi}</w:p>`;
+            const sel = (w, isi, fill) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}<w:vAlign w:val="center"/></w:tcPr>${isi}</w:tc>`;
+            const tbl = (lebar, baris, bergaris) => {
+                const tepi = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="${bergaris ? 'single' : 'nil'}" w:sz="4" w:color="9BBBE0"/>`).join('');
+                return `<w:tbl><w:tblPr><w:tblW w:w="${LEBAR}" w:type="dxa"/><w:tblBorders>${tepi}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="70" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${lebar.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${baris}</w:tbl>`;
             };
-            const qr = m.qrUrl ? `<w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:drawing><wp:inline><wp:extent cx="1100000" cy="1100000"/><wp:docPr id="1" name="QR"/>${gambar('rId1')}</wp:inline></w:drawing></w:r></w:p>` : '';
-            const badan = qr + p(m.judul, true, ukuran + 14) + p(tanggalCetak())
-                + tabel(m.ringkas.map(r => r[0]), [m.ringkas.map(r => isiSel(r[1], m.ringkasUang))])
-                + m.tabel.map(t => p(t.judul, true, ukuran + 4) + tabel(t.kepala, t.baris.map(b => b.map((v, i) => isiSel(v, t.uang.includes(i)))))).join('');
+            const tr = (isi, kepala) => `<w:tr><w:trPr><w:cantSplit/>${kepala ? '<w:tblHeader/>' : ''}</w:trPr>${isi}</w:tr>`;
+            const tabelData = (t) => {
+                // lebar kolom mengikuti panjang isi
+                const bobot = t.kepala.map((k, i) => Math.min(34, Math.max(k.length + 2, ...t.baris.map(b => isiSel(b[i], t.uang.includes(i)).length + 1), 4)));
+                const semua = bobot.reduce((a, b) => a + b, 0), lebar = bobot.map(b => Math.floor(LEBAR * b / semua));
+                const rata = (i) => t.uang.includes(i) ? 'right' : (t.kepala[i] === 'No' || t.kepala[i] === 'Jml' ? 'center' : 'left');
+                const baris = (b, fill, tebal) => tr(b.map((v, i) => sel(lebar[i], par(run(isiSel(v, t.uang.includes(i)), { b: tebal }), { rata: rata(i), bawah: 0 }), fill)).join(''));
+                const kepala = tr(t.kepala.map((k, i) => sel(lebar[i], par(run(k, { b: true, warna: 'FFFFFF' }), { rata: 'center', bawah: 0 }), '0D3E7C')).join(''), true);
+                const total = t.total.length ? baris(t.kepala.map((_, i) => t.total.includes(i) ? jumlahKolom(t, i) : (i === 1 ? 'TOTAL' : '')), 'D8EFFF', true) : '';
+                const isi = t.baris.length ? t.baris.map((b, n) => baris(b, n % 2 ? 'F1F8FF' : '')).join('') : baris(t.kepala.map((_, i) => i === 1 ? 'Tidak ada data' : ''));
+                return tbl(lebar, kepala + isi + total, true);
+            };
+            const judulBagian = (teks) => par(run(teks, { b: true, sz: sz + 6, warna: '0D3E7C' }), { atas: 280, bawah: 100, lanjut: true });
+            const qr = m.qrUrl ? par(`<w:r><w:drawing><wp:inline><wp:extent cx="1100000" cy="1100000"/><wp:docPr id="1" name="QR"/>${gambar('rId1')}</wp:inline></w:drawing></w:r>`, { rata: 'right', bawah: 0 }) : par('', { bawah: 0 });
+            const kop = tbl([LEBAR - 2200, 2200], tr(sel(LEBAR - 2200, par(run(ORG, { b: true, sz: sz + 4, warna: '1579E6' }), { bawah: 20 }) + par(run(m.judul, { b: true, sz: sz + 18 }), { bawah: 20 }) + par(run(tanggalCetak(), { warna: '475569' }), { bawah: 0 })) + sel(2200, qr)), false) + par('', { garis: true });
+            const lk = m.ringkas.map(() => Math.floor(LEBAR / m.ringkas.length));
+            const ringkas = tbl(lk, tr(m.ringkas.map((r, i) => sel(lk[i], par(run(r[0].toUpperCase(), { b: true, sz: sz - 2, warna: '0D5BB5' }), { rata: 'center', bawah: 20 }) + par(run(isiSel(r[1], m.ringkasUang), { b: true, sz: sz + 10, warna: r[0] === 'Total Pengeluaran' ? 'B91C1C' : '0A1F44' }), { rata: 'center', bawah: 0 }), 'EAF6FF')).join('')), true);
+            const separuh = Math.floor(LEBAR / 2);
+            const ttd = tbl([separuh, separuh], tr(m.ttd.map((j, i) => sel(separuh, par(run(i ? 'Dibuat oleh,' : 'Mengetahui,'), { rata: 'center', lanjut: true }) + par(run(j, { b: true }), { rata: 'center', bawah: 900, lanjut: true }) + par(run('( ______________________ )'), { rata: 'center', bawah: 0 }))).join('')), false);
+            const badan = kop + judulBagian('Ringkasan') + ringkas + m.tabel.map(t => judulBagian(t.judul) + tabelData(t)).join('') + par('', { bawah: 300, lanjut: true }) + ttd + par('', { bawah: 0 });
+            const NSW = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+            const kolomHal = (f) => `<w:fldSimple w:instr=" ${f} ">${run('1', { sz: 16 })}</w:fldSimple>`;
             const berkas = {
-                '[Content_Types].xml': jenisIsi([['/word/document.xml', 'officedocument.wordprocessingml.document.main']]),
+                '[Content_Types].xml': jenisIsi([['/word/document.xml', 'officedocument.wordprocessingml.document.main'], ['/word/footer1.xml', 'officedocument.wordprocessingml.footer'], ['/word/styles.xml', 'officedocument.wordprocessingml.styles'], ['/word/settings.xml', 'officedocument.wordprocessingml.settings']]),
                 '_rels/.rels': relasi([['rId1', 'officeDocument', 'word/document.xml']]),
-                'word/document.xml': `${XML_HEAD}<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="${NS_R}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${badan}<w:sectPr><w:pgSz w:w="12189" w:h="18709"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`
+                'word/document.xml': `${XML_HEAD}<w:document xmlns:w="${NSW}" xmlns:r="${NS_R}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${badan}<w:sectPr><w:footerReference w:type="default" r:id="rId2"/><w:pgSz w:w="18709" w:h="12189" w:orient="landscape"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="0" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`,
+                'word/styles.xml': `${XML_HEAD}<w:styles xmlns:w="${NSW}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:lang w:val="id-ID"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`,
+                'word/settings.xml': `${XML_HEAD}<w:settings xmlns:w="${NSW}"><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>`,
+                'word/footer1.xml': `${XML_HEAD}<w:ftr xmlns:w="${NSW}">${par(run('Halaman ', { sz: 16 }) + kolomHal('PAGE') + run(' dari ', { sz: 16 }) + kolomHal('NUMPAGES'), { rata: 'right' })}</w:ftr>`,
+                'word/_rels/document.xml.rels': relasi([['rId2', 'footer', 'footer1.xml'], ['rId3', 'styles', 'styles.xml'], ['rId4', 'settings', 'settings.xml'], ...(m.qrUrl ? [['rId1', 'image', 'media/qr.png']] : [])])
             };
-            if (m.qrUrl) {
-                berkas['word/_rels/document.xml.rels'] = relasi([['rId1', 'image', 'media/qr.png']]);
-                berkas['word/media/qr.png'] = qrPng(m.qrUrl);
-            }
+            if (m.qrUrl) berkas['word/media/qr.png'] = qrPng(m.qrUrl);
             simpanBerkas(buatZip(berkas), m.berkas + '.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
         }
 
         function unduhExcel(m) {
             const uk = Math.round(11 * jpgFontScalePercent / 100);
-            const baris = []; // gaya: 0 biasa, 1 judul, 2 kepala, 3 rupiah, 4 bergaris
-            const tambah = (nilai, gaya) => baris.push(nilai.map((v, i) => [v, typeof gaya === 'function' ? gaya(v, i) : gaya]));
-            tambah([m.judul], 1); tambah([tanggalCetak()], 0); tambah([], 0);
-            tambah(m.ringkas.map(r => r[0]), 2);
-            tambah(m.ringkas.map(r => r[1]), m.ringkasUang ? 3 : 4);
-            m.tabel.forEach(t => {
-                tambah([], 0); tambah([t.judul], 1); tambah(t.kepala, 2);
-                t.baris.forEach(b => tambah(b, (v, i) => t.uang.includes(i) ? 3 : 4));
-            });
-            const kolom = Math.max(...baris.map(b => b.length));
-            const huruf = (i) => String.fromCharCode(65 + i);
-            const sel = baris.map((b, r) => `<row r="${r + 1}">${b.map(([v, g], c) => typeof v === 'number'
-                ? `<c r="${huruf(c)}${r + 1}" s="${g}"><v>${v}</v></c>`
-                : `<c r="${huruf(c)}${r + 1}" s="${g}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`).join('')}</row>`).join('');
-            const lebar = Math.round(20 * Math.max(1, jpgFontScalePercent / 100));
-            const font = (besar, tebal) => `<font>${tebal ? '<b/>' : ''}<sz val="${besar}"/><name val="Calibri"/></font>`;
-            const xf = (f, fill, border, num) => `<xf numFmtId="${num}" fontId="${f}" fillId="${fill}" borderId="${border}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyNumberFormat="1"/>`;
-            const sisi = ['left', 'right', 'top', 'bottom'].map(s => `<${s} style="thin"><color rgb="FF9BBBE0"/></${s}>`).join('');
             const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+            const huruf = (i) => String.fromCharCode(65 + i);
+            // gaya sel: 1 organisasi, 2 judul, 3 tanggal, 4 bagian, 5 kepala, 6 teks, 7 rupiah, 8 angka tengah, 9 total teks, 10 total rupiah, 11 total angka
+            const gayaData = (t, i, v) => t.uang.includes(i) ? 7 : (typeof v === 'number' ? 8 : 6);
+            const lembar = (nama) => {
+                const baris = [], gabung = [];
+                const tambah = (sel, tinggi) => { baris.push({ sel, tinggi }); return baris.length; };
+                return { nama, baris, gabung, tambah };
+            };
+            const kop = (l, kolom) => {
+                [[ORG, 1], [m.judul, 2], [tanggalCetak(), 3]].forEach(([teks, g]) => { const r = l.tambah([[teks, g]], g === 2 ? uk * 2.2 : 0); l.gabung.push(`A${r}:${huruf(kolom - 1)}${r}`); });
+                l.tambah([]);
+            };
+            const tabel = (l, t) => {
+                const judul = l.tambah([[t.judul, 4]], uk * 1.9);
+                l.gabung.push(`A${judul}:${huruf(t.kepala.length - 1)}${judul}`);
+                const kepala = l.tambah(t.kepala.map(k => [k, 5]), uk * 2);
+                t.baris.forEach(b => l.tambah(b.map((v, i) => [v, gayaData(t, i, v)])));
+                const akhir = l.baris.length;
+                if (t.total.length && t.baris.length) l.tambah(t.kepala.map((_, i) => t.total.includes(i)
+                    ? [jumlahKolom(t, i), t.uang.includes(i) ? 10 : 11, `SUM(${huruf(i)}${kepala + 1}:${huruf(i)}${akhir})`]
+                    : [i === 1 ? 'TOTAL' : '', 9]));
+                return { kepala, akhir };
+            };
+
+            // Inventaris: satu lembar lengkap. Kas: lembar Ringkasan + lembar Transaksi.
+            const tandaTangan = (l, n) => {
+                const lebar = n > 3 ? Math.max(2, Math.ceil(n / 3)) : 1;
+                l.tambah([]); l.tambah([]);
+                [['Mengetahui,', 'Dibuat oleh,'], [m.ttd[0], m.ttd[1]], null, null, null, ['( ______________ )', '( ______________ )']].forEach(pasang => {
+                    if (!pasang) { l.tambah([]); return; }
+                    const sel = Array.from({ length: n }, () => ['', 12]);
+                    sel[0] = [pasang[0], 12]; sel[n - lebar] = [pasang[1], 12];
+                    const r = l.tambah(sel);
+                    if (lebar > 1) l.gabung.push(`A${r}:${huruf(lebar - 1)}${r}`, `${huruf(n - lebar)}${r}:${huruf(n - 1)}${r}`);
+                });
+            };
+            const ringkas = (l, n) => {
+                const span = n > 2 && m.tabel[m.tabel.length - 1].kepala.length === n && m.tabel.length === 1 ? 2 : 1;
+                const susun = (a, ga, b, gb) => {
+                    const sel = span === 2 ? [[a, ga], ['', ga], [b, gb]] : [[a, ga], [b, gb]];
+                    const r = l.tambah(sel, uk * 1.7);
+                    l.baris[r - 1].bebas = span === 2;
+                    if (span === 2) l.gabung.push(`A${r}:B${r}`);
+                };
+                susun('Keterangan', 5, 'Nilai', 5);
+                m.ringkas.forEach(x => susun(x[0], 6, x[1], m.ringkasUang ? 7 : 8));
+            };
+
+            const semua = [];
+            const buat = (nama, t, denganRingkas) => {
+                const l = lembar(nama), n = t.kepala.length;
+                l.kolom = n;
+                kop(l, m.qrUrl ? n - 1 : n);
+                l.tambah([]);
+                if (denganRingkas) { ringkas(l, n); l.tambah([]); }
+                l.letak = tabel(l, t);
+                tandaTangan(l, n);
+                semua.push(l);
+                return l;
+            };
+            if (m.tabel.length > 1) {
+                buat('Ringkasan', m.tabel[0], true);
+                buat('Transaksi', m.tabel[1], false);
+            } else {
+                buat('Daftar Barang', m.tabel[0], true);
+            }
+
+            const lebarKolom = (l) => {
+                const lebar = [];
+                l.baris.forEach(b => b.sel.forEach(([v, g], i) => {
+                    if ((g >= 1 && g <= 4) || g === 12 || (b.bebas && i < 2)) return;
+                    const n = (g === 7 || g === 10) ? formatRupiah(v).length : String(v).length;
+                    lebar[i] = Math.max(lebar[i] || 6, Math.min(44, n + 3));
+                }));
+                return `<cols>${Array.from({ length: l.kolom }, (_, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.round(Math.max(lebar[i] || 6, i === l.kolom - 1 ? 15 : 0) * uk / 11)}" customWidth="1"/>`).join('')}</cols>`;
+            };
+            const xmlLembar = (l, n) => {
+                const isi = l.baris.map((b, r) => `<row r="${r + 1}"${b.tinggi ? ` ht="${b.tinggi}" customHeight="1"` : ''}>${b.sel.map(([v, g, rumus], c) => {
+                    const at = `r="${huruf(c)}${r + 1}" s="${g}"`;
+                    return typeof v === 'number' ? `<c ${at}>${rumus ? `<f>${rumus}</f>` : ''}<v>${v}</v></c>` : `<c ${at} t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`;
+                }).join('')}</row>`).join('');
+                const { kepala, akhir } = l.letak, utama = n === semua.length - 1;
+                const beku = utama ? `<pane ySplit="${kepala}" topLeftCell="A${kepala + 1}" activePane="bottomLeft" state="frozen"/>` : '';
+                const saring = utama && akhir > kepala ? `<autoFilter ref="A${kepala}:${huruf(l.kolom - 1)}${akhir}"/>` : '';
+                return `${XML_HEAD}<worksheet xmlns="${NS}" xmlns:r="${NS_R}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0">${beku}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="${uk * 1.5}"/>${lebarKolom(l)}<sheetData>${isi}</sheetData>${saring}<mergeCells count="${l.gabung.length}">${l.gabung.map(g => `<mergeCell ref="${g}"/>`).join('')}</mergeCells><printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.6" header="0.2" footer="0.3"/><pageSetup paperSize="14" orientation="landscape" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;RHalaman &amp;P dari &amp;N</oddFooter></headerFooter>${n === 0 && m.qrUrl ? '<drawing r:id="rId1"/>' : ''}</worksheet>`;
+            };
+
+            const font = (besar, warna, tebal) => `<font>${tebal ? '<b/>' : ''}<sz val="${besar}"/><color rgb="FF${warna}"/><name val="Calibri"/></font>`;
+            const isian = (warna) => `<fill><patternFill patternType="solid"><fgColor rgb="FF${warna}"/></patternFill></fill>`;
+            const sisi = ['left', 'right', 'top', 'bottom'].map(s => `<${s} style="thin"><color rgb="FF9BBBE0"/></${s}>`).join('');
+            const xf = (f, fill, garis, num, rata) => `<xf numFmtId="${num}" fontId="${f}" fillId="${fill}" borderId="${garis}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center"${rata ? ` horizontal="${rata}"` : ''}/></xf>`;
+            const styles = `${XML_HEAD}<styleSheet xmlns="${NS}"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;Rp &quot;#,##0"/></numFmts><fonts count="7">${font(uk, '0A1F44')}${font(uk + 1, '1579E6', true)}${font(uk + 7, '0A1F44', true)}${font(uk - 1, '475569')}${font(uk + 2, '0D3E7C', true)}${font(uk, 'FFFFFF', true)}${font(uk, '0A1F44', true)}</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${isian('0D3E7C')}${isian('D8EFFF')}</fills><borders count="2"><border/><border>${sisi}</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="13">${xf(0, 0, 0, 0)}${xf(1, 0, 0, 0)}${xf(2, 0, 0, 0)}${xf(3, 0, 0, 0)}${xf(4, 0, 0, 0)}${xf(5, 2, 1, 0, 'center')}${xf(0, 0, 1, 0)}${xf(0, 0, 1, 164)}${xf(0, 0, 1, 0, 'center')}${xf(6, 3, 1, 0)}${xf(6, 3, 1, 164)}${xf(6, 3, 1, 0, 'center')}${xf(0, 0, 0, 0, 'center')}</cellXfs></styleSheet>`;
             const berkas = {
-                '[Content_Types].xml': jenisIsi([['/xl/workbook.xml', 'officedocument.spreadsheetml.sheet.main'], ['/xl/worksheets/sheet1.xml', 'officedocument.spreadsheetml.worksheet'], ['/xl/styles.xml', 'officedocument.spreadsheetml.styles'], ...(m.qrUrl ? [['/xl/drawings/drawing1.xml', 'officedocument.drawing']] : [])]),
+                '[Content_Types].xml': jenisIsi([['/xl/workbook.xml', 'officedocument.spreadsheetml.sheet.main'], ...semua.map((_, i) => [`/xl/worksheets/sheet${i + 1}.xml`, 'officedocument.spreadsheetml.worksheet']), ['/xl/styles.xml', 'officedocument.spreadsheetml.styles'], ...(m.qrUrl ? [['/xl/drawings/drawing1.xml', 'officedocument.drawing']] : [])]),
                 '_rels/.rels': relasi([['rId1', 'officeDocument', 'xl/workbook.xml']]),
-                'xl/workbook.xml': `${XML_HEAD}<workbook xmlns="${NS}" xmlns:r="${NS_R}"><sheets><sheet name="Laporan" sheetId="1" r:id="rId1"/></sheets></workbook>`,
-                'xl/_rels/workbook.xml.rels': relasi([['rId1', 'worksheet', 'worksheets/sheet1.xml'], ['rId2', 'styles', 'styles.xml']]),
-                'xl/styles.xml': `${XML_HEAD}<styleSheet xmlns="${NS}"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;Rp &quot;#,##0"/></numFmts><fonts count="3">${font(uk)}${font(uk + 3, true)}${font(uk, true)}</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD8EFFF"/></patternFill></fill></fills><borders count="2"><border/><border>${sisi}</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5">${xf(0, 0, 0, 0)}${xf(1, 0, 0, 0)}${xf(2, 2, 1, 0)}${xf(0, 0, 1, 164)}${xf(0, 0, 1, 0)}</cellXfs></styleSheet>`,
-                'xl/worksheets/sheet1.xml': `${XML_HEAD}<worksheet xmlns="${NS}" xmlns:r="${NS_R}"><cols><col min="1" max="${kolom}" width="${lebar}" customWidth="1"/></cols><sheetData>${sel}</sheetData><pageSetup paperSize="9" orientation="landscape"/>${m.qrUrl ? '<drawing r:id="rId1"/>' : ''}</worksheet>`
+                'xl/workbook.xml': `${XML_HEAD}<workbook xmlns="${NS}" xmlns:r="${NS_R}"><sheets>${semua.map((l, i) => `<sheet name="${l.nama}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="${semua.length - 1}">'${semua[semua.length - 1].nama}'!$${semua[semua.length - 1].letak.kepala}:$${semua[semua.length - 1].letak.kepala}</definedName></definedNames></workbook>`,
+                'xl/_rels/workbook.xml.rels': relasi([...semua.map((_, i) => [`rId${i + 1}`, 'worksheet', `worksheets/sheet${i + 1}.xml`]), [`rId${semua.length + 1}`, 'styles', 'styles.xml']]),
+                'xl/styles.xml': styles,
+                ...Object.fromEntries(semua.map((l, i) => [`xl/worksheets/sheet${i + 1}.xml`, xmlLembar(l, i)]))
             };
             if (m.qrUrl) {
                 berkas['xl/worksheets/_rels/sheet1.xml.rels'] = relasi([['rId1', 'drawing', '../drawings/drawing1.xml']]);
-                berkas['xl/drawings/drawing1.xml'] = `${XML_HEAD}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:r="${NS_R}" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:oneCellAnchor><xdr:from><xdr:col>${kolom}</xdr:col><xdr:colOff>100000</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="1100000" cy="1100000"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="1" name="QR"/><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`;
+                berkas['xl/drawings/drawing1.xml'] = `${XML_HEAD}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:r="${NS_R}" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:oneCellAnchor><xdr:from><xdr:col>${semua[0].kolom - 1}</xdr:col><xdr:colOff>60000</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="900000" cy="900000"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="1" name="QR"/><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`;
                 berkas['xl/drawings/_rels/drawing1.xml.rels'] = relasi([['rId1', 'image', '../media/qr.png']]);
                 berkas['xl/media/qr.png'] = qrPng(m.qrUrl);
             }
@@ -7499,6 +7606,44 @@ return req('./index');})();
             invDonutMode = mode;
             renderInventoryPage();
         }
+
+        // ==================== GESER URUTAN BARANG (mouse & sentuh) ====================
+        const GAGANG = (id) => isEditMode ? `<button type="button" class="inv-grip" data-grip="${id}" title="Geser untuk mengubah urutan" aria-label="Geser untuk mengubah urutan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>` : '';
+
+        document.addEventListener('pointerdown', (e) => {
+            const grip = e.target.closest('.inv-grip');
+            if (!grip || !isEditMode || e.button > 0) return;
+            const baris = grip.closest('[data-inv-id]'), wadah = baris.parentElement;
+            const urutan = () => [...wadah.children].map(el => el.dataset.invId).filter(Boolean);
+            const awal = urutan().join();
+            e.preventDefault();
+            baris.classList.add('inv-digeser');
+            const gerak = (ev) => {
+                if (ev.clientY < 110) window.scrollBy(0, -14);
+                else if (ev.clientY > innerHeight - 60) window.scrollBy(0, 14);
+                const lain = [...wadah.children].find(el => { const r = el.getBoundingClientRect(); return el !== baris && ev.clientY >= r.top && ev.clientY <= r.bottom; });
+                if (!lain) return;
+                const r = lain.getBoundingClientRect();
+                wadah.insertBefore(baris, ev.clientY > r.top + r.height / 2 ? lain.nextSibling : lain);
+            };
+            const selesai = () => {
+                removeEventListener('pointermove', gerak);
+                removeEventListener('pointerup', selesai);
+                removeEventListener('pointercancel', selesai);
+                baris.classList.remove('inv-digeser');
+                const ids = urutan();
+                if (ids.join() === awal) return;
+                // hanya posisi barang yang tampil yang ditukar, barang tersaring tetap di tempatnya
+                const tampil = new Set(ids), antre = ids.map(id => invState.items.find(x => x.id === id));
+                invState.items = invState.items.map(x => tampil.has(x.id) ? antre.shift() : x);
+                savePersistedData(false, 'Mengubah urutan barang inventaris');
+                renderInventoryPage();
+                showToast('Urutan barang disimpan.');
+            };
+            addEventListener('pointermove', gerak);
+            addEventListener('pointerup', selesai);
+            addEventListener('pointercancel', selesai);
+        });
 
         function renderInventoryPage() {
             const items = invState.items || [];
@@ -7634,8 +7779,8 @@ return req('./index');})();
                     : '';
 
                 return `
-                    <tr class="border-b border-slate-100 hover:bg-slate-50/80 transition">
-                        <td class="py-3.5 px-4 font-mono-num text-xs font-extrabold text-slate-700 whitespace-nowrap">${escapeHTML(it.code || '-')}</td>
+                    <tr data-inv-id="${it.id}" class="border-b border-slate-100 hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-4 font-mono-num text-xs font-extrabold text-slate-700 whitespace-nowrap">${GAGANG(it.id)}${escapeHTML(it.code || '-')}</td>
                         <td class="py-3.5 px-4">
                             <div class="font-bold text-sm text-slate-900">${escapeHTML(it.name)}</div>
                             <div class="text-xs text-slate-500 mt-0.5">
@@ -7665,9 +7810,10 @@ return req('./index');})();
                     : '';
 
                 return `
-                    <div class="p-4 border-b border-slate-100 space-y-2">
+                    <div data-inv-id="${it.id}" class="p-4 border-b border-slate-100 space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
+                                ${GAGANG(it.id)}
                                 <span class="font-mono-num text-xs font-extrabold px-2 py-0.5 rounded bg-slate-900 text-white">${escapeHTML(it.code || '-')}</span>
                                 <span class="text-xs font-bold text-slate-600">${escapeHTML(getDivisionName(it.divisionId))}</span>
                             </div>
@@ -7682,7 +7828,11 @@ return req('./index');})();
                 `;
             }).join('');
 
+            const petunjuk = isEditMode
+                ? 'Tahan tombol &#8801; lalu geser untuk mengatur urutan. Cetakan mengikuti urutan ini.'
+                : 'Buka mode edit untuk mengatur urutan barang.';
             container.innerHTML = `
+                <p class="px-4 py-2 text-xs font-bold text-slate-500 border-b border-slate-100">${petunjuk}</p>
                 <div class="hidden md:block overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
@@ -8909,9 +9059,8 @@ return req('./index');})();
                 ys.dataset.key = key;
             }
             ys.value = String(remCal.y);
-            const g = document.getElementById('rem-mode-g'), h = document.getElementById('rem-mode-h');
-            if (g) g.classList.toggle('is-on', remCal.mode === 'g');
-            if (h) h.classList.toggle('is-on', remCal.mode === 'h');
+            const tgl = document.getElementById('rem-mode-toggle');
+            if (tgl) tgl.textContent = remCal.mode === 'g' ? 'Pindah ke Hijriah?' : 'Pindah ke Masehi?';
             const off = document.getElementById('rem-hijri-offset');
             if (off) off.value = String(remHijriOffset);
         }
@@ -9038,10 +9187,22 @@ return req('./index');})();
             renderRemCalendar();
         }
         function remCalSetOffset(v) {
-            remHijriOffset = parseInt(v, 10) || 0;
-            try { localStorage.setItem('rem_hijri_offset', String(remHijriOffset)); } catch (e) { /* abaikan */ }
-            if (remCal.mode === 'h') { const t = new Date(); const h = remHijriOf(t); remCal.y = h.y; remCal.m = h.m - 1; }
+            // hanya admin; nilai yang dipakai datang dari server (lihat remTerapkanOffset)
+            if (!window.msmSimpanHijri || !window.msmSimpanHijri(parseInt(v, 10) || 0)) {
+                document.getElementById('rem-hijri-offset').value = String(remHijriOffset);
+                showToast('Belum terhubung ke server atau bukan admin.');
+            }
+        }
+        function remTerapkanOffset(v) {
+            v = Math.max(-2, Math.min(2, parseInt(v, 10) || 0));
+            const sel = document.getElementById('rem-hijri-offset');
+            if (sel) sel.value = String(v);
+            if (v === remHijriOffset) return;
+            remHijriOffset = v;
+            try { localStorage.setItem('rem_hijri_offset', String(v)); } catch (e) { /* abaikan */ }
+            if (remCal.mode === 'h') { const h = remHijriOf(new Date()); remCal.y = h.y; remCal.m = h.m - 1; }
             renderRemCalendar();
+            if (activeAppModule === 'reminder') renderReminderPage();
         }
 
         function openRemDayModal(ymd) {
@@ -9993,6 +10154,7 @@ return req('./index');})();
             if (modal) modal.classList.remove('is-closing');
             if (drawer) { drawer.classList.remove('is-settled'); drawer.style.transform = ''; }
             origOpen.call(this);
+            document.getElementById('rem-hijri-offset').value = String(remHijriOffset);
             document.body.classList.add('lg-drawer-open');
             document.querySelectorAll('.lg-acc.is-open').forEach(a => lgSetAcc(a, false));
             lgSyncDrawer();
@@ -10171,6 +10333,7 @@ var KET={admin:'Akses penuh: data, pengaturan, dan izin pengguna.',editor:'Anda 
 var $=function(i){return document.getElementById(i);}, H=document.documentElement;
 var user=null, role='viewer', db=null, stops=[], sync=false;
 var mulaiSync=window.initFirebaseCloudSync, push=window.pushStateToFirebaseCloud;
+window.msmSimpanHijri=function(v){if(role!=='admin'||!db)return false;tulis(db.ref('tampilan_default/hijri'),v,'Koreksi belum tersimpan. Cek Rules Firebase.').then(function(){showToast('Koreksi berlaku untuk semua pengguna');},function(){});return true;};
 window.initFirebaseCloudSync=function(){};             /* sinkron baru jalan setelah login */
 window.pushStateToFirebaseCloud=function(){if(role!=='viewer')push.apply(this,arguments);};
 function el(tag,teks,cls){var e=document.createElement(tag);if(teks!=null)e.textContent=teks;if(cls)e.className=cls;return e;}
@@ -10370,7 +10533,7 @@ function mulai(){
   }
   dengar(db.ref('peran_email/'+kunciEmail(u.email)),function(s){jenis=(s.val()||{}).jenis||null;adaPeran=true;lanjut();},function(e){console.warn(e);adaPeran=true;lanjut();});
   dengar(db.ref('akses/'+u.uid),function(s){var v=s.val()||{};bolehEdit=v.edit===true;sandi=v.sandi||null;adaAkses=true;lanjut();},function(e){console.warn(e);adaAkses=true;lanjut();});
-  dengar(db.ref('tampilan_default'),function(s){bawaanAdmin=s.val()||{};ls('msm_admin_default',JSON.stringify(bawaanAdmin));terapkan();},function(e){console.warn(e);});
+  dengar(db.ref('tampilan_default'),function(s){bawaanAdmin=s.val()||{};ls('msm_admin_default',JSON.stringify(bawaanAdmin));terapkan();remTerapkanOffset(bawaanAdmin.hijri);},function(e){console.warn(e);});
  });
 }
 if(document.readyState==='complete')mulai();else window.addEventListener('load',mulai);
@@ -10479,7 +10642,7 @@ document.addEventListener('pointerdown',lepas,true);
 (function(){var urut=['kas','inventory','reminder'],m=null,w=document.getElementById('app-main-wrapper');
 function boleh(t){
  if(!document.getElementById('ak-gate').hidden||!document.getElementById('sd-gate').hidden||document.querySelector('.modal-overlay.is-open'))return false;
- if(t.closest('input,select,textarea'))return false;
+ if(t.closest('input,select,textarea,.inv-grip'))return false;
  for(var e=t;e&&e!==document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+1&&/auto|scroll/.test(getComputedStyle(e).overflowX))return false;}
  return true;}
 document.addEventListener('touchstart',function(e){var t=e.touches[0];m=e.touches.length===1&&w.contains(e.target)&&boleh(e.target)?{x:t.clientX,y:t.clientY,w:Date.now()}:null;},{passive:true});
@@ -10518,5 +10681,69 @@ html.mode-lite body #kop{box-shadow:0 3px 10px rgba(10,31,68,.25)!important}
 html.mode-pro{background:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 2px,transparent 2px 6px) fixed,var(--clay-bg)!important}
 html.mode-pro:has(body.dark-mode){background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 6px) fixed,var(--clay-bg)!important}
 </style>
+<style id="pro-waah">
+#waah-aurora{display:none}
+@media (prefers-reduced-motion:no-preference){
+ html.mode-pro #waah-aurora{display:block;position:fixed;inset:-25%;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background:radial-gradient(35% 30% at 20% 30%,#8cc8ff,transparent 70%),radial-gradient(30% 35% at 80% 20%,#c4b5fd,transparent 70%),radial-gradient(40% 30% at 60% 80%,#7dd3fc,transparent 70%);
+  animation:waahAurora 9s ease-in-out infinite alternate}
+ html.mode-pro body.dark-mode #waah-aurora{mix-blend-mode:screen;opacity:.2}
+ html.mode-pro .hdr-cta{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%)!important;background-size:250% 100%!important;animation:waahKilau 2.6s linear infinite}
+}
+@keyframes waahAurora{to{transform:translate(9%,-7%) rotate(14deg) scale(1.15)}}
+@keyframes waahKilau{from{background-position:150% 0}to{background-position:-100% 0}}
+.waah-percik{position:fixed;z-index:2147483000;width:12px;height:12px;margin:-6px;border-radius:50%;pointer-events:none}
+</style>
+<script>/* Efek WAAH khusus mode Pro */
+(function(){
+var h=document.documentElement,kurang=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+function aktif(){return h.classList.contains('mode-pro')&&!(kurang&&kurang.matches)&&!!document.body.animate;}
+var aurora=document.createElement('div');aurora.id='waah-aurora';aurora.setAttribute('aria-hidden','true');document.body.appendChild(aurora);
+/* kartu terbang masuk 3D, bergantian kiri-kanan */
+function masuk(){
+ if(!aktif())return;
+ var n=0;
+ document.querySelectorAll('.hdr-card,.app-card-surface,.hdr-cta').forEach(function(k){
+  var r=k.getBoundingClientRect();
+  if(!r.width||r.top>innerHeight||r.bottom<0)return;
+  var arah=n%2?1:-1;
+  k.animate([{opacity:0,transform:'perspective(900px) translate('+(arah*90)+'px,70px) rotateX(-55deg) rotateY('+(arah*30)+'deg) scale(.7)'},
+   {opacity:1,transform:'perspective(900px) translate(0,0) rotateX(0deg) rotateY(0deg) scale(1)'}],
+   {duration:800,delay:Math.min(n,8)*90,easing:'cubic-bezier(.2,1.45,.35,1)',fill:'backwards'});
+  n++;
+ });
+}
+var jeda=0;function ulang(){clearTimeout(jeda);jeda=setTimeout(masuk,30);}
+var ob=new MutationObserver(function(l){if(l.some(function(m){return (m.oldValue||'').split(' ').indexOf('hidden')>-1&&!m.target.classList.contains('hidden');}))ulang();});
+['kas-app-content','inv-app-content','rem-app-content'].forEach(function(id){var e=document.getElementById(id);if(e)ob.observe(e,{attributes:true,attributeFilter:['class'],attributeOldValue:true});});
+var pro=h.classList.contains('mode-pro');
+new MutationObserver(function(){var p=h.classList.contains('mode-pro');if(p&&!pro)ulang();pro=p;}).observe(h,{attributes:true,attributeFilter:['class']});
+/* ledakan percikan saat tombol ditekan */
+var warna=['#1579e6','#5baff9','#a78bfa','#fbbf24','#34d399','#fb7185'];
+document.addEventListener('pointerdown',function(e){
+ if(!aktif()||!e.target.closest('button,summary,.hdr-card')||e.target.closest('.inv-grip'))return;
+ for(var i=0;i<14;i++){
+  var t=document.createElement('i'),a=i/14*6.283,j=38+Math.random()*34;
+  t.className='waah-percik';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';t.style.background=warna[i%warna.length];
+  document.body.appendChild(t);
+  t.animate([{transform:'translate(0,0) scale(1.3)',opacity:1},{transform:'translate('+Math.cos(a)*j+'px,'+(Math.sin(a)*j+18)+'px) scale(0)',opacity:0}],{duration:650,easing:'cubic-bezier(.15,.8,.3,1)'}).onfinish=(function(x){return function(){x.remove();};})(t);
+ }
+},true);
+/* kartu miring mengikuti kursor (mouse saja) */
+var miring=null;
+function lurus(){if(miring){miring.style.transform='';miring.style.transition='';miring=null;}}
+document.addEventListener('pointermove',function(e){
+ if(e.pointerType!=='mouse'||!aktif())return;
+ var k=e.target.closest&&e.target.closest('.hdr-card');
+ if(k!==miring)lurus();
+ if(!k)return;
+ var r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ miring=k;k.style.transition='transform .12s ease-out';
+ k.style.transform='perspective(800px) rotateX('+(-y*9)+'deg) rotateY('+(x*9)+'deg) translateY(-4px)';
+},{passive:true});
+document.addEventListener('pointerleave',lurus);
+setTimeout(masuk,400);
+})();
+</script>
 </body>
 </html>
