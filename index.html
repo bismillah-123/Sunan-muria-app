@@ -1406,6 +1406,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
             <div id="edit-history-list-container" class="p-5 overflow-y-auto space-y-2.5 flex-1"></div>
 
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+                <button type="button" id="btn-undo-last-edit" onclick="msmUndoLastEdit()" style="display:none" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold mr-1.5">Batalkan sunting terakhir</button>
                 <button type="button" id="btn-clear-all-edit-history" onclick="clearAllEditHistoryLogs()" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold transition">
                     Hapus Semua Riwayat
                 </button>
@@ -4235,7 +4236,17 @@ return req('./index');})();
         }
 
         // Perubahan 4: Mendukung parameter actionLabel untuk log Riwayat Edit lengkap
+        let msmUndoSnapshot = null, msmUndoLabel = '', msmLastGoodSnapshot = null;
+        function msmAdminUtamaGoogle() {
+            return typeof user !== 'undefined' && !!user && user.emailVerified === true && !!user.email &&
+                user.email.toLowerCase() === (typeof ADMIN_EMAIL !== 'undefined' ? ADMIN_EMAIL : 'nawaumam627@gmail.com');
+        }
         function savePersistedData(skipAudit = false, actionLabel = '') {
+            if (!skipAudit) {
+                // Simpan keadaan SEBELUM sunting ini, untuk tombol "Batalkan sunting terakhir" (hanya 1 langkah, hanya Admin Utama).
+                msmUndoSnapshot = msmLastGoodSnapshot;
+                msmUndoLabel = actionLabel || (activeAppModule === 'inventory' ? 'Menyunting data inventaris' : 'Menyunting data kas');
+            }
             if (!skipAudit && isEditMode && currentLoggedInUser) {
                 const timestampStr = formatAuditTimestamp(new Date());
                 appState.lastEditedBy = currentLoggedInUser.name;
@@ -4262,6 +4273,21 @@ return req('./index');})();
 
             // Sinkronkan otomatis ke Firebase Realtime Database
             pushStateToFirebaseCloud();
+            msmLastGoodSnapshot = { appState: JSON.parse(JSON.stringify(appState)), invState: JSON.parse(JSON.stringify(invState)) };
+        }
+
+        function msmUndoLastEdit() {
+            if (!msmAdminUtamaGoogle()) { showToast('Hanya Admin Utama (akun Google nawaumam627@gmail.com) yang dapat membatalkan sunting.'); return; }
+            if (!msmUndoSnapshot) { showToast('Tidak ada sunting terakhir yang bisa dibatalkan di perangkat ini.'); return; }
+            var label = msmUndoLabel || 'perubahan terakhir';
+            if (!confirm('Batalkan perubahan: "' + label + '"?\n\nHanya bisa membatalkan 1 langkah terakhir, dan hanya berlaku bila belum ada sunting baru atau sinkron dari perangkat lain sesudahnya.')) return;
+            appState = msmUndoSnapshot.appState;
+            invState = msmUndoSnapshot.invState;
+            msmUndoSnapshot = null; msmUndoLabel = '';
+            savePersistedData(false, 'Admin Utama membatalkan (undo): ' + label);
+            refreshAllAfterDataSync();
+            renderEditHistoryList();
+            showToast('Perubahan terakhir berhasil dibatalkan.');
         }
 
         function applyLoadedPayload(parsed, isFromCloud = false) {
@@ -4305,6 +4331,9 @@ return req('./index');})();
                 lastBackupDate = parsed.lastBackupDate;
                 try { localStorage.setItem(LAST_BACKUP_DATE_KEY, lastBackupDate); } catch (e) {}
             }
+            // Data dimuat ulang dari cloud/file: "undo 1 langkah" jadi tidak akurat lagi, jadi dimatikan dulu sampai ada sunting baru.
+            msmUndoSnapshot = null; msmUndoLabel = '';
+            msmLastGoodSnapshot = { appState: JSON.parse(JSON.stringify(appState)), invState: JSON.parse(JSON.stringify(invState)) };
         }
 
         function refreshAllAfterDataSync() {
@@ -4563,6 +4592,7 @@ return req('./index');})();
 
         function deleteSingleEditHistoryLog(index) {
             if (!requireEditMode()) return;
+            if (!msmAdminUtamaGoogle()) { showToast('Hanya Admin Utama (akun Google nawaumam627@gmail.com) yang dapat menghapus riwayat.'); return; }
             if (!Array.isArray(appState.editHistory)) return;
             if (index < 0 || index >= appState.editHistory.length) return;
 
@@ -4581,6 +4611,7 @@ return req('./index');})();
 
         function clearAllEditHistoryLogs() {
             if (!requireEditMode()) return;
+            if (!msmAdminUtamaGoogle()) { showToast('Hanya Admin Utama (akun Google nawaumam627@gmail.com) yang dapat menghapus riwayat.'); return; }
             const hasLogs = (Array.isArray(appState.editHistory) && appState.editHistory.length > 0) || Boolean(appState.lastEditedBy);
             if (!hasLogs) {
                 showToast('Tidak ada riwayat suntingan untuk dihapus.');
@@ -4601,11 +4632,14 @@ return req('./index');})();
             if (!container) return;
 
             const logs = Array.isArray(appState.editHistory) ? appState.editHistory : [];
+            const bolehHapusRiwayat = msmAdminUtamaGoogle();
             const clearAllBtn = document.getElementById('btn-clear-all-edit-history');
             if (clearAllBtn) {
                 const hasAny = logs.length > 0 || Boolean(appState.lastEditedBy);
-                clearAllBtn.style.display = hasAny ? 'inline-flex' : 'none';
+                clearAllBtn.style.display = (hasAny && bolehHapusRiwayat) ? 'inline-flex' : 'none';
             }
+            const undoBtn = document.getElementById('btn-undo-last-edit');
+            if (undoBtn) undoBtn.style.display = (bolehHapusRiwayat && msmUndoSnapshot) ? 'inline-flex' : 'none';
 
             if (logs.length === 0) {
                 if (appState.lastEditedBy) {
@@ -4619,9 +4653,9 @@ return req('./index');})();
                                 <span class="font-mono-num text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700">
                                     ${escapeHTML(appState.lastEditedAt || '-')}
                                 </span>
-                                <button type="button" onclick="clearAllEditHistoryLogs()" title="Hapus riwayat ini" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+                                ${bolehHapusRiwayat ? `<button type="button" onclick="clearAllEditHistoryLogs()" title="Hapus riwayat ini" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
                                     <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                </button>
+                                </button>` : ''}
                             </div>
                         </div>
                     `;
@@ -4650,9 +4684,9 @@ return req('./index');})();
                         <span class="font-mono-num text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700">
                             ${escapeHTML(item.timestamp || '-')}
                         </span>
-                        <button type="button" onclick="deleteSingleEditHistoryLog(${idx})" title="Hapus catatan riwayat ini" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 active:bg-rose-200 text-rose-700 border border-rose-200 transition">
+                        ${bolehHapusRiwayat ? `<button type="button" onclick="deleteSingleEditHistoryLog(${idx})" title="Hapus catatan riwayat ini" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 active:bg-rose-200 text-rose-700 border border-rose-200 transition">
                             <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                        </button>
+                        </button>` : ''}
                     </div>
                 </div>
             `).join('');
@@ -4885,7 +4919,7 @@ return req('./index');})();
                 </svg>
             `;
             if (appState.customLogo) {
-                const imgHtml = `<img src="${appState.customLogo}" alt="Logo" class="w-full h-full object-cover pointer-events-none">`;
+                const imgHtml = `<img src="${escapeHTML(appState.customLogo)}" alt="Logo" class="w-full h-full object-cover pointer-events-none">`;
                 if (container) container.innerHTML = imgHtml;
                 if (preview) preview.innerHTML = imgHtml;
             } else {
@@ -4894,7 +4928,7 @@ return req('./index');})();
             }
             // Logo lembaga kini hanya tampil di Pengaturan
             const drawerLogo = document.getElementById('lg-drawer-logo');
-            if (drawerLogo) drawerLogo.innerHTML = appState.customLogo ? `<img src="${appState.customLogo}" alt="Logo">` : defaultSvg;
+            if (drawerLogo) drawerLogo.innerHTML = appState.customLogo ? `<img src="${escapeHTML(appState.customLogo)}" alt="Logo">` : defaultSvg;
         }
 
         function handleLogoUpload(input) {
@@ -4944,7 +4978,7 @@ return req('./index');})();
                 previewEl.style.backgroundColor = color;
                 previewEl.style.color = '#ffffff';
                 if (appState.combinedCustomLogo) {
-                    previewEl.innerHTML = `<img src="${appState.combinedCustomLogo}" class="w-full h-full object-cover">`;
+                    previewEl.innerHTML = `<img src="${escapeHTML(appState.combinedCustomLogo)}" class="w-full h-full object-cover">`;
                 } else {
                     previewEl.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>`;
                 }
@@ -4955,7 +4989,7 @@ return req('./index');})();
                 previewEl.style.backgroundColor = color;
                 previewEl.style.color = '#ffffff';
                 if (acc.customLogo) {
-                    previewEl.innerHTML = `<img src="${acc.customLogo}" class="w-full h-full object-cover">`;
+                    previewEl.innerHTML = `<img src="${escapeHTML(acc.customLogo)}" class="w-full h-full object-cover">`;
                 } else {
                     previewEl.innerHTML = getDefaultAccountSvg(acc.type);
                 }
@@ -5476,7 +5510,7 @@ return req('./index');})();
                 iconBox.style.backgroundColor = themeColor;
                 iconBox.style.color = '#ffffff';
                 if (appState.combinedCustomLogo) {
-                    iconBox.innerHTML = `<img src="${appState.combinedCustomLogo}" class="w-full h-full object-cover">`;
+                    iconBox.innerHTML = `<img src="${escapeHTML(appState.combinedCustomLogo)}" class="w-full h-full object-cover">`;
                 } else {
                     iconBox.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>`;
                 }
@@ -5544,7 +5578,7 @@ return req('./index');})();
                 const typeLabel = isBank ? 'Rekening Bank / Digital' : 'Uang Tunai / Cash';
 
                 const iconContent = acc.customLogo
-                    ? `<img src="${acc.customLogo}" class="w-full h-full object-cover">`
+                    ? `<img src="${escapeHTML(acc.customLogo)}" class="w-full h-full object-cover">`
                     : getDefaultAccountSvg(acc.type);
 
                 const accTransactions = report.monthTransactions.filter(t => {
@@ -6450,7 +6484,7 @@ return req('./index');})();
 
                                 return `
                                     <div class="p-3 rounded-2xl bg-white border border-slate-200 flex items-center gap-3 shadow-xs">
-                                        <img src="${tx.receiptImage}" onclick="openReceiptViewer('${tx.id}')" alt="Kwitansi" class="w-16 h-16 rounded-xl object-cover border border-slate-200 cursor-pointer shrink-0 hover:opacity-85">
+                                        <img src="${escapeHTML(tx.receiptImage)}" onclick="openReceiptViewer('${tx.id}')" alt="Kwitansi" class="w-16 h-16 rounded-xl object-cover border border-slate-200 cursor-pointer shrink-0 hover:opacity-85">
                                         <div class="min-w-0 flex-1 space-y-1">
                                             <div class="flex items-center justify-between gap-1">
                                                 <span class="text-[11px] font-mono-num font-bold text-slate-500">${formatIndoDate(tx.date)}</span>
