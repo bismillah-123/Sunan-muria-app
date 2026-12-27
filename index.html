@@ -11196,10 +11196,10 @@ if(document.readyState==='complete')mulai();else window.addEventListener('load',
 @keyframes popupTengah{from{opacity:0;transform:translateY(24px) scale(.92)}}
 @media print{#reminder-popup-stack{display:none!important}}
 </style>
-<script>/* ketuk area gelap = tutup semua pengingat */
+<script>/* ketuk area gelap = tutup satu kartu teratas */
 document.getElementById('reminder-popup-stack').addEventListener('click',function(e){
  if(e.target!==this)return;
- this.querySelectorAll('[onclick^="dismissReminderPopup"]').forEach(function(b){b.click();});
+ var b=this.querySelector('[onclick^="dismissReminderPopup"]');if(b)b.click();
 });
 </script>
 <script>
@@ -11514,14 +11514,15 @@ html.mode-lite #chat-quad-menu:not([hidden])~#chat-tip{display:none}
 var H=document.documentElement,gate=document.getElementById('ak-gate'),tip=document.getElementById('chat-tip'),diukur=false;
 tip.onclick=function(){tip.remove();if(window.msmToggleQuadMenu)msmToggleQuadMenu();};
 document.getElementById('chat-fab').addEventListener('click',function(){tip.remove();});
-function sudah(){try{return sessionStorage.getItem('msm_tetap_pro')==='1';}catch(e){return false;}}
+var tetap=false; /* berlaku sampai halaman dimuat ulang */
+function sudah(){return tetap;}
 function boleh(){return H.classList.contains('mode-pro')&&gate.hidden&&!sudah()&&!document.getElementById('kentang');}
 function tampil(teks){if(!boleh())return;
  var d=document.createElement('div');d.id='kentang';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
  d.innerHTML='<div class="msm-robot msm-robot-lg" aria-hidden="true"><div class="msm-robot-head"><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div></div></div><div class="kotak"><p></p><button type="button" class="utama">Pindah ke mode Lite</button><button type="button">Tetap di mode Pro</button></div>';
  d.querySelector('p').textContent=teks;var b=d.querySelectorAll('button');
  b[0].onclick=function(){d.remove();msmSetViewMode('lite');};
- b[1].onclick=function(){try{sessionStorage.setItem('msm_tetap_pro','1');}catch(e){}d.remove();};
+ b[1].onclick=function(){tetap=true;d.remove();};
  document.body.appendChild(d);b[0].focus();}
 function cek(){if(!boleh())return;
  var ram=navigator.deviceMemory,cpu=navigator.hardwareConcurrency,a=[];
