@@ -2407,10 +2407,8 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                     <div class="sm:col-span-8">
                         <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Kegiatan</label>
-                        <input type="text" id="rem-event-desc" placeholder="Contoh: Halaman Masjid Sunan Muria" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                        <input type="text" id="rem-event-desc" placeholder="Contoh: Liputan pengajian rutin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
                     </div>
-<div><label class="block text-xs font-bold text-slate-700 mb-1">Tempat</label><input type="text" id="rem-event-place" maxlength="80" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
-<div><label class="block text-xs font-bold text-slate-700 mb-1">Foto agenda (boleh kosong)</label><input type="file" id="rem-event-photo" accept="image/*" class="w-full text-xs"></div>
                     <div class="sm:col-span-4">
                         <label for="rem-event-time" class="block text-xs font-bold text-slate-700 mb-1">Jam Mulai (WIB)</label>
                         <input type="time" id="rem-event-time" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold font-mono-num focus:outline-none focus:ring-2 focus:ring-indigo-600">
@@ -2418,6 +2416,8 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                         <input type="time" id="rem-event-timeend" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold font-mono-num focus:outline-none focus:ring-2 focus:ring-indigo-600">
                     </div>
                 </div>
+<div><label class="block text-xs font-bold text-slate-700 mb-1">Tempat</label><input type="text" id="rem-event-place" maxlength="80" placeholder="Contoh: Halaman Masjid Sunan Muria" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+<div><label class="block text-xs font-bold text-slate-700 mb-1">Foto agenda (boleh kosong)</label><input type="file" id="rem-event-photo" accept="image/*" class="w-full text-xs"></div>
 
 
                 <!-- Pengulangan Pengingat: tiap tanggal (bulan & tahun dipilih) atau tiap hari dalam seminggu -->
@@ -11284,12 +11284,14 @@ body.dark-mode .ph-i b.jam{color:#76bdfc}
 .ph-t{background:var(--n,#0d3e7c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;gap:4px}
 .ph-t b{font-size:clamp(18px,6vw,30px);font-variant-numeric:tabular-nums}
 .ph-k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ph-k button{aspect-ratio:1;max-height:120px;border:0;border-radius:18px;background:var(--t1,#0d5bb5);color:#fff;font-weight:800;font-size:12px}
+.ph-k>div{position:relative}.ph-k [data-go]{width:100%;height:112px;border:0;border-radius:18px;background:var(--t1,#0d5bb5);color:#fff;font-weight:800;font-size:12px}
 .ph-k svg{display:block;margin:0 auto 6px;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.8}
+.ph-k [data-add]{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:#0d3e7c;font-size:20px;font-weight:800;line-height:1}
 </style>
 <script>
 var phFoto='';
-function phIsiForm(ev){phFoto=ev.photo||'';document.getElementById('rem-event-place').value=ev.place||'';document.getElementById('rem-event-photo').value='';}
+function phIsiForm(ev){phFoto=ev.photo||'';var lamaTempat=ev.id&&ev.place===undefined;if(lamaTempat)document.getElementById('rem-event-desc').value='';
+document.getElementById('rem-event-place').value=(lamaTempat?ev.description:ev.place)||'';document.getElementById('rem-event-photo').value='';}
 (function(){
 var $=function(i){return document.getElementById(i);},root=document.documentElement;
 $('rem-event-photo').onchange=function(){var f=this.files[0];if(!f)return;var im=new Image();im.onload=function(){var k=Math.min(1,640/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);phFoto=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(im.src);};im.src=URL.createObjectURL(f);};
@@ -11323,17 +11325,18 @@ function datar(list){return '<section class="ph-c app-card-surface"><h3>Penginga
 function kartu(){var w=$('ph-ag');if(!w||!daftarA.length)return;noA%=daftarA.length;
  var o=daftarA[noA],e=o.ev,tg=new Date(o.i.nextDate+'T'+(e.time||'00:00').slice(0,5)+':00');
  var ingat=(e.rules||[]).filter(function(r){return isRuleTriggered(o.i,r);}).map(function(r){return 'H-'+r.daysBefore+': '+r.message;});
+ var tempat=e.place===undefined?e.description:e.place,ket=e.place===undefined?'':e.description;
  var baris=['<b>'+esc(tg.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</b>'+(e.time?'<br>'+esc(remTimeRange(e)):''),
   o.i.diff>0?'Kurang '+o.i.diff+' hari lagi':'Hari ini',
   '<b class="jam" data-t="'+tg.getTime()+'"></b>',
   '<div class="ingat">'+ingat.map(esc).join('<br>')+'</div>',
-  '<b>'+esc(e.title)+'</b>'+(e.description?'<br>'+esc(e.description):''),
-  e.place?'Tempat: '+esc(e.place):'Tempat belum diisi'];
+  '<b>'+esc(e.title)+'</b>'+(ket?'<br>'+esc(ket):''),
+  tempat?'Tempat: '+esc(tempat):''];
  w.innerHTML='<div class="ph-a"><div class="ph-f"><img alt="" src="'+esc(/^data:image\//.test(e.photo||'')?e.photo:SIL[noA%3])+'"></div><div class="ph-i">'+baris.map(function(t,i){return '<div style="--i:'+i+'">'+t+'</div>';}).join('')+'</div></div>';hitung();}
 function gantiKartu(){if(daftarA.length<2)return;var a=document.querySelector('#ph-ag .ph-a');if(!a)return;a.classList.add('keluar');setTimeout(function(){noA++;kartu();},1050);}
 var lama='';
 function gambar(){var h,x,y;try{x=kas();y=inv();var z=agenda();daftarA=z;h=tegak('kas',x)+tegak('inv',y)+datar(z);}catch(e){console.warn(e);return;}
- var tanda=h+JSON.stringify([x,y,z.map(function(o){return [o.ev,o.i.diff];})]);if(tanda===lama)return;lama=tanda;data={kas:x[1],inv:y[1]};$('ph').innerHTML=h+'<div class="ph-k">'+['Kas','Inventaris','Pengingat'].map(function(n,i){return '<button type="button" data-go="'+['kas','inventory','reminder'][i]+'"><svg viewBox="0 0 24 24"><path d="'+IK[i]+'"/></svg>'+n+'</button>';}).join('')+'</div>';isi('kas');isi('inv');kartu();}
+ var tanda=h+JSON.stringify([x,y,z.map(function(o){return [o.ev,o.i.diff];})]);if(tanda===lama)return;lama=tanda;data={kas:x[1],inv:y[1]};$('ph').innerHTML=h+'<div class="ph-k">'+['Kas','Inventaris','Pengingat'].map(function(n,i){return '<div><button type="button" data-go="'+['kas','inventory','reminder'][i]+'"><svg viewBox="0 0 24 24"><path d="'+IK[i]+'"/></svg>'+n+'</button><button type="button" data-add="'+['kas','inventory','reminder'][i]+'" aria-label="Tambah '+n+'">+</button></div>';}).join('')+'</div>';isi('kas');isi('inv');kartu();}
 function hitung(){document.querySelectorAll('#ph [data-t]').forEach(function(b){var d=Math.max(0,Math.floor((b.dataset.t-Date.now())/1000));b.textContent=[Math.floor(d/3600),Math.floor(d/60)%60,d%60].map(function(v){return String(v).padStart(2,'0');}).join(' : ');});}
 setInterval(function(){maju('kas');},2500);
 setInterval(function(){maju('inv');},3200);
@@ -11343,6 +11346,7 @@ $('ph').addEventListener('click',function(e){var b=e.target.closest('[data-bln]'
 setInterval(function(){gambar();hitung();},1000);
 var sentuh=0;['pointerdown','keydown','touchend'].forEach(function(n){document.addEventListener(n,function(){sentuh=Date.now();},true);});
 var asli=window.switchActiveApp;window.switchActiveApp=function(a){if(Date.now()-sentuh<1200)root.classList.remove('ph-on');return asli.apply(this,arguments);};
+$('ph').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(!b)return;var a=b.dataset.add;root.classList.remove('ph-on');history.pushState({ph:1},'');switchActiveApp(a);({kas:openTxModal,inventory:openInvUnitModal,reminder:openReminderModal})[a](null);});
 $('ph').onclick=function(e){var b=e.target.closest('[data-go]');if(!b)return;root.classList.remove('ph-on');history.pushState({ph:1},'');switchActiveApp(b.dataset.go);scrollTo(0,0);};
 var h=document.createElement('button');h.type='button';h.id='ph-home';h.textContent='‹ Kembali';h.onclick=function(){root.classList.add('ph-on');scrollTo(0,0);};
 window.addEventListener('popstate',function(){root.classList.add('ph-on');});
