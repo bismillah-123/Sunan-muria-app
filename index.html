@@ -1693,7 +1693,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                     <select id="cetak-tahun" class="ct-isian" aria-label="Tahun"></select>
                     <div class="ct-grid" id="cetak-bulan"></div>
                 </div>
-                <div id="cetak-divisi"><p class="ct-tanya">Pilih divisi</p><div class="ct-grid" id="cetak-divisi-list"></div></div>
+                <div id="cetak-divisi"><p class="ct-tanya">Pilih divisi</p><div class="ct-grid" id="cetak-divisi-list"></div><p class="ct-tanya">Kelompokkan alat</p><select id="cetak-grup" class="ct-isian" aria-label="Kelompokkan alat"><option value="">Campur semua</option><option value="divisi">Per divisi</option><option value="tempat">Per tempat penyimpanan</option></select></div>
                 <div class="ct-grid"><button type="button" class="ct-kecil" onclick="cetakSemua(true)">Pilih semua</button><button type="button" class="ct-kecil" onclick="cetakSemua(false)">Kosongkan</button></div>
                 <div class="ct-grid"><button type="button" class="ct-kecil" onclick="cetakLangkah(1)">Kembali</button><button type="button" class="ct-btn" onclick="cetakLangkah(3)">Lanjut</button></div>
             </div>
@@ -1703,6 +1703,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
                 <input type="range" min="60" max="160" step="5" value="100" aria-label="Geser ukuran font" class="jpg-font-scale-slider" oninput="setJpgFontScale(this.value)">
                 <label class="ct-cek"><input type="checkbox" id="cetak-qr-on"> Tambahkan QR Code</label>
                 <input type="text" id="cetak-qr-url" class="ct-isian" placeholder="https://alamat-web-anda" aria-label="Isi QR Code">
+                <select id="cetak-qr-pos" class="ct-isian" aria-label="Posisi QR Code"><option value="atas">QR di paling atas</option><option value="bawah">QR di paling bawah</option></select>
                 <div class="ct-grid"><button type="button" class="ct-kecil" onclick="cetakLangkah(2)">Kembali</button><button type="button" class="ct-btn" id="cetak-jalan" onclick="cetakJalan()">Cetak</button></div>
             </div>
         </div>
@@ -7143,18 +7144,51 @@ return req('./index');})();
             };
         }
 
+        // ---------- JPG multi-halaman, posisi QR, pengelompokan inventaris ----------
+        function unduhHalaman(halaman, nama) {
+            const n = halaman.length;
+            halaman.forEach((h, i) => {
+                if (n > 1) { h.ctx.fillStyle = '#475569'; h.ctx.font = '12px Inter, sans-serif'; h.ctx.fillText(`Halaman ${i + 1} dari ${n}`, 50, h.canvas.height - 18); }
+                setTimeout(() => {
+                    const a = document.createElement('a');
+                    a.href = h.canvas.toDataURL('image/jpeg', 0.94);
+                    a.download = `${nama}${n > 1 ? '_hal' + (i + 1) : ''}.jpg`;
+                    document.body.appendChild(a); a.click(); a.remove();
+                }, i * 600);
+            });
+            showToast(n > 1 ? `${n} lembar JPG diunduh. Bila browser bertanya, izinkan unduh beberapa file.` : 'Gambar JPG (F4) berhasil diunduh!');
+        }
+        function kelompokInv(items, mode) {
+            if (!mode) return [{ nama: '', items }];
+            const peta = new Map();
+            items.forEach(it => {
+                const nama = mode === 'divisi' ? getDivisionName(it.divisionId) : String(it.note || '').trim() || 'Tanpa tempat';
+                const k = nama.toLowerCase();
+                if (!peta.has(k)) peta.set(k, { nama, items: [] });
+                peta.get(k).items.push(it);
+            });
+            return [...peta.values()].sort((a, b) => (a.nama === 'Tanpa tempat') - (b.nama === 'Tanpa tempat') || a.nama.localeCompare(b.nama, 'id'));
+        }
+
         // Perubahan 3: Canvas Download JPG (F4) Kas menampilkan rincian Kas Awal, Pemasukan, Pengeluaran & Kas Akhir per akun
         function downloadReportAsF4Jpg(dataset) {
             const F4_W = 1240;
             const F4_H = 1903;
-            const canvas = document.createElement('canvas');
-            canvas.width = F4_W;
-            canvas.height = F4_H;
-            const ctx = canvas.getContext('2d');
-            applyJpgFontScale(ctx, F4_W);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, F4_W, F4_H);
+            const halaman = [];
+            let canvas, ctx;
+            const qrBawah = !!(dataset.qrUrl && dataset.qrBawah), qrAtas = !!(dataset.qrUrl && !dataset.qrBawah);
+            const batasBawah = F4_H - (qrBawah ? 160 : 50);
+            const lembarBaru = () => {
+                canvas = document.createElement('canvas');
+                canvas.width = F4_W; canvas.height = F4_H;
+                ctx = canvas.getContext('2d');
+                applyJpgFontScale(ctx, F4_W);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, F4_W, F4_H);
+                if (qrBawah) msmDrawQr(ctx, dataset.qrUrl, F4_W - 180, F4_H - 150, 130);
+                halaman.push({ canvas, ctx });
+            };
+            lembarBaru();
 
             // Header Hijau Emerald
             ctx.fillStyle = '#0a224a';
@@ -7163,12 +7197,12 @@ return req('./index');})();
 
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 30px Inter, sans-serif';
-            ctx.fillText(`Kas Media Sunan Muria — ${dataset.periodTitle}`, 50, 70, dataset.qrUrl ? F4_W - 240 : F4_W - 100);
+            ctx.fillText(`Kas Media Sunan Muria — ${dataset.periodTitle}`, 50, 70, qrAtas ? F4_W - 240 : F4_W - 100);
 
             ctx.fillStyle = '#9bcfff';
             ctx.font = '15px Inter, sans-serif';
-            ctx.fillText(`Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 108, dataset.qrUrl ? F4_W - 240 : F4_W - 100);
-            if (dataset.qrUrl) msmDrawQr(ctx, dataset.qrUrl, F4_W - 180, 8, 130);
+            ctx.fillText(`Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 108, qrAtas ? F4_W - 240 : F4_W - 100);
+            if (qrAtas) msmDrawQr(ctx, dataset.qrUrl, F4_W - 180, 8, 130);
 
             // 4 Kartu Ringkasan Total Keseluruhan
             const cardY = 168;
@@ -7290,6 +7324,7 @@ return req('./index');})();
             curY += 96 + 46;
 
             if (dataset.renderPart !== 'diagram') {
+                const kepalaTabel = () => {
                 ctx.fillStyle = '#0a224a';
                 ctx.fillRect(50, curY, F4_W - 100, 38);
 
@@ -7302,10 +7337,11 @@ return req('./index');})();
                 ctx.fillText('NOMINAL', 1030, curY + 24, 160);
 
                 curY += 38;
-                const bottomLimit = F4_H - 95;
+                };
+                if (curY + 80 > batasBawah) { lembarBaru(); curY = 50; }
+                kepalaTabel();
                 const rowHeight = 35;
-                const maxRows = Math.max(1, Math.floor((bottomLimit - curY) / rowHeight));
-                const txsToDraw = dataset.transactions.slice(0, maxRows);
+                const txsToDraw = dataset.transactions;
 
                 if (txsToDraw.length === 0) {
                     ctx.fillStyle = '#1373dc';
@@ -7313,6 +7349,7 @@ return req('./index');})();
                     ctx.fillText('Tidak ada transaksi tercatat pada periode & bagian ini.', 64, curY + 36);
                 } else {
                     txsToDraw.forEach((t, idx) => {
+                        if (curY + rowHeight > batasBawah) { lembarBaru(); curY = 50; kepalaTabel(); }
                         if (idx % 2 === 1) {
                             ctx.fillStyle = '#f8fafc';
                             ctx.fillRect(50, curY, F4_W - 100, rowHeight);
@@ -7363,28 +7400,10 @@ return req('./index');})();
                         curY += rowHeight;
                     });
 
-                    if (dataset.transactions.length > maxRows) {
-                        ctx.fillStyle = '#0d58b0';
-                        ctx.font = 'bold 12px Inter, sans-serif';
-                        ctx.fillText(`* Menampilkan ${maxRows} dari ${dataset.transactions.length} transaksi (Gunakan Cetak Langsung / Excel untuk seluruh halaman).`, 50, curY + 22);
-                    }
                 }
             }
 
-            ctx.fillStyle = '#f1f5f9';
-            ctx.fillRect(0, F4_H - 52, F4_W, 52);
-            ctx.fillStyle = '#0d52a3';
-            ctx.font = 'bold 12px Inter, sans-serif';
-            ctx.fillText('Dokumen Resmi Kas Media Sunan Muria — Ukuran Presisi Kertas F4 (215 x 330 mm)', 50, F4_H - 22);
-
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
-            const a = document.createElement('a');
-            a.href = dataUrl;
-            a.download = `Laporan_Kas_F4_${dataset.periodTitle.replace(/\s+/g, '_')}.jpg`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            showToast('Gambar JPG Laporan Kas (F4) berhasil diunduh!');
+            unduhHalaman(halaman, `Laporan_Kas_F4_${dataset.periodTitle.replace(/\s+/g, '_')}`);
         }
 
         // ==================== CETAK & UNDUH: format -> data -> font & QR ====================
@@ -7445,13 +7464,18 @@ return req('./index');})();
                 data = {
                     items: (invState.items || []).filter(it => semua || pilih.includes(it.divisionId)),
                     title: semua ? 'Semua Divisi' : pilih.map(getDivisionName).join(', '),
-                    qrUrl
+                    qrUrl,
+                    grup: document.getElementById('cetak-grup').value,
+                    qrBawah: document.getElementById('cetak-qr-pos').value === 'bawah'
                 };
                 model = modelInventaris(data);
+                model.qrBawah = data.qrBawah;
             } else {
                 data = buildMultiMonthReportDataset(document.getElementById('cetak-tahun').value, pilih);
                 data.qrUrl = qrUrl;
+                data.qrBawah = document.getElementById('cetak-qr-pos').value === 'bawah';
                 model = modelKas(data);
+                model.qrBawah = data.qrBawah;
             }
             closeCetak();
             if (cetak.format === 'jpg') (cetak.inv ? downloadInventoryAsF4Jpg : downloadReportAsF4Jpg)(data);
@@ -7485,13 +7509,15 @@ return req('./index');})();
         function modelInventaris(d) {
             const jml = (arr) => arr.reduce((s, x) => s + (Number(x.qty) || 1), 0);
             return {
+                kelompok: !!d.grup,
                 judul: `Inventaris Media Sunan Muria — ${d.title}`, berkas: 'Laporan_Inventaris_' + namaBerkas(d.title), qrUrl: d.qrUrl, ttd: ['Ketua', 'Penanggung Jawab Inventaris'],
                 ringkas: [['Total Unit', jml(d.items)], ...(invState.conditions || DEFAULT_CONDITIONS).map(c => [c.label, jml(d.items.filter(it => it.status === c.id))])],
-                tabel: [{
-                    judul: 'Daftar Barang', uang: [], total: [6],
+                tabel: kelompokInv(d.items, d.grup).map(g => ({
+                    judul: d.grup ? `${d.grup === 'divisi' ? 'Divisi' : 'Tempat'}: ${g.nama}` : 'Daftar Barang', uang: [], total: [6],
+                    lembar: d.grup ? g.nama : 'Daftar Barang',
                     kepala: ['No', 'Kode', 'Nama Unit', 'Divisi', 'Lokasi/Catatan', 'Penanggung Jawab', 'Jml', 'Kondisi'],
-                    baris: d.items.map((it, i) => [i + 1, it.code || '-', it.name, getDivisionName(it.divisionId), it.note || '-', it.pic || '-', Number(it.qty) || 1, getConditionObj(it.status).label])
-                }]
+                    baris: g.items.map((it, i) => [i + 1, it.code || '-', it.name, getDivisionName(it.divisionId), it.note || '-', it.pic || '-', Number(it.qty) || 1, getConditionObj(it.status).label])
+                }))
             };
         }
 
@@ -7502,10 +7528,11 @@ return req('./index');})();
             sheet.innerHTML = `<div style="zoom:${jpgFontScalePercent / 100};font-size:12px;color:#0a1f44">
                 <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:16px">
                     <div><h1 style="font-size:20px;font-weight:800">${escapeHTML(m.judul)}</h1><p>${tanggalCetak()}</p></div>
-                    ${m.qrUrl ? msmQrSvg(m.qrUrl) : ''}
+                    ${m.qrUrl && !m.qrBawah ? msmQrSvg(m.qrUrl) : ''}
                 </div>
                 ${tabel(m.ringkas.map(r => r[0]), [m.ringkas.map(r => isiSel(r[1], m.ringkasUang))])}
                 ${m.tabel.map(t => `<h3 style="font-weight:800;margin-bottom:6px">${escapeHTML(t.judul)}</h3>` + tabel(t.kepala, t.baris.map(b => b.map((v, i) => isiSel(v, t.uang.includes(i)))))).join('')}
+                ${m.qrUrl && m.qrBawah ? `<div style="display:flex;justify-content:flex-end">${msmQrSvg(m.qrUrl)}</div>` : ''}
             </div>`;
             setTimeout(() => window.print(), 250);
         }
@@ -7576,13 +7603,14 @@ return req('./index');})();
                 return tbl(lebar, kepala + isi + total, true);
             };
             const judulBagian = (teks) => par(run(teks, { b: true, sz: sz + 6, warna: '0D3E7C' }), { atas: 280, bawah: 100, lanjut: true });
-            const qr = m.qrUrl ? par(`<w:r><w:drawing><wp:inline><wp:extent cx="1100000" cy="1100000"/><wp:docPr id="1" name="QR"/>${gambar('rId1')}</wp:inline></w:drawing></w:r>`, { rata: 'right', bawah: 0 }) : par('', { bawah: 0 });
+            const qrGambar = m.qrUrl ? par(`<w:r><w:drawing><wp:inline><wp:extent cx="1100000" cy="1100000"/><wp:docPr id="1" name="QR"/>${gambar('rId1')}</wp:inline></w:drawing></w:r>`, { rata: 'right', bawah: 0 }) : par('', { bawah: 0 });
+            const qr = m.qrBawah ? par('', { bawah: 0 }) : qrGambar;
             const kop = tbl([LEBAR - 2200, 2200], tr(sel(LEBAR - 2200, par(run(ORG, { b: true, sz: sz + 4, warna: '1579E6' }), { bawah: 20 }) + par(run(m.judul, { b: true, sz: sz + 18 }), { bawah: 20 }) + par(run(tanggalCetak(), { warna: '475569' }), { bawah: 0 })) + sel(2200, qr)), false) + par('', { garis: true });
             const lk = m.ringkas.map(() => Math.floor(LEBAR / m.ringkas.length));
             const ringkas = tbl(lk, tr(m.ringkas.map((r, i) => sel(lk[i], par(run(r[0].toUpperCase(), { b: true, sz: sz - 2, warna: '0D5BB5' }), { rata: 'center', bawah: 20 }) + par(run(isiSel(r[1], m.ringkasUang), { b: true, sz: sz + 10, warna: r[0] === 'Total Pengeluaran' ? 'B91C1C' : '0A1F44' }), { rata: 'center', bawah: 0 }), 'EAF6FF')).join('')), true);
             const separuh = Math.floor(LEBAR / 2);
             const ttd = tbl([separuh, separuh], tr(m.ttd.map((j, i) => sel(separuh, par(run(i ? 'Dibuat oleh,' : 'Mengetahui,'), { rata: 'center', lanjut: true }) + par(run(j, { b: true }), { rata: 'center', bawah: 900, lanjut: true }) + par(run('( ______________________ )'), { rata: 'center', bawah: 0 }))).join('')), false);
-            const badan = kop + judulBagian('Ringkasan') + ringkas + m.tabel.map(t => judulBagian(t.judul) + tabelData(t)).join('') + par('', { bawah: 300, lanjut: true }) + ttd + par('', { bawah: 0 });
+            const badan = kop + judulBagian('Ringkasan') + ringkas + m.tabel.map(t => judulBagian(t.judul) + tabelData(t)).join('') + par('', { bawah: 300, lanjut: true }) + ttd + (m.qrUrl && m.qrBawah ? qrGambar : par('', { bawah: 0 }));
             const NSW = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
             const kolomHal = (f) => `<w:fldSimple w:instr=" ${f} ">${run('1', { sz: 16 })}</w:fldSimple>`;
             const berkas = {
@@ -7661,7 +7689,9 @@ return req('./index');})();
                 semua.push(l);
                 return l;
             };
-            if (m.tabel.length > 1) {
+            if (m.kelompok && m.tabel.length) {
+                m.tabel.forEach((t, i) => buat(`${i + 1}. ${t.lembar}`.replace(/[\[\]:*?\/\\&<>"']/g, ' ').slice(0, 31), t, i === 0));
+            } else if (m.tabel.length > 1) {
                 buat('Ringkasan', m.tabel[0], true);
                 buat('Transaksi', m.tabel[1], false);
             } else {
@@ -8464,20 +8494,27 @@ return req('./index');})();
 
         // ==================== 21. CETAK & DOWNLOAD JPG INVENTARIS RASIO KERTAS F4 ====================
         function downloadInventoryAsF4Jpg(selection) {
-            const { items: filteredItems, title: divTitle, qrUrl } = selection;
+            const { items: filteredItems, title: divTitle, qrUrl, qrBawah, grup } = selection;
             const totalUnits = filteredItems.reduce((s, x) => s + (Number(x.qty) || 1), 0);
             const conditions = invState.conditions || DEFAULT_CONDITIONS;
 
             const F4_W = 1240;
             const F4_H = 1903;
-            const canvas = document.createElement('canvas');
-            canvas.width = F4_W;
-            canvas.height = F4_H;
-            const ctx = canvas.getContext('2d');
-            applyJpgFontScale(ctx, F4_W);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, F4_W, F4_H);
+            const halaman = [];
+            let canvas, ctx;
+            const atas = !!(qrUrl && !qrBawah), bawah = !!(qrUrl && qrBawah);
+            const batasBawah = F4_H - (bawah ? 160 : 50);
+            const lembarBaru = () => {
+                canvas = document.createElement('canvas');
+                canvas.width = F4_W; canvas.height = F4_H;
+                ctx = canvas.getContext('2d');
+                applyJpgFontScale(ctx, F4_W);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, F4_W, F4_H);
+                if (bawah) msmDrawQr(ctx, qrUrl, F4_W - 180, F4_H - 150, 130);
+                halaman.push({ canvas, ctx });
+            };
+            lembarBaru();
 
             // Header Gelap Slate
             ctx.fillStyle = '#091b3b';
@@ -8486,12 +8523,12 @@ return req('./index');})();
 
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 30px Inter, sans-serif';
-            ctx.fillText(`Inventaris Media Sunan Muria — ${divTitle}`, 50, 72, qrUrl ? F4_W - 240 : F4_W - 100);
+            ctx.fillText(`Inventaris Media Sunan Muria — ${divTitle}`, 50, 72, atas ? F4_W - 240 : F4_W - 100);
 
             ctx.fillStyle = '#add8ff';
             ctx.font = '15px Inter, sans-serif';
-            ctx.fillText(`Total Aset: ${totalUnits} Unit (${filteredItems.length} Jenis Alat)  •  Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 110, qrUrl ? F4_W - 240 : F4_W - 100);
-            if (qrUrl) msmDrawQr(ctx, qrUrl, F4_W - 180, 10, 130);
+            ctx.fillText(`Total Aset: ${totalUnits} Unit (${filteredItems.length} Jenis Alat)  •  Dicetak: ${formatIndoDate(new Date().toISOString().slice(0, 10))}`, 50, 110, atas ? F4_W - 240 : F4_W - 100);
+            if (atas) msmDrawQr(ctx, qrUrl, F4_W - 180, 10, 130);
 
             // Kartu Ringkasan Kondisi
             let curY = 175;
@@ -8539,6 +8576,7 @@ return req('./index');})();
             const cardRows = Math.ceil(summaryList.length / cardCols);
             curY += cardRows * cardH + (cardRows - 1) * gap + 26;
 
+            const kepalaTabel = () => {
             // Header Tabel Inventaris
             ctx.fillStyle = '#091b3b';
             ctx.fillRect(50, curY, F4_W - 100, 38);
@@ -8552,17 +8590,30 @@ return req('./index');})();
             ctx.fillText('KONDISI', 1075, curY + 24, 115);
 
             curY += 38;
-            const bottomLimit = F4_H - 85;
+            };
+            kepalaTabel();
             const rowHeight = 36;
-            const maxRows = Math.max(1, Math.floor((bottomLimit - curY) / rowHeight));
-            const itemsToDraw = filteredItems.slice(0, maxRows);
+            const pindah = () => { lembarBaru(); curY = 50; kepalaTabel(); };
+            const judulKelompok = (g, lanjut) => {
+                ctx.fillStyle = '#d8efff';
+                ctx.fillRect(50, curY, F4_W - 100, rowHeight);
+                ctx.fillStyle = '#0a224a';
+                ctx.font = 'bold 14px Inter, sans-serif';
+                const unit = g.items.reduce((n, x) => n + (Number(x.qty) || 1), 0);
+                ctx.fillText(`${grup === 'divisi' ? 'DIVISI' : 'TEMPAT'}: ${g.nama}  (${unit} unit)${lanjut ? ' — lanjutan' : ''}`, 64, curY + 23, F4_W - 130);
+                curY += rowHeight;
+            };
+            const itemsToDraw = filteredItems;
 
             if (itemsToDraw.length === 0) {
                 ctx.fillStyle = '#1373dc';
                 ctx.font = '15px Inter, sans-serif';
                 ctx.fillText('Belum ada data unit inventaris pada cakupan divisi ini.', 64, curY + 36);
             } else {
-                itemsToDraw.forEach((it, idx) => {
+                kelompokInv(itemsToDraw, grup).forEach(g => {
+                if (grup) { if (curY + rowHeight * 2 > batasBawah) pindah(); judulKelompok(g, false); }
+                g.items.forEach((it, idx) => {
+                    if (curY + rowHeight > batasBawah) { pindah(); if (grup) judulKelompok(g, true); }
                     if (idx % 2 === 1) {
                         ctx.fillStyle = '#f8fafc';
                         ctx.fillRect(50, curY, F4_W - 100, rowHeight);
@@ -8600,27 +8651,10 @@ return req('./index');})();
                     curY += rowHeight;
                 });
 
-                if (filteredItems.length > maxRows) {
-                    ctx.fillStyle = '#0d58b0';
-                    ctx.font = 'bold 12px Inter, sans-serif';
-                    ctx.fillText(`* Menampilkan ${maxRows} dari ${filteredItems.length} unit (Gunakan Cetak Langsung untuk seluruh halaman).`, 50, curY + 22);
-                }
+                });
             }
 
-            ctx.fillStyle = '#f1f5f9';
-            ctx.fillRect(0, F4_H - 52, F4_W, 52);
-            ctx.fillStyle = '#0d52a3';
-            ctx.font = 'bold 12px Inter, sans-serif';
-            ctx.fillText('Dokumen Resmi Inventaris Media Sunan Muria — Ukuran Presisi Kertas F4 (215 x 330 mm)', 50, F4_H - 22);
-
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
-            const a = document.createElement('a');
-            a.href = dataUrl;
-            a.download = `Laporan_Inventaris_F4_${divTitle.replace(/\s+/g, '_')}.jpg`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            showToast('Gambar JPG Laporan Inventaris (F4) berhasil diunduh!');
+            unduhHalaman(halaman, `Laporan_Inventaris_F4_${divTitle.replace(/\s+/g, '_')}`);
         }
 
 
