@@ -1023,7 +1023,8 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
             <!-- ========================================================================================= -->
             <!-- ==================== KONTEN UTAMA APLIKASI 1: PENCATATAN KAS ============================ -->
             <!-- ========================================================================================= -->
-            <div id="kas-app-content" class="space-y-5">
+            <div id="ph"></div>
+<div id="kas-app-content" class="space-y-5">
 
                 <!-- 2. BAR PENCARIAN & FILTER TRANSAKSI -->
                 <section>
@@ -2405,9 +2406,11 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
 
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                     <div class="sm:col-span-8">
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Lokasi Kegiatan</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Kegiatan</label>
                         <input type="text" id="rem-event-desc" placeholder="Contoh: Halaman Masjid Sunan Muria" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
                     </div>
+<div><label class="block text-xs font-bold text-slate-700 mb-1">Tempat</label><input type="text" id="rem-event-place" maxlength="80" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+<div><label class="block text-xs font-bold text-slate-700 mb-1">Foto agenda (boleh kosong)</label><input type="file" id="rem-event-photo" accept="image/*" class="w-full text-xs"></div>
                     <div class="sm:col-span-4">
                         <label for="rem-event-time" class="block text-xs font-bold text-slate-700 mb-1">Jam Mulai (WIB)</label>
                         <input type="time" id="rem-event-time" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold font-mono-num focus:outline-none focus:ring-2 focus:ring-indigo-600">
@@ -9358,6 +9361,7 @@ return req('./index');})();
                 document.getElementById('rem-event-title').value = ev.title || '';
                 document.getElementById('rem-event-date').value = ev.date || '';
                 document.getElementById('rem-event-desc').value = ev.description || '';
+phIsiForm(ev);
                 document.getElementById('rem-event-time').value = ev.time || '';
                 document.getElementById('rem-event-timeend').value = ev.timeEnd || '';
                 (ev.rules || []).forEach(r => addReminderRuleRow(r.daysBefore, r.message));
@@ -9370,6 +9374,7 @@ return req('./index');})();
                 const defaultDate = presetDate || remToYMD(new Date(Date.now() + 7 * 86400000));
                 document.getElementById('rem-event-date').value = defaultDate;
                 document.getElementById('rem-event-desc').value = '';
+phIsiForm({});
                 document.getElementById('rem-event-time').value = '';
                 document.getElementById('rem-event-timeend').value = '';
                 addReminderRuleRow(7, 'Sudah buat pamflet?');
@@ -9653,7 +9658,9 @@ return req('./index');})();
                 date,
                 time,
                 timeEnd,
-                description,
+                place: document.getElementById('rem-event-place').value.trim(),
+photo: phFoto,
+description,
                 rules,
                 repeat: repeatResult.repeat
             };
@@ -11242,6 +11249,68 @@ function mulai(){
  })();
 }
 var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';j.onload=mulai;document.body.appendChild(j);
+})();
+</script>
+<style>
+#ph{display:none}
+html.mode-pro.ph-on #ph{display:flex;flex-direction:column;gap:12px}
+html.mode-pro.ph-on :is(#kas-app-content,#inv-app-content,#rem-app-content,#kas-header-subpanel,#inv-header-subpanel,#rem-header-subpanel){display:none!important}
+html.mode-pro.ph-on #main-app-header{position:sticky;top:0;z-index:40}
+#ph-home{display:none;margin-top:6px;padding:4px 14px;border-radius:99px;border:1px solid currentColor;font-size:12px;font-weight:700}
+html.mode-pro:not(.ph-on) #ph-home{display:inline-block}
+.ph-c{background:#fff;color:#0a1f44;border-radius:18px;padding:12px 14px;box-shadow:0 8px 22px -12px rgba(10,34,74,.45)}
+.ph-c h3{font-size:13px;font-weight:800;color:#0d5bb5}
+.ph-v{height:58px;overflow:hidden}.ph-v>div>div{height:58px;display:flex;flex-direction:column;justify-content:center}
+.ph-v b{font-size:22px;font-weight:800}.ph-v span{font-size:12px}
+.ph-h{overflow:hidden}.ph-h>div{display:flex}.ph-h>div>div{flex:0 0 100%;min-width:0}
+.ph-r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.ph-r>*{aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+.ph-r img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-t{background:#0d3e7c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;gap:4px}
+.ph-t b{font-size:clamp(18px,6vw,30px);font-variant-numeric:tabular-nums}
+.ph-k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ph-k button{aspect-ratio:1;max-height:120px;border:0;border-radius:18px;background:#0d5bb5;color:#fff;font-weight:800;font-size:12px}
+.ph-k svg{display:block;margin:0 auto 6px;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.8}
+</style>
+<script>
+var phFoto='';
+function phIsiForm(ev){phFoto=ev.photo||'';document.getElementById('rem-event-place').value=ev.place||'';document.getElementById('rem-event-photo').value='';}
+(function(){
+var $=function(i){return document.getElementById(i);},root=document.documentElement;
+$('rem-event-photo').onchange=function(){var f=this.files[0];if(!f)return;var im=new Image();im.onload=function(){var k=Math.min(1,640/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);phFoto=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(im.src);};im.src=URL.createObjectURL(f);};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+function rp(n){return 'Rp '+Math.round(n).toLocaleString('id-ID');}
+function svg(d){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><rect width="120" height="90" fill="#b9deff"/><circle cx="92" cy="22" r="9" fill="#fff"/><path fill="#0d3e7c" d="'+d+'"/></svg>');}
+var SIL=[svg('M0 90V66L32 30L52 56L74 36L120 74V90Z'),svg('M0 90V56H14V40H30V62H40V28H56V50H68V36H86V58H96V46H112V62H120V90Z'),svg('M0 90V70L12 42L24 70L36 34L50 70L62 46L74 70L88 30L102 70L112 48L120 70V90Z')];
+var IK=['M3 7h18v12H3zM3 10h18M16 15h2','M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9','M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4'];
+function kas(){var d=new Date(),ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),m=0,k=0,kat={};
+ (appState.transactions||[]).forEach(function(t){if(!t.date||t.date.indexOf(ym)!==0)return;var n=Number(t.amount)||0;if(t.type==='in')m+=n;else if(t.type==='out'){k+=n;var c=t.category||'Lainnya';kat[c]=(kat[c]||0)+n;}});
+ return ['Kas '+d.toLocaleDateString('id-ID',{month:'long',year:'numeric'}),[['Pemasukan',rp(m)],['Pengeluaran',rp(k)]].concat(Object.keys(kat).map(function(c){return ['Pengeluaran '+c,rp(kat[c])];}))];}
+function inv(){var it=invState.items||[],u=function(a){return a.reduce(function(n,x){return n+(Number(x.qty)||0);},0)+' unit';};
+ return ['Inventaris',[['Total alat',u(it)]].concat((invState.conditions||DEFAULT_CONDITIONS).map(function(c){return [c.id==='normal'?'Alat sehat':'Alat '+c.label.toLowerCase(),u(it.filter(function(x){return x.status===c.id;}))];}))];}
+function agenda(){return (appState.reminders||[]).map(function(ev){var i=getReminderInfo(ev);return {ev:ev,i:i};}).filter(function(o){return !o.i.finished&&(o.ev.rules||[]).some(function(r){return isRuleTriggered(o.i,r);});}).sort(function(a,b){return a.i.diff-b.i.diff;});}
+function tegak(x){return '<section class="ph-c"><h3>'+esc(x[0])+'</h3><div class="ph-v"><div data-y>'+x[1].map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>';}).join('')+'</div></div></section>';}
+function datar(list){if(!list.length)return '<section class="ph-c"><h3>Pengingat</h3><p>Belum ada kegiatan dalam rentang pengingat.</p></section>';
+ return '<section class="ph-c"><h3>Pengingat</h3><div class="ph-h"><div data-x>'+list.map(function(o,n){var e=o.ev,tg=new Date(o.i.nextDate+'T'+(e.time||'00:00').slice(0,5)+':00');
+  return '<div><div class="ph-r"><div><img alt="" src="'+esc(/^data:image\//.test(e.photo||'')?e.photo:SIL[n%3])+'"></div><div class="ph-t"><span>'+esc(tg.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</span><b data-t="'+tg.getTime()+'"></b><span>jam : menit : detik</span></div></div><b>'+esc(e.title)+'</b><p>'+esc(e.description)+'</p><p>'+(e.place?'Tempat: '+esc(e.place):'')+'</p></div>';}).join('')+'</div></div></section>';}
+var lama='';
+function gambar(){var h;try{h=tegak(kas())+tegak(inv())+datar(agenda());}catch(e){console.warn(e);return;}
+ if(h===lama)return;lama=h;$('ph').innerHTML=h+'<div class="ph-k">'+['Kas','Inventaris','Pengingat'].map(function(n,i){return '<button type="button" data-go="'+['kas','inventory','reminder'][i]+'"><svg viewBox="0 0 24 24"><path d="'+IK[i]+'"/></svg>'+n+'</button>';}).join('')+'</div>';hitung();}
+function hitung(){document.querySelectorAll('#ph [data-t]').forEach(function(b){var d=Math.max(0,Math.floor((b.dataset.t-Date.now())/1000));b.textContent=[Math.floor(d/3600),Math.floor(d/60)%60,d%60].map(function(v){return String(v).padStart(2,'0');}).join(' : ');});}
+function geser(sel,sumbu){document.querySelectorAll(sel).forEach(function(t){
+ if(!t.dataset.n){t.dataset.n=t.children.length;t.dataset.i=0;if(t.children.length>1)t.appendChild(t.firstElementChild.cloneNode(true));}
+ var n=+t.dataset.n;if(n<2)return;var i=+t.dataset.i+1;
+ var ke=function(v,halus){t.style.transition=halus?'transform .45s':'none';t.style.transform=sumbu==='Y'?'translateY('+(-58*v)+'px)':'translateX('+(-100*v)+'%)';};
+ ke(i,true);t.dataset.i=i%n;if(i===n)setTimeout(function(){ke(0,false);},500);});}
+setInterval(function(){geser('#ph [data-y]','Y');},2000);
+setInterval(function(){geser('#ph [data-x]','X');},3500);
+setInterval(function(){gambar();hitung();},1000);
+var sentuh=0;['pointerdown','keydown','touchend'].forEach(function(n){document.addEventListener(n,function(){sentuh=Date.now();},true);});
+var asli=window.switchActiveApp;window.switchActiveApp=function(a){if(Date.now()-sentuh<1200)root.classList.remove('ph-on');return asli.apply(this,arguments);};
+$('ph').onclick=function(e){var b=e.target.closest('[data-go]');if(!b)return;root.classList.remove('ph-on');switchActiveApp(b.dataset.go);scrollTo(0,0);};
+var h=document.createElement('button');h.type='button';h.id='ph-home';h.textContent='Beranda';h.onclick=function(){root.classList.add('ph-on');scrollTo(0,0);};
+document.querySelector('#main-app-header .hdr-titles').appendChild(h);
+root.classList.add('ph-on');gambar();
 })();
 </script>
 </body>
