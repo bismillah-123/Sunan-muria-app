@@ -11258,7 +11258,7 @@ var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/
 <style>
 #ph{display:none}
 html.mode-pro.ph-on #ph{display:grid;gap:12px;padding-bottom:96px}
-@media(min-width:900px){html.mode-pro.ph-on #ph{grid-template-columns:1.3fr 1fr;align-items:start}#ph>.utama{grid-row:span 2}}
+@media(min-width:900px){html.mode-pro.ph-on #ph{grid-template-columns:1.3fr 1fr;align-items:stretch}#ph>.utama{grid-row:span 2;display:flex;flex-direction:column}#ph-ag{flex:1;display:flex;flex-direction:column}#ph-ag .ph-a{flex:1}}
 html.mode-pro.ph-on :is(#kas-app-content,#inv-app-content,#rem-app-content,#kas-header-subpanel,#inv-header-subpanel,#rem-header-subpanel,#header-main-title,#header-main-subtitle,#hdr-print-btn){display:none!important}
 html.mode-pro.ph-on #main-app-header{position:sticky;top:0;z-index:40}
 #ph-home{display:none;margin-top:6px;padding:4px 14px;border-radius:99px;border:1px solid currentColor;font-size:12px;font-weight:700}
@@ -11282,7 +11282,10 @@ body.dark-mode .ph-c{color:#d3ecff}body.dark-mode .ph-c h3,body.dark-mode .ph-i 
 .ph-i .ingat{padding:5px 9px;border-radius:8px;background:var(--t1,#0d5bb5);color:#fff;font-weight:700}
 .ph-a.keluar .ph-i>*{animation:phInfoK .35s ease-in both;animation-delay:calc((4 - var(--i))*.07s)}
 .ph-a.keluar .ph-f{animation:phFotoK .6s .3s cubic-bezier(.7,-.3,.8,0) both}
-.ph-titik{text-align:center;letter-spacing:4px;opacity:.6}
+.ph-kepala{display:flex;align-items:center;gap:10px;min-height:76px}.ph-kepala h3{flex:1}
+.ph-balon{font-size:12px;font-weight:700;padding:5px 10px;border-radius:12px 12px 2px 12px;border:1px solid rgba(84,171,248,.45)}
+.msm-robot.ph-robot{margin:6px 8px 6px 0}.ph-robot .msm-robot-head{width:58px;height:58px}.ph-robot .msm-robot-eye{width:10px;height:23px}
+.ph-titik{display:flex;justify-content:center;align-items:center;gap:14px;letter-spacing:4px}.ph-titik button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(84,171,248,.45);background:transparent;color:inherit;font-size:18px;line-height:1;letter-spacing:0}
 @keyframes phFoto{from{opacity:0;transform:translateX(-130%) rotateY(75deg) rotate(-35deg) scale(.4)}}
 @keyframes phFotoK{from{transform:rotate(-6deg)}to{opacity:0;transform:translateX(-130%) rotateY(75deg) rotate(-35deg) scale(.4)}}
 @keyframes phInfo{from{opacity:0;transform:translateX(110%) skewX(-18deg);filter:blur(8px)}}
@@ -11292,7 +11295,7 @@ body.dark-mode .ph-c{color:#d3ecff}body.dark-mode .ph-c h3,body.dark-mode .ph-i 
 html.mode-pro.ph-on #ph-nav{display:grid}
 #ph-nav button{border:0;background:none;color:#fff;font-size:11px;font-weight:700;padding:4px 0}
 #ph-nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
-#ph-nav .tbh{justify-self:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#0d3e7c;font-size:28px;margin-top:-26px;box-shadow:0 6px 14px rgba(5,15,40,.4)}
+#ph-nav .tbh{justify-self:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#0d3e7c;font-size:28px;line-height:1;}
 #ph-menu{position:absolute;bottom:70px;right:8px;display:flex;flex-direction:column;gap:6px}#ph-menu[hidden]{display:none}
 #ph-nav #ph-menu button{background:var(--n,#0d3e7c);border-radius:99px;padding:10px 18px;font-size:13px}
 html.hemat *,html.hemat *::before,html.hemat *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.hemat .ph-i>*{filter:none!important}
@@ -11331,20 +11334,22 @@ function kartu(){var w=$('ph-ag');if(!w)return;noA=(noA+daftarA.length)%daftarA.
   tempat?'Tempat: '+esc(tempat):'',
   '<div class="ingat">'+(e.rules||[]).filter(function(r){return isRuleTriggered(o.i,r);}).map(function(r){return esc('H-'+r.daysBefore+': '+r.message);}).join('<br>')+'</div>',
   e.place!==undefined&&e.description?esc(e.description):''];
- w.innerHTML='<div class="ph-a"><div class="ph-f"><img alt="" src="'+esc(/^data:image\//.test(e.photo||'')?e.photo:SIL[noA%3])+'"></div><div class="ph-i">'+baris.map(function(t,i){return '<div style="--i:'+i+'">'+t+'</div>';}).join('')+'</div></div>'+(daftarA.length>1?'<div class="ph-titik">'+daftarA.map(function(_,i){return i===noA?'●':'○';}).join('')+'</div>':'');hitung();}
+ w.innerHTML='<div class="ph-a"><div class="ph-f"><img alt="" src="'+esc(/^data:image\//.test(e.photo||'')?e.photo:SIL[noA%3])+'"></div><div class="ph-i">'+baris.map(function(t,i){return '<div style="--i:'+i+'">'+t+'</div>';}).join('')+'</div></div>'+(daftarA.length>1?'<div class="ph-titik"><button type="button" data-geser="-1" aria-label="Sebelumnya">‹</button><span>'+daftarA.map(function(_,i){return i===noA?'●':'○';}).join('')+'</span><button type="button" data-geser="1" aria-label="Berikutnya">›</button></div>':'');hitung();}
 function ganti(arah){if(sibuk||daftarA.length<2)return;var a=document.querySelector('#ph-ag .ph-a');if(!a)return;sibuk=true;diam=0;a.classList.add('keluar');setTimeout(function(){noA+=arah;sibuk=false;kartu();},950);}
 function hitung(){document.querySelectorAll('#ph [data-t]').forEach(function(b){var x=Math.max(0,Math.floor((b.dataset.t-Date.now())/1000));b.textContent=[Math.floor(x/3600),Math.floor(x/60)%60,x%60].map(function(v){return String(v).padStart(2,'0');}).join(' : ');});}
+var robot=document.createElement('span');robot.className='msm-robot ph-robot';robot.setAttribute('aria-hidden','true');
+robot.innerHTML='<span class="msm-robot-head"><span class="msm-robot-eye"><span class="msm-robot-pupil"></span></span><span class="msm-robot-eye"><span class="msm-robot-pupil"></span></span></span>';
 function gambar(){var k,v,z;try{k=kas();v=inv();z=agenda();}catch(e){console.warn(e);return;}
  var t=JSON.stringify([ym,k,v,z.map(function(o){return [o.ev,o.i.diff];})]);if(t===tanda)return;tanda=t;daftarA=z;
  var kat=Object.keys(k.kat).map(function(c){return '<div class="ph-row"><span>'+esc(c)+'</span><b>'+rp(k.kat[c])+'</b></div>';}).join('');
- $('ph').innerHTML='<section class="ph-c app-card-surface utama"><h3>Pengingat</h3>'+(z.length?'<div id="ph-ag"></div>':'<p>Belum ada kegiatan dalam rentang pengingat.</p>')+'</section>'
+ $('ph').innerHTML='<section class="ph-c app-card-surface utama"><div class="ph-kepala"><h3>Pengingat</h3><span class="ph-balon">'+(z.length?z.length+' kegiatan menanti':'Santai dulu')+'</span></div>'+(z.length?'<div id="ph-ag"></div>':'<p>Belum ada kegiatan dalam rentang pengingat.</p>')+'</section>'
  +'<section class="ph-c app-card-surface"><div class="ph-j"><h3>Saldo Kas</h3><div><button type="button" data-bln="-1" aria-label="Bulan sebelumnya">‹</button> <input type="month" id="ph-bln" value="'+ym+'"> <button type="button" data-bln="1" aria-label="Bulan berikutnya">›</button></div></div><b class="ph-big">'+angka(k.saldo)+'</b><div class="ph-2"><div>Pemasukan<b class="masuk">'+angka(k.m)+'</b></div><div>Pengeluaran<b class="keluarU">'+angka(k.k)+'</b></div></div>'+(kat?'<details'+(rinci?' open':'')+'><summary>Rincian pengeluaran</summary>'+kat+'</details>':'')+'</section>'
  +'<section class="ph-c app-card-surface"><h3>Inventaris</h3><b class="ph-big">'+angka(v.total,1)+' unit</b><div class="ph-bar">'+v.bagian.map(function(x){return '<div style="width:'+(v.total?x[1]/v.total*100:0)+'%;background:'+x[2]+'"></div>';}).join('')+'</div><div class="ph-leg">'+v.bagian.map(function(x){return '<span><i style="background:'+x[2]+'"></i>'+esc(x[0])+' '+x[1]+'</span>';}).join('')+'</div></section>';
  var d=$('ph').querySelector('details');if(d)d.ontoggle=function(){rinci=d.open;};
- jalankan();kartu();}
+ $('ph').querySelector('.ph-kepala').appendChild(robot);jalankan();kartu();}
 var nav=document.createElement('nav');nav.id='ph-nav';
 nav.innerHTML=APP.map(function(a,i){return '<button type="button" data-go="'+a+'"><svg viewBox="0 0 24 24"><path d="'+IK[i]+'"/></svg>'+NAMA[i]+'</button>';});
-nav.innerHTML=APP.map(function(a,i){return (i===2?'<button type="button" class="tbh" aria-label="Tambah">+</button>':'')+'<button type="button" data-go="'+a+'"><svg viewBox="0 0 24 24"><path d="'+IK[i]+'"/></svg>'+NAMA[i]+'</button>';}).join('')+'<div id="ph-menu" hidden>'+APP.map(function(a,i){return '<button type="button" data-add="'+a+'">+ '+['Catatan kas','Barang','Agenda'][i]+'</button>';}).join('')+'</div>';
+nav.innerHTML=APP.map(function(a,i){return '<button type="button" data-go="'+a+'"><svg viewBox="0 0 24 24"><path d="'+IK[i]+'"/></svg>'+NAMA[i]+'</button>';}).join('')+'<button type="button" class="tbh" aria-label="Tambah">+</button><div id="ph-menu" hidden>'+APP.map(function(a,i){return '<button type="button" data-add="'+a+'">+ '+['Catatan kas','Barang','Agenda'][i]+'</button>';}).join('')+'</div>';
 document.body.appendChild(nav);
 function pindah(a){root.classList.remove('ph-on');history.pushState({ph:1},'');switchActiveApp(a);scrollTo(0,0);}
 nav.onclick=function(e){var b=e.target.closest('button');if(!b)return;var m=$('ph-menu');if(b.classList.contains('tbh')){m.hidden=!m.hidden;return;}m.hidden=true;
@@ -11357,7 +11362,7 @@ document.addEventListener('pointercancel',function(){tahan=false;x0=null;});
 /* geser di kartu pengingat jangan ikut memindah app */
 P.addEventListener('touchstart',function(e){if(e.target.closest('.ph-a'))e.stopPropagation();},{passive:true});
 P.addEventListener('change',function(e){if(e.target.id==='ph-bln'&&e.target.value){ym=e.target.value;gambar();}});
-P.addEventListener('click',function(e){var b=e.target.closest('[data-bln]');if(!b)return;var t=new Date(ym+'-01T00:00');t.setMonth(t.getMonth()+Number(b.dataset.bln));ym=ymd(t);gambar();});
+P.addEventListener('click',function(e){var g=e.target.closest('[data-geser]');if(g)ganti(+g.dataset.geser);var b=e.target.closest('[data-bln]');if(!b)return;var t=new Date(ym+'-01T00:00');t.setMonth(t.getMonth()+Number(b.dataset.bln));ym=ymd(t);gambar();});
 var tik=0;setInterval(function(){if(document.hidden||!root.classList.contains('ph-on'))return;hitung();if(++tik%4===0)gambar();if(!tahan&&++diam>=7)ganti(1);},1000);
 document.addEventListener('click',function(){setTimeout(function(){if(root.classList.contains('ph-on'))gambar();},400);});
 var sentuh=0;['pointerdown','keydown','touchend'].forEach(function(n){document.addEventListener(n,function(){sentuh=Date.now();},true);});
