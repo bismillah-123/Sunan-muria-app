@@ -11300,6 +11300,13 @@ html.mode-pro.ph-on #ph-nav{display:grid}
 #ph-nav .tbh{justify-self:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#0d3e7c;font-size:28px;line-height:1;}
 #ph-menu{position:absolute;bottom:70px;right:8px;display:flex;flex-direction:column;gap:6px}#ph-menu[hidden]{display:none}
 #ph-nav #ph-menu button{background:var(--n,#0d3e7c);border-radius:99px;padding:10px 18px;font-size:13px}
+#ph-chat{position:fixed;inset:0;z-index:20000;background:rgba(5,15,40,.55);display:flex;align-items:flex-end;justify-content:center}#ph-chat[hidden]{display:none}
+#ph-chat .isi{width:min(460px,100%);height:min(560px,80%);display:flex;flex-direction:column;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;background:#fff;color:#0a1f44}
+body.dark-mode #ph-chat .isi{background:#0b1c3b;color:#d3ecff}
+#ph-chat .atas{display:flex;justify-content:space-between}#ph-chat .log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:13px}
+#ph-chat .log>div{max-width:85%;padding:8px 11px;border-radius:12px;white-space:pre-wrap;background:rgba(84,171,248,.16)}#ph-chat .log>.saya{align-self:flex-end;background:var(--t1,#0d5bb5);color:#fff}
+#ph-chat button{border:1px solid rgba(84,171,248,.5);background:transparent;color:inherit;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700}
+#ph-chat .cepat{display:flex;flex-wrap:wrap;gap:6px}#ph-chat .ketik{display:flex;gap:6px}#ph-chat input{flex:1;min-width:0;border:1px solid rgba(84,171,248,.5);border-radius:99px;padding:8px 14px;background:transparent;color:inherit;font-size:16px}
 html.hemat *,html.hemat *::before,html.hemat *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.hemat .ph-i>*{filter:none!important}
 </style>
 <script>
@@ -11387,6 +11394,42 @@ var asli=window.switchActiveApp;window.switchActiveApp=function(a){if(Date.now()
 var h=document.createElement('button');h.type='button';h.id='ph-home';h.textContent='‹ Kembali';h.onclick=beranda;
 window.addEventListener('popstate',beranda);
 document.querySelector('#main-app-header .hdr-titles').appendChild(h);
+/* ===== CHAT ROBOT: jawab lokal dulu, sisanya ke Gemini (Firebase AI Logic) ===== */
+var RECAPTCHA_KEY='6LcuZ1EuAAAAAM1wVFPvVb_b2O6zDQPdel_rcmAb'; /* site key reCAPTCHA Enterprise (publik) */
+var MODEL='gemini-3.5-flash-lite',model=null;
+var box=document.createElement('div');box.id='ph-chat';box.hidden=true;
+box.innerHTML='<div class="isi" role="dialog" aria-label="Tanya robot"><div class="atas"><b>Tanya Robot</b><button type="button" data-tutup aria-label="Tutup">✕</button></div><div class="log" aria-live="polite"></div><div class="cepat">'+['Saldo berapa?','Pengeluaran bulan ini?','Ada barang rusak?','Agenda terdekat?'].map(function(q){return '<button type="button">'+q+'</button>';}).join('')+'</div><div class="ketik"><input maxlength="300" placeholder="Tulis pertanyaan…"><button type="button" data-kirim>Kirim</button></div></div>';
+document.body.appendChild(box);
+var log=box.querySelector('.log'),inp=box.querySelector('input');
+function tulis(t,saya){var d=document.createElement('div');d.className=saya?'saya':'bot';d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function data0(){var l=ym;ym=ymd(new Date());var k=kas();ym=l;return {k:k,v:inv(),z:agenda()};}
+function lokal(q){q=q.toLowerCase();var x=data0();
+ if(/saldo|uang kas/.test(q))return 'Saldo gabungan sampai bulan ini '+rp(x.k.saldo)+'.';
+ if(/pengeluaran/.test(q))return 'Pengeluaran bulan ini '+rp(x.k.k)+'.';
+ if(/pemasukan|pemasukkan/.test(q))return 'Pemasukan bulan ini '+rp(x.k.m)+'.';
+ if(/rusak|sehat|inventaris|barang|alat/.test(q))return 'Total '+x.v.total+' unit: '+x.v.bagian.map(function(b){return b[0]+' '+b[1];}).join(', ')+'.';
+ if(/agenda|jadwal|pengingat|kegiatan/.test(q))return x.z.length?x.z.map(function(o){return o.ev.title+' ('+(o.i.diff>0?o.i.diff+' hari lagi':'hari ini')+')';}).join('; ')+'.':'Belum ada agenda dalam rentang pengingat.';
+ return null;}
+async function siapkan(){if(model)return model;var u='https://www.gstatic.com/firebasejs/12.17.0/';
+ var m=await Promise.all([import(u+'firebase-app.js'),import(u+'firebase-app-check.js'),import(u+'firebase-ai.js')]);
+ var app=m[0].initializeApp(firebase.app().options,'ai');
+ m[1].initializeAppCheck(app,{provider:new m[1].ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true});
+ model=m[2].getGenerativeModel(m[2].getAI(app,{backend:new m[2].GoogleAIBackend()}),{model:MODEL,systemInstruction:'Kamu robot asisten tim Media Sunan Muria. Jawab singkat dalam bahasa Indonesia. Jangan mengarang data.'});return model;}
+var menunggu=false;
+async function tanya(q){q=q.trim();if(!q||menunggu)return;tulis(q,true);inp.value='';
+ var j=lokal(q);if(j){tulis(j);return;}
+ if(!RECAPTCHA_KEY){tulis('AI belum diaktifkan admin. Coba tanya soal saldo, pemasukan, pengeluaran, inventaris, atau agenda.');return;}
+ menunggu=true;var b=tulis('Sebentar…');
+ try{var md=await siapkan(),x=data0();/* hanya ringkasan yang dikirim */
+  var r=await md.generateContent('Ringkasan: saldo '+x.k.saldo+', pemasukan bulan ini '+x.k.m+', pengeluaran '+x.k.k+', inventaris '+x.v.total+' unit, agenda: '+x.z.map(function(o){return o.ev.title;}).join(', ')+'.\nPertanyaan: '+q);
+  b.textContent=r.response.text();}
+ catch(e){console.warn(e);b.textContent='AI sedang tidak bisa dihubungi. Coba lagi nanti.';}
+ menunggu=false;log.scrollTop=log.scrollHeight;}
+box.onclick=function(e){if(e.target===box||e.target.closest('[data-tutup]')){box.hidden=true;return;}var c=e.target.closest('.cepat button');if(c)tanya(c.textContent);if(e.target.closest('[data-kirim]'))tanya(inp.value);};
+inp.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter')tanya(inp.value);};
+robot.style.cursor='pointer';robot.tabIndex=0;robot.setAttribute('role','button');robot.removeAttribute('aria-hidden');robot.setAttribute('aria-label','Tanya robot');
+robot.onclick=function(){box.hidden=false;if(!log.children.length)tulis('Hai! Mau tanya apa?');};
+robot.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();robot.onclick();}};
 beranda();
 })();
 </script>
