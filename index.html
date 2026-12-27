@@ -22,7 +22,11 @@
 
     <script>(function(){var m=null,t=null;try{m=localStorage.getItem('msm_view_mode');t=localStorage.getItem('msm_theme');}catch(e){}
 var hp=/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700);
-m=m==='pro'?'pro':'lite';
+/* bawaan: perangkat lemah = lite, lainnya = pro; pilihan pengguna tetap menang */
+var c=navigator.hardwareConcurrency,r=navigator.deviceMemory;
+window.msmKentang=r?r<=4:(!!c&&c<4);
+var pl=null;try{pl=JSON.parse(localStorage.getItem('msm_user_prefs')||'{}').mode;}catch(e){}
+m=pl==='pro'||pl==='lite'?pl:(window.msmKentang?'lite':'pro');
 var i=/^[0-6]$/.test(t)?+t:(new Date().getDay()+6)%7;
 var h=document.documentElement;h.classList.add('mode-'+m);if(m==='lite')h.classList.add('formal');})();</script>
     <style>
@@ -10455,12 +10459,11 @@ H.dataset.role=role;
 var BAWAAN={mode:'lite',dark:false,font:'m',layout:'wide',side:'left',style:'clay',palette:'auto'};
 var pilihan=lsj('msm_user_prefs'), bawaanAdmin=lsj('msm_admin_default')||{};
 if(!pilihan){pilihan={};                                /* pindahkan pilihan lama perangkat ini */
- if(ls('msm_view_mode'))pilihan.mode=ls('msm_view_mode');
  if((lsj('media_sunan_muria_ui_prefs_v1')||{}).darkMode)pilihan.dark=true;
  var lay=lsj('kas_media_screen_layout_v1');if(lay&&lay.mode&&lay.mode!=='wide'){pilihan.layout=lay.mode;pilihan.side=lay.halfSide||'left';}
  if(ls('msm_style'))pilihan.style=ls('msm_style');if(ls('msm_palette'))pilihan.palette=ls('msm_palette');
 }
-function efektif(){return Object.assign({},BAWAAN,bawaanAdmin,pilihan);}
+function efektif(){return Object.assign({},BAWAAN,bawaanAdmin,{mode:window.msmKentang?'lite':'pro'},pilihan);}
 function terapkan(){
  var p=efektif(), lite=p.mode!=='pro';
  H.classList.toggle('mode-lite',lite);H.classList.toggle('mode-pro',!lite);H.classList.toggle('formal',lite);
@@ -11217,7 +11220,7 @@ function mulai(){
  var daftar=[];
  document.querySelectorAll('.msm-robot').forEach(function(el){
   var r;try{r=new T.WebGLRenderer({alpha:true,antialias:true});}catch(e){return;}
-  r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  r.setPixelRatio(document.documentElement.classList.contains('hemat')?1:Math.min(devicePixelRatio||1,1.5));
   var sc=new T.Scene(),cam=new T.OrthographicCamera(-1.3,1.3,1.3,-1.5,0.1,20);cam.position.z=5;
   sc.add(new T.HemisphereLight(0xffffff,0x6d7f9f,0.75));
   var l=new T.DirectionalLight(0xffffff,0.55);l.position.set(-2,3,3);sc.add(l);
@@ -11234,8 +11237,9 @@ function mulai(){
   el.classList.add('msm3d');el.querySelector('.msm-robot-head').appendChild(r.domElement);
   daftar.push({el:el,r:r,sc:sc,cam:cam,bot:bot,mata:mata,bayang:bayang,w:0});
  });
+ var akhir=0;
  (function putar(ms){
-  requestAnimationFrame(putar);
+  requestAnimationFrame(putar);if(document.hidden||(ms||0)-akhir<32)return;akhir=ms||0;
   var t=(ms||0)/1000,a=diam?0:Math.sin(t*1.8),f=t%4,kedip=f>3.75?Math.max(0.1,Math.abs(f-3.875)/0.125):1;
   daftar.forEach(function(d){
    var w=d.el.querySelector('.msm-robot-head').offsetWidth;if(!w)return;
@@ -11287,9 +11291,12 @@ body.dark-mode .ph-i b.jam{color:#76bdfc}
 .ph-k>div{position:relative}.ph-k [data-go]{width:100%;height:112px;border:0;border-radius:18px;background:var(--t1,#0d5bb5);color:#fff;font-weight:800;font-size:12px}
 .ph-k svg{display:block;margin:0 auto 6px;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.8}
 .ph-k [data-add]{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:#0d3e7c;font-size:20px;font-weight:800;line-height:1}
+html.hemat *,html.hemat *::before,html.hemat *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.hemat .ph-i>*{filter:none!important}
 </style>
 <script>
 var phFoto='';
+if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)document.documentElement.classList.add('hemat');
 function phIsiForm(ev){phFoto=ev.photo||'';var lamaTempat=ev.id&&ev.place===undefined;if(lamaTempat)document.getElementById('rem-event-desc').value='';
 document.getElementById('rem-event-place').value=(lamaTempat?ev.description:ev.place)||'';document.getElementById('rem-event-photo').value='';}
 (function(){
@@ -11319,7 +11326,7 @@ function isi(id){var r=data[id][ke[id]%data[id].length],l=$('ph-l-'+id),n=$('ph-
  (function jalan(t){if(t0===null&&t)t0=t;var q=!jml?1:t0===null?0:Math.min(1,(t-t0)/lama2);
   var v=q>=1?ke2:dari+Math.sign(ke2-dari)*Math.floor(jml*q)*langkah;tampil[id]=v;n.textContent=teks(id,v);
   if(q<1)anim[id]=requestAnimationFrame(jalan);})();}
-function maju(id){if(data[id]&&data[id].length>1){ke[id]=(ke[id]+1)%data[id].length;isi(id);}}
+function maju(id){if(!document.hidden&&root.classList.contains('ph-on')&&data[id]&&data[id].length>1){ke[id]=(ke[id]+1)%data[id].length;isi(id);}}
 var daftarA=[],noA=0;
 function datar(list){return '<section class="ph-c app-card-surface"><h3>Pengingat</h3>'+(list.length?'<div id="ph-ag"></div>':'<p>Belum ada kegiatan dalam rentang pengingat.</p>')+'</section>';}
 function kartu(){var w=$('ph-ag');if(!w||!daftarA.length)return;noA%=daftarA.length;
@@ -11333,7 +11340,7 @@ function kartu(){var w=$('ph-ag');if(!w||!daftarA.length)return;noA%=daftarA.len
   '<b>'+esc(e.title)+'</b>'+(ket?'<br>'+esc(ket):''),
   tempat?'Tempat: '+esc(tempat):''];
  w.innerHTML='<div class="ph-a"><div class="ph-f"><img alt="" src="'+esc(/^data:image\//.test(e.photo||'')?e.photo:SIL[noA%3])+'"></div><div class="ph-i">'+baris.map(function(t,i){return '<div style="--i:'+i+'">'+t+'</div>';}).join('')+'</div></div>';hitung();}
-function gantiKartu(){if(daftarA.length<2)return;var a=document.querySelector('#ph-ag .ph-a');if(!a)return;a.classList.add('keluar');setTimeout(function(){noA++;kartu();},1050);}
+function gantiKartu(){if(document.hidden||!root.classList.contains('ph-on')||daftarA.length<2)return;var a=document.querySelector('#ph-ag .ph-a');if(!a)return;a.classList.add('keluar');setTimeout(function(){noA++;kartu();},1050);}
 var lama='';
 function gambar(){var h,x,y;try{x=kas();y=inv();var z=agenda();daftarA=z;h=tegak('kas',x)+tegak('inv',y)+datar(z);}catch(e){console.warn(e);return;}
  var tanda=h+JSON.stringify([x,y,z.map(function(o){return [o.ev,o.i.diff];})]);if(tanda===lama)return;lama=tanda;data={kas:x[1],inv:y[1]};$('ph').innerHTML=h+'<div class="ph-k">'+['Kas','Inventaris','Pengingat'].map(function(n,i){return '<div><button type="button" data-go="'+['kas','inventory','reminder'][i]+'"><svg viewBox="0 0 24 24"><path d="'+IK[i]+'"/></svg>'+n+'</button><button type="button" data-add="'+['kas','inventory','reminder'][i]+'" aria-label="Tambah '+n+'">+</button></div>';}).join('')+'</div>';isi('kas');isi('inv');kartu();}
@@ -11343,7 +11350,7 @@ setInterval(function(){maju('inv');},3200);
 setInterval(gantiKartu,6000);
 $('ph').addEventListener('change',function(e){if(e.target.id==='ph-bln'&&e.target.value){ym=e.target.value;ke.kas=0;gambar();}});
 $('ph').addEventListener('click',function(e){var b=e.target.closest('[data-bln]');if(!b)return;var d=new Date(ym+'-01T00:00');d.setMonth(d.getMonth()+Number(b.dataset.bln));ym=ymd(d);ke.kas=0;gambar();});
-setInterval(function(){gambar();hitung();},1000);
+var tik=0;setInterval(function(){if(document.hidden||!root.classList.contains('ph-on'))return;if(++tik%4===0)gambar();hitung();},1000);
 var sentuh=0;['pointerdown','keydown','touchend'].forEach(function(n){document.addEventListener(n,function(){sentuh=Date.now();},true);});
 var asli=window.switchActiveApp;window.switchActiveApp=function(a){if(Date.now()-sentuh<1200)root.classList.remove('ph-on');return asli.apply(this,arguments);};
 $('ph').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(!b)return;var a=b.dataset.add;root.classList.remove('ph-on');history.pushState({ph:1},'');switchActiveApp(a);({kas:openTxModal,inventory:openInvUnitModal,reminder:openReminderModal})[a](null);});
@@ -11352,6 +11359,7 @@ var h=document.createElement('button');h.type='button';h.id='ph-home';h.textCont
 window.addEventListener('popstate',function(){root.classList.add('ph-on');});
 document.querySelector('#main-app-header .hdr-titles').appendChild(h);
 root.classList.add('ph-on');gambar();
+document.addEventListener('click',function(){setTimeout(function(){if(root.classList.contains('ph-on'))gambar();},400);});
 })();
 </script>
 </body>
