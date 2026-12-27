@@ -11282,11 +11282,10 @@ body.dark-mode .ph-c{color:#d3ecff}body.dark-mode .ph-c h3,body.dark-mode .ph-i 
 .ph-i .ingat{padding:5px 9px;border-radius:8px;background:var(--t1,#0d5bb5);color:#fff;font-weight:700}
 .ph-a.keluar .ph-i>*{animation:phInfoK .35s ease-in both;animation-delay:calc((4 - var(--i))*.07s)}
 .ph-a.keluar .ph-f{animation:phFotoK .6s .3s cubic-bezier(.7,-.3,.8,0) both}
-#ph>.ph-sapa{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+#ph>.ph-sapa{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .msm-robot.ph-robot{flex:none;margin:8px 10px}.ph-robot .msm-robot-head{width:76px;height:76px}.ph-robot .msm-robot-eye{width:13px;height:30px}
-.ph-dialog{position:relative;flex:1;min-width:0;min-height:76px;display:flex;align-items:center;padding:10px 14px;border-radius:16px;border:1px solid rgba(84,171,248,.45);font-size:15px;font-weight:700;overflow-wrap:anywhere}
-.ph-dialog::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;transform:translateY(-50%) rotate(45deg);border:solid rgba(84,171,248,.45);border-width:0 0 1px 1px}
-.ph-dialog span{animation:phUcap .45s ease-out}@keyframes phUcap{from{opacity:0;transform:translateY(8px)}}
+.ph-dialog{flex:1;min-width:0;min-height:76px;display:flex;align-items:center;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.ph-dialog span::after{content:"|";margin-left:1px;font-weight:400;animation:phKursor .8s steps(1) infinite}@keyframes phKursor{50%{opacity:0}}
 .ph-titik{display:flex;justify-content:center;align-items:center;gap:14px;letter-spacing:4px}.ph-titik button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(84,171,248,.45);background:transparent;color:inherit;font-size:18px;line-height:1;letter-spacing:0}
 @keyframes phFoto{from{opacity:0;transform:translateX(-130%) rotateY(75deg) rotate(-35deg) scale(.4)}}
 @keyframes phFotoK{from{transform:rotate(-6deg)}to{opacity:0;transform:translateX(-130%) rotateY(75deg) rotate(-35deg) scale(.4)}}
@@ -11307,6 +11306,9 @@ body.dark-mode #ph-chat .isi{background:#0b1c3b;color:#d3ecff}
 #ph-chat .log>div{max-width:85%;padding:8px 11px;border-radius:12px;white-space:pre-wrap;background:rgba(84,171,248,.16)}#ph-chat .log>.saya{align-self:flex-end;background:var(--t1,#0d5bb5);color:#fff}
 #ph-chat button{border:1px solid rgba(84,171,248,.5);background:transparent;color:inherit;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700}
 #ph-chat .cepat{display:flex;flex-wrap:wrap;gap:6px}#ph-chat .ketik{display:flex;gap:6px}#ph-chat input{flex:1;min-width:0;border:1px solid rgba(84,171,248,.5);border-radius:99px;padding:8px 14px;background:transparent;color:inherit;font-size:16px}
+.ph-tanya{display:flex;gap:8px;flex:0 0 100%}
+.ph-tanya input{flex:1;min-width:0;font-size:16px;padding:9px 16px;border-radius:99px;border:2px solid var(--t1,#0d5bb5);background:transparent;color:inherit}
+.ph-tanya button{border:0;border-radius:99px;padding:0 18px;background:var(--t1,#0d5bb5);color:#fff;font-weight:800;font-size:13px}
 html.hemat *,html.hemat *::before,html.hemat *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.hemat .ph-i>*{filter:none!important}
 </style>
 <script>
@@ -11352,17 +11354,25 @@ var sapa=document.createElement('section');sapa.className='ph-c app-card-surface
 sapa.appendChild(robot);sapa.insertAdjacentHTML('beforeend','<div class="ph-dialog" aria-live="off"><span id="ph-ucap"></span></div>');
 var nama='',uidNama='',noU=0;
 function cekNama(){try{var u=firebase.auth().currentUser;if(!u){nama=uidNama='';return;}if(u.uid===uidNama)return;uidNama=u.uid;nama=u.displayName||'';
- firebase.database().ref('akses/'+u.uid+'/nama').on('value',function(x){if(x.val()){nama=x.val();if(noU%4===0)ucap();}},function(){});}catch(e){}}
+ firebase.database().ref('akses/'+u.uid+'/nama').on('value',function(x){if(x.val()){nama=x.val();}},function(){});}catch(e){}}
 function ringkas(n){var a=Math.abs(n),f=function(x){return x.toLocaleString('id-ID',{maximumFractionDigits:1});};return (n<0?'minus ':'')+'Rp '+(a>=1e6?f(a/1e6)+' juta':a>=1e3?f(a/1e3)+' ribu':f(a));}
-function ucap(){var el=sapa.querySelector('span#ph-ucap'),now=new Date(),j=now.getHours(),hari=ymd(now)+'-'+String(now.getDate()).padStart(2,'0');if(!el)return;cekNama();
+function isiUcap(){var el=sapa.querySelector('span#ph-ucap'),now=new Date(),j=now.getHours(),hari=ymd(now)+'-'+String(now.getDate()).padStart(2,'0');if(!el)return;cekNama();
  var saldo=(appState.accounts||[]).reduce(function(n,x){return n+(Number(x.initialBalance)||0);},0);
  (appState.transactions||[]).forEach(function(t){if(t.date&&t.date.slice(0,10)<=hari)saldo+=(t.type==='in'?1:t.type==='out'?-1:0)*(Number(t.amount)||0);});
  var v=inv(),z=agenda(),sehat=v.bagian[0]?v.bagian[0][1]:0;
- var isiU=['Selamat '+(j>=4&&j<11?'pagi':j>=11&&j<15?'siang':j>=15&&j<18?'sore':'malam')+(nama?', '+nama:'')+'!',
+ var isiU=['Hai, saya bootnote media, jika bingung tanya saya.','Selamat '+(j>=4&&j<11?'pagi':j>=11&&j<15?'siang':j>=15&&j<18?'sore':'malam')+(nama?', '+nama:'')+'!',
   'Saldo dari '+(appState.accounts||[]).length+' akun hari ini tinggal '+ringkas(saldo)+'.',
   'Inventaris ada '+v.total+' unit, '+sehat+' sehat'+(v.total>sehat?' dan '+(v.total-sehat)+' perlu dicek.':'.'),
   z.length?'Agenda terdekat: '+z[0].ev.title+(z[0].i.diff>0?', '+z[0].i.diff+' hari lagi.':', hari ini!'):'Belum ada agenda dekat. Santai dulu.'];
- el.textContent=isiU[noU%isiU.length];el.style.animation='none';void el.offsetWidth;el.style.animation='';el.style.display='inline-block';}
+ return isiU;}
+var huruf=0,hapus=false,kalimat=null;
+function ketikan(){var el=sapa.querySelector('#ph-ucap'),jeda=400;
+ if(!document.hidden&&root.classList.contains('ph-on')){try{
+  if(!kalimat){var l=isiUcap();kalimat=Array.from(l[noU%l.length]);}
+  huruf+=hapus?-1:1;el.textContent=kalimat.slice(0,huruf).join('');jeda=hapus?25:55;
+  if(!hapus&&huruf>=kalimat.length){hapus=true;jeda=2500;}else if(hapus&&huruf<=0){hapus=false;kalimat=null;noU++;jeda=400;}
+ }catch(e){console.warn(e);}}
+ setTimeout(ketikan,jeda);}
 function gambar(){var k,v,z;try{k=kas();v=inv();z=agenda();}catch(e){console.warn(e);return;}
  var t=JSON.stringify([ym,k,v,z.map(function(o){return [o.ev,o.i.diff];})]);if(t===tanda)return;tanda=t;daftarA=z;
  var kat=Object.keys(k.kat).map(function(c){return '<div class="ph-row"><span>'+esc(c)+'</span><b>'+rp(k.kat[c])+'</b></div>';}).join('');
@@ -11370,7 +11380,7 @@ function gambar(){var k,v,z;try{k=kas();v=inv();z=agenda();}catch(e){console.war
  +'<section class="ph-c app-card-surface"><div class="ph-j"><h3>Saldo Kas</h3><div><button type="button" data-bln="-1" aria-label="Bulan sebelumnya">‹</button> <input type="month" id="ph-bln" value="'+ym+'"> <button type="button" data-bln="1" aria-label="Bulan berikutnya">›</button></div></div><b class="ph-big">'+angka(k.saldo)+'</b><div class="ph-2"><div>Pemasukan<b class="masuk">'+angka(k.m)+'</b></div><div>Pengeluaran<b class="keluarU">'+angka(k.k)+'</b></div></div>'+(kat?'<details'+(rinci?' open':'')+'><summary>Rincian pengeluaran</summary>'+kat+'</details>':'')+'</section>'
  +'<section class="ph-c app-card-surface"><h3>Inventaris</h3><b class="ph-big">'+angka(v.total,1)+' unit</b><div class="ph-bar">'+v.bagian.map(function(x){return '<div style="width:'+(v.total?x[1]/v.total*100:0)+'%;background:'+x[2]+'"></div>';}).join('')+'</div><div class="ph-leg">'+v.bagian.map(function(x){return '<span><i style="background:'+x[2]+'"></i>'+esc(x[0])+' '+x[1]+'</span>';}).join('')+'</div></section>';
  var d=$('ph').querySelector('details');if(d)d.ontoggle=function(){rinci=d.open;};
- $('ph').prepend(sapa);if(!$('ph-ucap').textContent)ucap();jalankan();kartu();}
+ $('ph').prepend(sapa);jalankan();kartu();}
 var nav=document.createElement('nav');nav.id='ph-nav';
 nav.innerHTML=APP.map(function(a,i){return '<button type="button" data-go="'+a+'"><svg viewBox="0 0 24 24"><path d="'+IK[i]+'"/></svg>'+NAMA[i]+'</button>';});
 nav.innerHTML=APP.map(function(a,i){return '<button type="button" data-go="'+a+'"><svg viewBox="0 0 24 24"><path d="'+IK[i]+'"/></svg>'+NAMA[i]+'</button>';}).join('')+'<button type="button" class="tbh" aria-label="Tambah">+</button><div id="ph-menu" hidden>'+APP.map(function(a,i){return '<button type="button" data-add="'+a+'">+ '+['Catatan kas','Barang','Agenda'][i]+'</button>';}).join('')+'</div>';
@@ -11378,7 +11388,7 @@ document.body.appendChild(nav);
 function pindah(a){root.classList.remove('ph-on');history.pushState({ph:1},'');switchActiveApp(a);scrollTo(0,0);}
 nav.onclick=function(e){var b=e.target.closest('button');if(!b)return;var m=$('ph-menu');if(b.classList.contains('tbh')){m.hidden=!m.hidden;return;}m.hidden=true;
  if(b.dataset.go)pindah(b.dataset.go);else{pindah(b.dataset.add);({kas:openTxModal,inventory:openInvUnitModal,reminder:openReminderModal})[b.dataset.add](null);}};
-function beranda(){root.classList.add('ph-on');tanda='';noU=0;gambar();ucap();scrollTo(0,0);}
+function beranda(){root.classList.add('ph-on');tanda='';noU=0;huruf=0;hapus=false;kalimat=null;gambar();scrollTo(0,0);}
 var P=$('ph'),x0=null;
 P.addEventListener('pointerdown',function(e){if(e.target.closest('.ph-a')){x0=e.clientX;tahan=true;}});
 document.addEventListener('pointerup',function(e){tahan=false;if(x0!==null&&Math.abs(e.clientX-x0)>40)ganti(e.clientX<x0?1:-1);x0=null;});
@@ -11387,7 +11397,7 @@ document.addEventListener('pointercancel',function(){tahan=false;x0=null;});
 P.addEventListener('touchstart',function(e){if(e.target.closest('.ph-a'))e.stopPropagation();},{passive:true});
 P.addEventListener('change',function(e){if(e.target.id==='ph-bln'&&e.target.value){ym=e.target.value;gambar();}});
 P.addEventListener('click',function(e){var g=e.target.closest('[data-geser]');if(g)ganti(+g.dataset.geser);var b=e.target.closest('[data-bln]');if(!b)return;var t=new Date(ym+'-01T00:00');t.setMonth(t.getMonth()+Number(b.dataset.bln));ym=ymd(t);gambar();});
-var tik=0;setInterval(function(){if(document.hidden||!root.classList.contains('ph-on'))return;hitung();if(++tik%4===0)gambar();if(tik%5===0){noU++;ucap();}if(!tahan&&++diam>=7)ganti(1);},1000);
+var tik=0;setInterval(function(){if(document.hidden||!root.classList.contains('ph-on'))return;hitung();if(++tik%4===0)gambar();if(!tahan&&++diam>=7)ganti(1);},1000);
 document.addEventListener('click',function(){setTimeout(function(){if(root.classList.contains('ph-on'))gambar();},400);});
 var sentuh=0;['pointerdown','keydown','touchend'].forEach(function(n){document.addEventListener(n,function(){sentuh=Date.now();},true);});
 var asli=window.switchActiveApp;window.switchActiveApp=function(a){if(Date.now()-sentuh<1200)root.classList.remove('ph-on');return asli.apply(this,arguments);};
@@ -11430,7 +11440,16 @@ inp.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter')tanya(inp.value
 robot.style.cursor='pointer';robot.tabIndex=0;robot.setAttribute('role','button');robot.removeAttribute('aria-hidden');robot.setAttribute('aria-label','Tanya robot');
 robot.onclick=function(){box.hidden=false;if(!log.children.length)tulis('Hai! Mau tanya apa?');};
 robot.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();robot.onclick();}};
+/* kolom ketik di bawah robot agar jelas bisa ditanya */
+var baris=document.createElement('div');baris.className='ph-tanya';
+baris.innerHTML='<input maxlength="300" enterkeyhint="send" aria-label="Tanya robot" placeholder="Tanya saya, mis. saldo berapa?"><button type="button">Tanya</button>';
+sapa.appendChild(baris);
+var ketik=baris.querySelector('input');
+function kirim(){var q=ketik.value.trim();ketik.value='';ketik.blur();robot.onclick();if(q)tanya(q);}
+baris.querySelector('button').onclick=kirim;
+ketik.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter')kirim();};
 beranda();
+ketikan();
 })();
 </script>
 </body>
