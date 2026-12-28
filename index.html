@@ -11369,6 +11369,9 @@ body.dark-mode .ph-c{color:#d3ecff}body.dark-mode .ph-c h3,body.dark-mode .ph-i 
 @media(prefers-reduced-motion:reduce){.ph-a *{animation:none!important}}
 #ph-nav{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;width:min(440px,94vw);grid-template-columns:repeat(4,1fr);align-items:center;background:var(--n,#0d3e7c);color:#fff;border-radius:22px;padding:6px;box-shadow:0 10px 24px -6px rgba(5,15,40,.5)}
 html.mode-pro.ph-on #ph-nav{display:grid}
+/* lebar kotak mengikuti jumlah tombol yang tampil */
+html #ph-nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,96px);width:max-content;max-width:94vw}
+html.mode-pro.ph-on.no-kas.no-inventory.no-reminder #ph-nav{display:none}
 #ph-nav button{border:0;background:none;color:#fff;font-size:11px;font-weight:700;padding:4px 0}
 #ph-nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
 #ph-nav .tbh{justify-self:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#0d3e7c;font-size:28px;line-height:1;}
