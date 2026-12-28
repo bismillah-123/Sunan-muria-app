@@ -11043,7 +11043,6 @@ body.dark-mode #chat-isi{background:#0f172a}
 </style>
 <button type="button" id="chat-fab" hidden aria-label="Menu bantuan"><div class="msm-robot msm-robot-sm" aria-hidden="true"><div class="msm-robot-head"><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div></div></div><span id="chat-badge" hidden></span></button>
 <div id="chat-quad-menu" hidden>
-  <button type="button" onclick="msmCloseQuadMenu();msmTur()"><span>Tur</span></button>
   <button type="button" onclick="msmCloseQuadMenu();if(window.msmBukaAI)msmBukaAI()"><span>Tanya AI</span></button>
   <button type="button" onclick="msmBukaFAQ()"><span>FAQ</span></button>
   <button type="button" id="q-akses" onclick="msmPintasanAkses()"><span>Akses</span></button>
@@ -11619,11 +11618,8 @@ obs.observe(H,{attributes:true,attributeFilter:['class']});obs.observe(gate,{att
 html.no-kas :is(#kas-header-subpanel,#kas-app-content,[data-app=kas],[data-app-menu=kas],#ph-nav [data-go=kas],#ph-nav [data-add=kas]),
 html.no-inventory :is(#inv-header-subpanel,#inv-app-content,[data-app=inventory],[data-app-menu=inventory],#ph-nav [data-go=inventory],#ph-nav [data-add=inventory]),
 html.no-reminder :is(#rem-header-subpanel,#rem-app-content,[data-app=reminder]:not(#lg-active-app),[data-app-menu=reminder],#ph-nav [data-go=reminder],#ph-nav [data-add=reminder],#reminder-popup-stack){display:none!important}
-#tur{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:29000;max-width:420px;margin:auto;padding:14px;border-radius:16px;background:#fff;color:#0a224a;box-shadow:0 0 0 100vmax rgba(0,0,0,.45),0 8px 30px rgba(0,0,0,.4)}
-#tur p{margin:0 0 10px;font-weight:700;font-size:14px;line-height:1.5}#tur div{display:flex;gap:8px}#tur button{flex:1;min-height:40px;border-radius:10px;border:1px solid #0d5bb5;font-weight:800;color:#0d5bb5;background:#fff}#tur button.utama{background:#0d5bb5;color:#fff}
-.tur-sorot{outline:4px solid #ffb020!important;outline-offset:3px}
 </style>
-<script>/* hak akses per app, dan tur bimbingan */
+<script>/* hak akses per app */
 (function(){
 var H=document.documentElement,APPS=['kas','inventory','reminder'];
 window.msmBolehApp=function(a){return !window.msmApp||window.msmApp[a]!==false;};
@@ -11636,25 +11632,6 @@ var notif=window.sendNativeSystemNotifications;
 window.sendNativeSystemNotifications=function(){if(msmBolehApp('reminder'))return notif.apply(this,arguments);};
 window.msmTerapkanApp=function(){APPS.forEach(function(a){H.classList.toggle('no-'+a,!msmBolehApp(a));});
  if(APPS.indexOf(activeAppModule)>=0&&!msmBolehApp(activeAppModule))switchActiveApp(activeAppModule);};
-window.msmTur=function(){if(document.getElementById('tur'))return;
- var L=[['','','Halo! Saya akan menunjukkan fungsi penting. Ini hanya panduan, data tidak diubah.'],
-  ['#main-app-header','','Di bagian atas: ketuk logo atau tombol menu untuk pindah app dan membuka pengaturan.'],
-  ['#kas-header-subpanel','kas','App Kas: total saldo dan periode laporan. Petugas bisa menekan Catat Transaksi Baru.'],
-  ['#inv-header-subpanel','inventory','App Inventaris: jumlah alat dan kondisinya. Petugas bisa menambah unit.'],
-  ['#rem-header-subpanel','reminder','App Pengingat: agenda dan pengingat kegiatan.'],
-  ['#hdr-print-btn','','Tombol cetak: unduh laporan JPG, Excel, Word, atau cetak langsung.'],
-  ['#chat-fab','','Robot di pojok: tanya AI, buka FAQ, mode edit, atau chat admin.']].filter(function(x){return !x[1]||msmBolehApp(x[1]);});
- var n=0,d=document.createElement('div'),sorot=null,dariBeranda=H.classList.contains('ph-on');d.id='tur';d.setAttribute('role','dialog');
- d.innerHTML='<p></p><div><button type="button">Lewati</button><button type="button" class="utama">Lanjut</button></div>';
- var b=d.querySelectorAll('button');
- function selesai(){if(sorot)sorot.classList.remove('tur-sorot');d.remove();try{localStorage.setItem('msm_tur','1');}catch(e){}if(dariBeranda&&window.msmBeranda)msmBeranda();}
- function langkah(){var x=L[n];if(sorot)sorot.classList.remove('tur-sorot');H.classList.remove('ph-on');if(x[1])switchActiveApp(x[1]);
-  sorot=x[0]?document.querySelector(x[0]):null;if(sorot){sorot.classList.add('tur-sorot');sorot.scrollIntoView({block:'nearest'});}
-  d.querySelector('p').textContent='🤖 '+x[2]+' ('+(n+1)+'/'+L.length+')';b[1].textContent=n===L.length-1?'Selesai':'Lanjut';}
- b[0].onclick=selesai;b[1].onclick=function(){if(++n>=L.length)selesai();else langkah();};
- document.body.appendChild(d);langkah();};
-var gate=document.getElementById('ak-gate');
-new MutationObserver(function(){if(!gate.hidden)return;setTimeout(function(){var sudah;try{sudah=localStorage.getItem('msm_tur');}catch(e){sudah=1;}if(!sudah&&gate.hidden&&!document.getElementById('kentang'))msmTur();},2500);}).observe(gate,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
