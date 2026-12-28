@@ -891,7 +891,23 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
 .faq-item b{display:block;font-size:14px;margin-bottom:4px}
 .faq-item p{font-size:13px;color:#334;white-space:pre-wrap;margin:0 0 6px}
 </style>
-<div id="ak-gate" role="dialog" aria-modal="true"><div id="ak-gate-normal"><h2>Media Sunan Muria</h2><small>Sistem Informasi Kas, Inventaris, dan Agenda Kegiatan</small><p id="ak-pesan">Memeriksa akun...</p><div class="msm-dots" id="ak-dots" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" id="ak-masuk" hidden>Masuk dengan Google</button><button type="button" id="ak-chat" hidden>Minta akses? / Tanya sesuatu?</button></div><div id="ak-blok" hidden><div class="msm-robot msm-robot-lg" aria-hidden="true"><div class="msm-robot-head"><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div></div></div><p class="ak-ketik" data-ketik="Maaf, Anda belum memiliki akses."></p><div id="ak-pandu"><div id="ak-pandu-log" aria-live="polite"><p>Halo! Saya bisa menjawab pertanyaan umum dan membantu Anda minta akses.</p></div><form id="ak-ai"><input maxlength="200" placeholder="Tanya AI…" aria-label="Tanya AI"><button type="submit">Kirim</button></form><div class="msm-blok-menu"><button type="button" data-pandu="cara">Cara minta akses</button><button type="button" data-pandu="admin">Hubungi admin</button><button type="button" onclick="msmBukaFAQ()">FAQ</button><button type="button" onclick="msmGantiGoogle()">Ganti akun</button></div></div></div><div id="ak-putus" hidden><div class="msm-robot msm-robot-lg" aria-hidden="true"><div class="msm-robot-head"><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div></div></div><p class="ak-ketik" data-ketik="Silakan cek internet Anda."></p><button type="button" onclick="location.reload()">Coba lagi</button></div></div>
+<style id="dialog-robot">
+/* dua robot di layar menunggu Firebase dan layar belum punya akses */
+#ak-gate{overflow-x:hidden}
+.dr-panggung{position:relative;width:280px;max-width:100%;height:220px;margin:0 auto;flex:none}
+.dr-panggung canvas{position:absolute;pointer-events:none}
+.dr-kecil{left:52px;bottom:14px;width:84px;height:84px}
+.dr-besar{right:14px;bottom:8px;width:128px;height:128px}
+.dr-ucap{position:absolute;bottom:136px;margin:0;width:max-content;max-width:230px;padding:8px 12px;border-radius:14px;background:#fff;color:#0a1f44;border:1px solid #afd9ff;font-weight:800;font-size:13.5px;line-height:1.35;text-align:left;box-shadow:0 6px 14px rgba(5,15,40,.25)}
+.dr-ucap[hidden]{display:none}
+.dr-ucap::after{content:"";position:absolute;top:100%;border:7px solid transparent;border-top-color:#fff}
+.dr-ucap.k{left:8px}.dr-ucap.k::after{left:78px}
+.dr-ucap.b{right:8px}.dr-ucap.b::after{right:52px}
+.dr-ucap.t{left:50%;transform:translateX(-50%);width:64px;text-align:center;font-size:24px;line-height:1;letter-spacing:3px;min-height:40px}
+.dr-ucap.t::after{display:none}
+.dr-judul{margin:6px 0 14px;text-align:center;font-weight:800;color:#fff}
+</style>
+<div id="ak-gate" role="dialog" aria-modal="true"><div id="ak-gate-normal"><h2>Media Sunan Muria</h2><small>Sistem Informasi Kas, Inventaris, dan Agenda Kegiatan</small><p id="ak-pesan">Memeriksa akun...</p><div class="msm-dots" id="ak-dots" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" id="ak-masuk" hidden>Masuk dengan Google</button><button type="button" id="ak-chat" hidden>Minta akses? / Tanya sesuatu?</button></div><div id="ak-blok" hidden><div class="dr-panggung" data-skrip="blok" role="img" aria-label="Dua robot mengobrol: Anda belum punya akses. Hubungi admin lewat menu di bawah."><p class="dr-ucap" aria-hidden="true" hidden></p><canvas class="dr-kecil" aria-hidden="true"></canvas><canvas class="dr-besar" aria-hidden="true"></canvas></div><p class="dr-judul">Anda belum memiliki akses.</p><div id="ak-pandu"><div id="ak-pandu-log" aria-live="polite"><p>Halo! Saya bisa menjawab pertanyaan umum dan membantu Anda minta akses.</p></div><form id="ak-ai"><input maxlength="200" placeholder="Tanya AI…" aria-label="Tanya AI"><button type="submit">Kirim</button></form><div class="msm-blok-menu"><button type="button" data-pandu="cara">Cara minta akses</button><button type="button" data-pandu="admin">Hubungi admin</button><button type="button" onclick="msmBukaFAQ()">FAQ</button><button type="button" onclick="msmGantiGoogle()">Ganti akun</button></div></div></div><div id="ak-putus" hidden><div class="dr-panggung" data-skrip="tunggu" role="img" aria-label="Robot kecil bertanya kenapa halaman tertahan. Robot besar menjawab: nunggu Firebase dulu ya."><p class="dr-ucap" aria-hidden="true" hidden></p><canvas class="dr-kecil" aria-hidden="true"></canvas><canvas class="dr-besar" aria-hidden="true"></canvas></div><small>Kalau terlalu lama, cek internet lalu tekan Coba lagi.</small><button type="button" onclick="location.reload()">Coba lagi</button></div></div>
     <div id="kop"><span id="kop-logo">MSM</span><div><b>Media Sunan Muria</b><span>Sistem Informasi Kas, Inventaris, dan Agenda Kegiatan</span></div><button type="button" id="kop-user" aria-label="Buka menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 
     <!-- Latar cair, bar sinkron & (Liquid Glass) -->
@@ -10476,6 +10492,69 @@ body.dark-mode :is(.row .info span,.pg-head p){color:#76bdfc}
 html,html.formal,html.formal[data-role]{--n:#0d3e7c;--g:#5baff9;--t1:#0d5bb5;--t2:#1579e6;--t-rgb:21,121,230;--rc:#0d3e7c;--card-alpha:1;--p1:#0a1f44;--p2:#0d3e7c;--p3:#1579e6;--p4:#5baff9;--p5:#b9deff;--p6:#eaf6ff}
 </style>
 <div id="sd-gate" role="dialog" aria-modal="true" hidden><form id="sd-form"><h2 id="sd-judul"></h2><p id="sd-ket"></p><div id="sd-isi"></div><button type="submit" class="btn-p">Lanjut</button><button type="button" class="mini" id="sd-batal">Nanti saja</button></form></div>
+<script>/* robot 3D digambar sendiri di canvas (tanpa pustaka, jalan walau offline) */
+(function(){
+var SKRIP={
+ tunggu:[['k','Bang, bang, bang!'],['b','Kenapa?'],['k','Kok stuck di sini?'],['b','Nunggu Firebase dulu ya.'],['diam',6]],
+ blok:[['k','Nggak boleh masuk ya, bang?'],['b','Udah izin admin belum?'],['k','Harus izin ya?'],['b','Iya.'],['k','Adminnya siapa, bang?'],['b','Nggak perlu tahu, chat langsung aja lewat menu di bawah.'],['k','Oke, bang.'],['diam',8],
+  ['b','Udah hubungi admin belum?'],['k','Udah, bang.'],['b','Kok masih di sini?'],['k','Belum boleh.'],['b','Sabar yaaa....'],['diam',8]]};
+var TITIK=['','.','..','...','..','.'], DATANG=2.8, KETIK=.06, TAHAN=1.6;
+var kurang=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function gambar(c,yaw,kedip){
+ var n=c.clientWidth,d=Math.min(window.devicePixelRatio||1,2);if(!n)return;
+ if(c.width!==Math.round(n*d))c.width=c.height=Math.round(n*d);
+ var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,n,n);
+ var m=n/2,R=n*.39;
+ /* telinga: bagian belakang digambar dulu supaya putaran terasa 3D */
+ function telinga(depan){[-1,1].forEach(function(sisi){var a=yaw+sisi*Math.PI/2,z=Math.cos(a);if((z>0)!==depan)return;
+  x.beginPath();x.ellipse(m+Math.sin(a)*R*1.02,m,R*(.07+.11*Math.abs(z)),R*.24,0,0,7);x.fillStyle='#5baff9';x.fill();x.lineWidth=R*.04;x.strokeStyle='#0d3e7c';x.stroke();});}
+ telinga(false);
+ var g=x.createRadialGradient(m-R*.35,m-R*.45,R*.08,m,m,R*1.08);
+ g.addColorStop(0,'#fff');g.addColorStop(.45,'#e8edf4');g.addColorStop(.8,'#bcc6d6');g.addColorStop(1,'#8694ac');
+ x.beginPath();x.arc(m,m,R,0,7);x.fillStyle=g;x.fill();
+ [-.3,.3].forEach(function(o){var a=yaw+o,z=Math.cos(a);if(z<=.08)return;
+  var ex=m+Math.sin(a)*R*.93,w=R*.14*z,h=R*.34*kedip;
+  x.beginPath();x.ellipse(ex,m-R*.04,w,h,0,0,7);x.fillStyle='#07163a';x.fill();
+  if(kedip>.5){x.beginPath();x.ellipse(ex+Math.sin(yaw)*w*.3,m-R*.19,w*.5,h*.22,0,0,7);x.fillStyle='#fff';x.fill();}});
+ telinga(true);
+}
+function pasang(el){
+ var naskah=SKRIP[el.dataset.skrip],kc=el.querySelector('.dr-kecil'),bs=el.querySelector('.dr-besar'),u=el.querySelector('.dr-ucap');
+ var mulai=null,i=0,t0=0,yk=.6,yb=-.6,lalu=0,isi='';
+ function balon(kelas,teks){var kunci=kelas+teks;if(kunci===isi)return;isi=kunci;u.hidden=!kelas;u.className='dr-ucap '+kelas;u.textContent=teks;}
+ function jalan(ms){
+  if(!el.getClientRects().length){mulai=null;setTimeout(function(){requestAnimationFrame(jalan);},400);return;}
+  var t=ms/1000;if(mulai===null){mulai=t;i=0;t0=t+(kurang?0:DATANG);lalu=t;isi=' ';balon('','');}
+  var dt=Math.min(.1,t-lalu);lalu=t;
+  var q=kurang?1:Math.min(1,(t-mulai)/DATANG),sisa=Math.pow(1-q,3);
+  var jauh=el.getBoundingClientRect().left+140;
+  var tk=.62,tb=-.62;
+  if(t>=t0){
+   var b=naskah[i],w=t-t0;
+   if(b[0]==='diam'){
+    balon('t',TITIK[Math.floor(w/.4)%TITIK.length]);
+    /* jeda: tidak saling menatap, kepala menoleh kanan kiri */
+    tk=-.55+.3*Math.sin(w*1.1);tb=.55+.3*Math.sin(w*.8+2);
+    if(w>b[1]){i=(i+1)%naskah.length;t0=t;}
+   }else{
+    var huruf=Array.from(b[1]),n=Math.min(huruf.length,Math.floor(w/KETIK)+1);
+    balon(b[0],huruf.slice(0,n).join(''));
+    if(w>huruf.length*KETIK+TAHAN){i=(i+1)%naskah.length;t0=t;}
+   }
+  }
+  var halus=1-Math.exp(-dt*5);yk+=(tk-yk)*halus;yb+=(tb-yb)*halus;
+  var naik=kurang?0:1;
+  kc.style.transform='translate('+(-jauh*sisa).toFixed(1)+'px,'+(naik*Math.sin(t*2)*5).toFixed(1)+'px)';
+  bs.style.transform='translateY('+(naik*Math.sin(t*1.5+1)*3).toFixed(1)+'px)';
+  var k=t%4.3<.14?.12:1,k2=(t+1.7)%5.1<.14?.12:1;
+  gambar(kc,yk,k);gambar(bs,yb,k2);
+  requestAnimationFrame(jalan);
+ }
+ requestAnimationFrame(jalan);
+}
+document.querySelectorAll('.dr-panggung').forEach(pasang);
+})();
+</script>
 <script>/* 15 detik tanpa jawaban server: gerbang TETAP terkunci */
 function msmTerkunci(){var $=function(i){return document.getElementById(i);};
  if($('ak-gate').hidden||!$('ak-blok').hidden)return;
@@ -11451,7 +11530,7 @@ function isiUcap(){var el=sapa.querySelector('span#ph-ucap'),now=new Date(),j=no
  var saldo=(appState.accounts||[]).reduce(function(n,x){return n+(Number(x.initialBalance)||0);},0);
  (appState.transactions||[]).forEach(function(t){if(t.date&&t.date.slice(0,10)<=hari)saldo+=(t.type==='in'?1:t.type==='out'?-1:0)*(Number(t.amount)||0);});
  var v=inv(),z=agenda(),sehat=v.bagian[0]?v.bagian[0][1]:0;
- var isiU=['Hai, saya bootnote media, jika bingung tanya saya.','Selamat '+(j>=4&&j<11?'pagi':j>=11&&j<15?'siang':j>=15&&j<18?'sore':'malam')+(nama?', '+nama:'')+'!',
+ var isiU=['Hai, saya bootnote media, jika bingung tanya saya.','Jika Anda bingung baca laporannya, print atau tanyakan saya.','Selamat '+(j>=4&&j<11?'pagi':j>=11&&j<15?'siang':j>=15&&j<18?'sore':'malam')+(nama?', '+nama:'')+'!',
   'Saldo dari '+(appState.accounts||[]).length+' akun hari ini tinggal '+ringkas(saldo)+'.',
   'Inventaris ada '+v.total+' unit, '+sehat+' sehat'+(v.total>sehat?' dan '+(v.total-sehat)+' perlu dicek.':'.'),
   z.length?'Agenda terdekat: '+z[0].ev.title+(z[0].i.diff>0?', '+z[0].i.diff+' hari lagi.':', hari ini!'):'Belum ada agenda dekat. Santai dulu.'];
