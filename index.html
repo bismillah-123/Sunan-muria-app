@@ -11598,6 +11598,9 @@ var H=document.documentElement,APPS=['kas','inventory','reminder'];
 window.msmBolehApp=function(a){return !window.msmApp||window.msmApp[a]!==false;};
 var pindahAsli=window.switchActiveApp;
 window.switchActiveApp=function(a){if(APPS.indexOf(a)>=0&&!msmBolehApp(a)){var b=APPS.filter(msmBolehApp)[0];if(!b)return;a=b;}return pindahAsli(a);};
+/* app yang dimatikan tidak boleh dicetak atau ditambah datanya, termasuk bila ketiganya mati */
+[['handleHeaderPrintButtonClick'],['openTxModal','kas'],['openInvUnitModal','inventory'],['openReminderModal','reminder']].forEach(function(p){var asli=window[p[0]];
+ window[p[0]]=function(){if(!msmBolehApp(p[1]||activeAppModule)){showToast('Akses ke app ini dimatikan admin.');return;}return asli.apply(this,arguments);};});
 var notif=window.sendNativeSystemNotifications;
 window.sendNativeSystemNotifications=function(){if(msmBolehApp('reminder'))return notif.apply(this,arguments);};
 window.msmTerapkanApp=function(){APPS.forEach(function(a){H.classList.toggle('no-'+a,!msmBolehApp(a));});
