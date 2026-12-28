@@ -911,6 +911,7 @@ html.mode-pro .lg-card-ico,html.mode-pro .lg-mode-ico,html.mode-pro #lg-drawer-l
 
             <section id="izin-app-content" class="pg hidden admin-only" aria-label="Izin user">
 <div class="pg-head"><h2>Izin User</h2><p>Atur izin, sandi, admin, daftar putih, daftar hijau, dan daftar hitam.</p></div>
+<select id="em-pilih" class="cari" aria-label="Pilih akun yang pernah masuk"></select>
 <form id="em-form"><input type="email" id="em-input" class="cari" required placeholder="Email Google" aria-label="Email Google"><select id="em-jenis" class="cari" aria-label="Status"><option value="admin">Jadikan admin</option><option value="putih">Daftar putih (langsung petugas)</option><option value="hijau">Daftar hijau (boleh lihat saja)</option><option value="hitam">Daftar hitam (diblokir)</option></select><button type="submit" class="btn-p">Simpan</button></form>
 <div id="em-daftar"></div>
 <div class="stats"><div><b id="iz-total">0</b>Pengguna</div><div><b id="iz-petugas">0</b>Petugas</div><div><b id="iz-pengunjung">0</b>Pengunjung</div></div>
@@ -10640,6 +10641,7 @@ function setPeran(r){
  var label=NAMA[h]+(h!=='viewer'&&!bukaSekarang?' (terkunci)':'');
  
  $('ak-saya').style.whiteSpace='pre-line';$('ak-saya').textContent=user?nm+'\n'+user.email+'\n'+label+'. '+KET[r]:'Belum masuk';
+ H.dataset.hak=h;if(window.msmMauAkses&&H.dataset.role==='admin'){window.msmMauAkses=false;setTimeout(msmPintasanAkses,0);}
  $('ak-buka').hidden=h==='viewer';$('ak-buka').textContent=bukaSekarang?'Kunci mode edit':'Buka mode edit';
  $('ak-sandi').hidden=!bukaSekarang;tombolJari();
  updateEditModeUI();renderAll();renderInventoryPage();if(activeAppModule==='reminder')renderReminderPage();
@@ -10678,7 +10680,7 @@ function aturEmail(email,j){
  if(!confirm(j?'Masukkan '+email+' sebagai '+JENIS[j]+'?':'Hapus status khusus '+email+'?'))return Promise.reject();
  return tulis(db.ref('peran_email/'+kunciEmail(email)),j?{email:email,jenis:j}:null,'Gagal menyimpan. Cek Rules Firebase.').then(function(){showToast('Tersimpan');});
 }
-$('em-form').onsubmit=function(e){e.preventDefault();var v=$('em-input').value.trim();if(!v)return;aturEmail(v,$('em-jenis').value).then(function(){$('em-input').value='';}).catch(function(){});};
+$('em-form').onsubmit=function(e){e.preventDefault();var v=$('em-input').value.trim();if(!v)return;aturEmail(v,$('em-jenis').value).then(function(){$('em-input').value='';$('em-pilih').value='';}).catch(function(){});};
 function gambarDaftarEmail(){
  var box=$('em-daftar');box.textContent='';
  var list=Object.keys(semuaPeran).map(function(k){return semuaPeran[k];});
@@ -10686,7 +10688,14 @@ function gambarDaftarEmail(){
  list.forEach(function(x){var r=el('div',null,'row'),i=el('div',null,'info');i.appendChild(el('b',x.email));i.appendChild(el('span',JENIS[x.jenis]));r.appendChild(i);
   r.appendChild(tombol('Hapus','mini',function(){aturEmail(x.email,null).catch(function(){});}));box.appendChild(r);});
 }
+function gambarPilihan(){var p=$('em-pilih'),dulu=p.value;p.textContent='';
+ function opsi(v,t){var o=el('option',t);o.value=v;p.appendChild(o);}
+ opsi('','Pilih akun yang pernah masuk…');
+ daftar.forEach(function(x){if(x.email===ADMIN_EMAIL||x.email==='-')return;var s=semuaPeran[kunciEmail(x.email)];opsi(x.email,x.nama+' — '+x.email+(s?' ('+(JENIS[s.jenis]||s.jenis)+')':''));});
+ p.value=dulu;if(p.selectedIndex<0)p.value='';
+ p.onchange=function(){$('em-input').value=p.value;};}
 function gambarIzin(){
+ gambarPilihan();
  var box=$('ak-daftar'), q=$('iz-cari').value.trim().toLowerCase();box.textContent='';
  var lain=daftar.filter(function(x){return x.email!==ADMIN_EMAIL;});
  lain.forEach(function(x){var p=semuaPeran[kunciEmail(x.email)];x.jenis=p?p.jenis:null;x.peran=x.jenis==='admin'?'admin':x.jenis==='hitam'?'hitam':(x.edit||x.jenis==='putih')?'petugas':'pengunjung';});
@@ -11035,9 +11044,10 @@ body.dark-mode #chat-isi{background:#0f172a}
 <button type="button" id="chat-fab" hidden aria-label="Menu bantuan"><div class="msm-robot msm-robot-sm" aria-hidden="true"><div class="msm-robot-head"><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div></div></div><span id="chat-badge" hidden></span></button>
 <div id="chat-quad-menu" hidden>
   <button type="button" onclick="msmCloseQuadMenu();msmTur()"><span>Tur</span></button>
-  <button type="button" onclick="msmCloseQuadMenu();if(window.msmBukaAI)msmBukaAI()"><span>AI</span></button>
+  <button type="button" onclick="msmCloseQuadMenu();if(window.msmBukaAI)msmBukaAI()"><span>Tanya AI</span></button>
   <button type="button" onclick="msmBukaFAQ()"><span>FAQ</span></button>
-  <button type="button" onclick="msmPintasanBukaEdit()"><span>Buka mode edit</span></button>
+  <button type="button" id="q-akses" onclick="msmPintasanAkses()"><span>Akses</span></button>
+  <button type="button" id="q-edit" onclick="msmPintasanBukaEdit()"><span>Buka mode edit</span></button>
   <button type="button" id="chat-quad-pro" onclick="msmPintasanTampilanPro()"><span>Pindah tampilan pro?</span></button>
   <button type="button" onclick="msmBukaChatLangsung()"><span>Chat</span></button>
 </div>
@@ -11247,6 +11257,9 @@ document.getElementById('reminder-popup-stack').addEventListener('click',functio
 });
 </script>
 <script>
+function msmPintasanAkses(){msmCloseQuadMenu();var H=document.documentElement;
+ if(H.dataset.role==='admin'){H.classList.remove('ph-on');switchActiveApp('izin');scrollTo(0,0);return;}
+ window.msmMauAkses=true;showToast('Buka mode edit dulu, halaman Akses akan terbuka.');msmPintasanBukaEdit();}
 function msmPintasanBukaEdit(){msmCloseQuadMenu();var b=document.getElementById('ak-buka');if(b)b.click();}
 function msmPintasanTampilanPro(){msmCloseQuadMenu();var pro=document.documentElement.classList.contains('mode-pro');if(typeof msmSetViewMode==='function'){msmSetViewMode(pro?'lite':'pro');if(!pro&&window.msmBeranda){switchActiveApp('kas');msmBeranda();}}}
 function msmSyncQuadProLabel(){var b=document.getElementById('chat-quad-pro');if(!b)return;var s=b.querySelector('span'),pro=document.documentElement.classList.contains('mode-pro');if(s)s.textContent=pro?'Pindah tampilan biasa?':'Pindah tampilan pro?';}
@@ -11372,6 +11385,7 @@ html.mode-pro.ph-on #ph-nav{display:grid}
 /* lebar kotak mengikuti jumlah tombol yang tampil */
 html #ph-nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,96px);width:max-content;max-width:94vw}
 html.mode-pro.ph-on.no-kas.no-inventory.no-reminder #ph-nav{display:none}
+html:not([data-hak=admin]) #q-akses,html:not([data-hak=admin]):not([data-hak=editor]) #q-edit{display:none!important}
 #ph-nav button{border:0;background:none;color:#fff;font-size:11px;font-weight:700;padding:4px 0}
 #ph-nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
 #ph-nav .tbh{justify-self:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#0d3e7c;font-size:28px;line-height:1;}
