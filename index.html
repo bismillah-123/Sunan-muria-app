@@ -10692,19 +10692,21 @@ function gambarIzin(){
  if(!tampil.length)box.appendChild(el('div','Tidak ada pengguna.','kosong'));
  tampil.forEach(function(x){var r=el('div',null,'row'),i=el('div',null,'info'),a=el('div',null,'act');r.appendChild(el('span',x.nama.charAt(0).toUpperCase(),'ava'));
   i.appendChild(el('b',x.nama));i.appendChild(el('span',x.email));i.appendChild(el('span',(JENIS[x.jenis]||(x.edit?'Petugas':'Akun asing (diblokir)'))+' · terakhir masuk '+waktu(x.terakhir)));
-  if(x.sandi){var s=el('span','Sandi: ••••');var lihat=tombol('Lihat','mini',function(){var buka=lihat.textContent==='Lihat';s.textContent='Sandi: '+(buka?x.sandi:'••••');lihat.textContent=buka?'Tutup':'Lihat';});i.appendChild(s);a.appendChild(lihat);
-   a.appendChild(tombol('Reset','mini',function(){if(confirm('Reset sandi '+x.nama+'? Ia akan diminta membuat sandi baru.'))tulis(db.ref('akses/'+x.uid+'/sandi'),null,'Gagal reset sandi').then(function(){showToast('Sandi direset');},function(){});}));}
-  else i.appendChild(el('span','Belum membuat sandi'));
-  r.appendChild(i);
-  a.appendChild(tombol('Ubah nama','mini',function(){isiNama(x.uid,x.nama,false);}));
-  if(x.peran==='petugas'||x.peran==='pengunjung'){
-   if(x.jenis!=='putih'){var c=el('input',null,'sw');c.type='checkbox';c.checked=x.edit;c.setAttribute('aria-label','Izin mengubah data untuk '+x.nama);
-    c.onchange=function(){var v=c.checked;if(!confirm((v?'Beri izin ubah data kepada ':'Cabut izin ubah data dari ')+x.nama+'?')){c.checked=!v;return;}
-     tulis(db.ref('akses/'+x.uid+'/edit'),v,'Gagal mengubah izin').then(function(){showToast(v?x.nama+' sekarang Petugas':'Izin '+x.nama+' dicabut');},function(){c.checked=!v;});};a.appendChild(c);}
-   if(!x.jenis){a.appendChild(tombol('Izinkan lihat','mini',function(){aturEmail(x.email,'hijau').catch(function(){});}));}
-   else if(x.jenis==='hijau'){a.appendChild(tombol('Cabut izin lihat','mini',function(){aturEmail(x.email,null).catch(function(){});}));}
-   a.appendChild(tombol('Blokir','mini',function(){aturEmail(x.email,'hitam').catch(function(){});}));
+  var s=el('span',x.sandi?'Sandi: ••••':'Belum membuat sandi');i.appendChild(s);r.appendChild(i);
+  function saklar(teks,nyala,ubah){var l=el('label',null,'sk'),c=el('input',null,'sw');c.type='checkbox';c.checked=nyala;l.appendChild(el('span',teks));l.appendChild(c);
+   c.onchange=function(){var v=c.checked;ubah(v).catch(function(){c.checked=!v;});};a.appendChild(l);}
+  function tanya(t,f){return confirm(t)?f():Promise.reject();}
+  if(x.jenis!=='hitam'&&x.peran!=='admin'){
+   if(x.jenis!=='putih'){saklar('Izin ubah data',x.edit,function(v){return tanya((v?'Beri':'Cabut')+' izin ubah data '+x.nama+'?',function(){return tulis(db.ref('akses/'+x.uid+'/edit'),v,'Gagal mengubah izin');});});
+    saklar('Izin lihat',x.jenis==='hijau'||x.edit,function(v){if(x.edit){showToast('Petugas selalu bisa melihat. Matikan izin ubah dulu.');return Promise.reject();}return aturEmail(x.email,v?'hijau':null);});}
+   [['kas','App Kas'],['inventory','App Inventaris'],['reminder','App Pengingat']].forEach(function(k){saklar(k[1],x.app[k[0]]!==false,function(v){return tulis(db.ref('akses/'+x.uid+'/app/'+k[0]),v?null:false,'Gagal mengatur app. Cek Rules Firebase.');});});
   }
+  if(x.peran!=='admin')saklar('Blokir akun',x.jenis==='hitam',function(v){return aturEmail(x.email,v?'hitam':null);});
+  if(x.sandi){var lihat=tombol('Lihat sandi','mini',function(){var b=lihat.textContent==='Lihat sandi';s.textContent='Sandi: '+(b?x.sandi:'••••');lihat.textContent=b?'Tutup sandi':'Lihat sandi';});a.appendChild(lihat);
+   a.appendChild(tombol('Reset sandi','mini',function(){if(confirm('Reset sandi '+x.nama+'?'))tulis(db.ref('akses/'+x.uid+'/sandi'),null,'Gagal reset sandi').then(function(){showToast('Sandi direset');},function(){});}));}
+  a.appendChild(tombol('Ubah nama','mini',function(){isiNama(x.uid,x.nama,false);}));
+  if(!user||x.uid!==user.uid)a.appendChild(tombol('Hapus akun','mini bahaya',function(){if(!confirm('Hapus '+x.nama+' dari daftar? Izinnya ikut dicabut. Akun Google-nya tidak terhapus dan akan muncul lagi bila masuk kembali.'))return;
+   tulis(db.ref('akses/'+x.uid),null,'Gagal menghapus. Cek Rules Firebase.').then(function(){if(x.jenis&&x.jenis!=='hitam')return tulis(db.ref('peran_email/'+kunciEmail(x.email)),null,'Status khusus gagal dicabut');}).then(function(){showToast('Akun dihapus');},function(){});}));
   r.appendChild(a);box.appendChild(r);});
 }
 $('iz-cari').oninput=gambarIzin;
@@ -10746,7 +10748,7 @@ function dengarAdmin(aktif){
  if(aktif&&!stopAdmin.length){
   var rp=db.ref('peran_email'),ra=db.ref('akses');
   var fp=rp.on('value',function(s){semuaPeran=s.val()||{};gambarDaftarEmail();gambarIzin();},function(e){console.warn(e);});
-  var fa=ra.on('value',function(s){daftar=[];s.forEach(function(c){var v=c.val(),p=v.profil||{};daftar.push({uid:c.key,nama:v.nama||p.nama||'(tanpa nama)',email:(p.email||'-').toLowerCase(),terakhir:p.terakhir,edit:v.edit===true,sandi:v.sandi||''});});
+  var fa=ra.on('value',function(s){daftar=[];s.forEach(function(c){var v=c.val(),p=v.profil||{};daftar.push({uid:c.key,nama:v.nama||p.nama||'(tanpa nama)',email:(p.email||'-').toLowerCase(),terakhir:p.terakhir,edit:v.edit===true,sandi:v.sandi||'',app:v.app||{}});});
    daftar.sort(function(a,b){return (b.terakhir||0)-(a.terakhir||0);});gambarIzin();},function(e){console.warn(e);});
   stopAdmin=[function(){rp.off('value',fp);},function(){ra.off('value',fa);}];
  }else if(!aktif){stopAdmin.forEach(function(f){f();});stopAdmin=[];daftar=[];semuaPeran={};$('ak-daftar').textContent='';$('em-daftar').textContent='';}
@@ -10771,7 +10773,7 @@ function mulai(){
    if(!sync){sync=true;mulaiSync();}
   }
   dengar(db.ref('peran_email/'+kunciEmail(u.email)),function(s){jenis=(s.val()||{}).jenis||null;adaPeran=true;lanjut();},function(e){console.warn(e);adaPeran=true;lanjut();});
-  dengar(db.ref('akses/'+u.uid),function(s){var v=s.val()||{};bolehEdit=v.edit===true;sandi=v.sandi||null;namaSaya=v.nama||null;tampilNama();adaAkses=true;lanjut();},function(e){console.warn(e);adaAkses=true;lanjut();});
+  dengar(db.ref('akses/'+u.uid),function(s){var v=s.val()||{};bolehEdit=v.edit===true;sandi=v.sandi||null;namaSaya=v.nama||null;tampilNama();adaAkses=true;window.msmApp=u.email===ADMIN_EMAIL?{}:v.app||{};if(window.msmTerapkanApp)msmTerapkanApp();lanjut();},function(e){console.warn(e);adaAkses=true;lanjut();});
   dengar(db.ref('tampilan_default'),function(s){bawaanAdmin=s.val()||{};ls('msm_admin_default',JSON.stringify(bawaanAdmin));terapkan();remTerapkanOffset(bawaanAdmin.hijri);},function(e){console.warn(e);});
   dengar(db.ref('faq_list'),function(s){msmFaqData=s.val()||{};msmRenderFAQ();},function(e){console.warn(e);});
  });
@@ -11025,6 +11027,7 @@ body.dark-mode #chat-isi{background:#0f172a}
 </style>
 <button type="button" id="chat-fab" hidden aria-label="Menu bantuan"><div class="msm-robot msm-robot-sm" aria-hidden="true"><div class="msm-robot-head"><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div><div class="msm-robot-eye"><div class="msm-robot-pupil"></div></div></div></div><span id="chat-badge" hidden></span></button>
 <div id="chat-quad-menu" hidden>
+  <button type="button" onclick="msmCloseQuadMenu();msmTur()"><span>Tur</span></button>
   <button type="button" onclick="msmCloseQuadMenu();if(window.msmBukaAI)msmBukaAI()"><span>AI</span></button>
   <button type="button" onclick="msmBukaFAQ()"><span>FAQ</span></button>
   <button type="button" onclick="msmPintasanBukaEdit()"><span>Buka mode edit</span></button>
@@ -11432,7 +11435,7 @@ function isiUcap(){var el=sapa.querySelector('span#ph-ucap'),now=new Date(),j=no
 var huruf=0,hapus=false,kalimat=null;
 function ketikan(){var el=sapa.querySelector('#ph-ucap'),jeda=400;
  if(!document.hidden&&root.classList.contains('ph-on')){try{
-  if(!kalimat){var l=isiUcap();kalimat=Array.from(l[noU%l.length]);}
+  if(!kalimat){var l=isiUcap().filter(function(t){return !window.msmBolehApp||((msmBolehApp('kas')||!/saldo|kas |pemasukan|pengeluaran|rp/i.test(t))&&(msmBolehApp('inventory')||!/inventaris|unit|barang/i.test(t))&&(msmBolehApp('reminder')||!/agenda|kegiatan|pengingat|acara|jadwal/i.test(t)));});kalimat=Array.from(l[noU%l.length]);}
   huruf+=hapus?-1:1;el.textContent=kalimat.slice(0,huruf).join('');jeda=hapus?25:55;
   if(!hapus&&huruf>=kalimat.length){hapus=true;jeda=2500;}else if(hapus&&huruf<=0){hapus=false;kalimat=null;noU++;jeda=400;}
  }catch(e){console.warn(e);}}
@@ -11450,6 +11453,7 @@ function gambar(){var k,v,z;try{k=kas();v=inv();z=agenda();}catch(e){console.war
     if(j==='kas'){var th=document.getElementById('cetak-tahun');if([].some.call(th.options,function(o){return o.value===ym.slice(0,4);})){th.value=ym.slice(0,4);document.querySelectorAll('[name="ct-bulan"]').forEach(function(x){x.checked=x.value===ym.slice(5);});}}}
    finally{activeAppModule=lama;}};
   c.appendChild(t);});
+ $('ph').querySelectorAll('section').forEach(function(c){var h=c.querySelector('h3');if(h)c.dataset.app={'Saldo Kas':'kas','Inventaris':'inventory','Pengingat':'reminder'}[h.textContent]||'';});
  var d=$('ph').querySelector('details');if(d)d.ontoggle=function(){rinci=d.open;};
  $('ph').prepend(sapa);jalankan();kartu();}
 var nav=document.createElement('nav');nav.id='ph-nav';
@@ -11484,7 +11488,8 @@ document.body.appendChild(box);
 var log=box.querySelector('.log'),inp=box.querySelector('input');
 function tulis(t,saya){var d=document.createElement('div');d.className=saya?'saya':'bot';d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
 /* data untuk AI: saldo dihitung di sini agar AI tidak menjumlah sendiri. Sandi, foto, dan logo tidak ikut. */
-function dataAI(){var A=appState.accounts||[],T=(appState.transactions||[]).filter(function(t){return t.date;}),kini=ymd(new Date()).slice(0,7);
+function dataAI(){var d=dataAIPenuh(),b=window.msmBolehApp||function(){return true;};if(!b('kas')){delete d.rekap_bulanan;delete d.transaksi;}if(!b('inventory')){delete d.inventaris;delete d.daftar_kondisi;}if(!b('reminder'))delete d.pengingat;return d;}
+function dataAIPenuh(){var A=appState.accounts||[],T=(appState.transactions||[]).filter(function(t){return t.date;}),kini=ymd(new Date()).slice(0,7);
  var nm={},jalan={};A.forEach(function(a){nm[a.id]=a.name;jalan[a.id]=Number(a.initialBalance)||0;});
  var bln=T.map(function(t){return t.date.slice(0,7);}).concat(kini).sort(),m=bln[0],akhir=bln[bln.length-1],rekap=[];
  while(m<=akhir){var r={};A.forEach(function(a){r[a.id]={akun:a.name,saldo_awal:jalan[a.id],pemasukan:0,pengeluaran:0,pindah_masuk:0,pindah_keluar:0};});
@@ -11572,6 +11577,50 @@ function cek(){if(!boleh())return;
  },4000);}
 var obs=new MutationObserver(function(){setTimeout(cek,300);});
 obs.observe(H,{attributes:true,attributeFilter:['class']});obs.observe(gate,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<style>
+#ak-daftar .row{flex-direction:column;align-items:stretch}
+#ak-daftar .row .act{display:flex;flex-direction:column;align-items:stretch;max-width:none;width:100%;gap:6px}
+#ak-daftar .sk{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;border-bottom:1px solid rgba(84,171,248,.25);font-weight:700;font-size:13px}
+#ak-daftar .act button{width:100%;min-height:38px}
+#ak-daftar .act button.bahaya{background:#be123c;color:#fff;border-color:#be123c}
+html.no-kas :is(#kas-header-subpanel,#kas-app-content,[data-app=kas],[data-app-menu=kas],#ph-nav [data-go=kas],#ph-nav [data-add=kas]),
+html.no-inventory :is(#inv-header-subpanel,#inv-app-content,[data-app=inventory],[data-app-menu=inventory],#ph-nav [data-go=inventory],#ph-nav [data-add=inventory]),
+html.no-reminder :is(#rem-header-subpanel,#rem-app-content,[data-app=reminder]:not(#lg-active-app),[data-app-menu=reminder],#ph-nav [data-go=reminder],#ph-nav [data-add=reminder],#reminder-popup-stack){display:none!important}
+#tur{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:29000;max-width:420px;margin:auto;padding:14px;border-radius:16px;background:#fff;color:#0a224a;box-shadow:0 0 0 100vmax rgba(0,0,0,.45),0 8px 30px rgba(0,0,0,.4)}
+#tur p{margin:0 0 10px;font-weight:700;font-size:14px;line-height:1.5}#tur div{display:flex;gap:8px}#tur button{flex:1;min-height:40px;border-radius:10px;border:1px solid #0d5bb5;font-weight:800;color:#0d5bb5;background:#fff}#tur button.utama{background:#0d5bb5;color:#fff}
+.tur-sorot{outline:4px solid #ffb020!important;outline-offset:3px}
+</style>
+<script>/* hak akses per app, dan tur bimbingan */
+(function(){
+var H=document.documentElement,APPS=['kas','inventory','reminder'];
+window.msmBolehApp=function(a){return !window.msmApp||window.msmApp[a]!==false;};
+var pindahAsli=window.switchActiveApp;
+window.switchActiveApp=function(a){if(APPS.indexOf(a)>=0&&!msmBolehApp(a)){var b=APPS.filter(msmBolehApp)[0];if(!b)return;a=b;}return pindahAsli(a);};
+var notif=window.sendNativeSystemNotifications;
+window.sendNativeSystemNotifications=function(){if(msmBolehApp('reminder'))return notif.apply(this,arguments);};
+window.msmTerapkanApp=function(){APPS.forEach(function(a){H.classList.toggle('no-'+a,!msmBolehApp(a));});
+ if(APPS.indexOf(activeAppModule)>=0&&!msmBolehApp(activeAppModule))switchActiveApp(activeAppModule);};
+window.msmTur=function(){if(document.getElementById('tur'))return;
+ var L=[['','','Halo! Saya akan menunjukkan fungsi penting. Ini hanya panduan, data tidak diubah.'],
+  ['#main-app-header','','Di bagian atas: ketuk logo atau tombol menu untuk pindah app dan membuka pengaturan.'],
+  ['#kas-header-subpanel','kas','App Kas: total saldo dan periode laporan. Petugas bisa menekan Catat Transaksi Baru.'],
+  ['#inv-header-subpanel','inventory','App Inventaris: jumlah alat dan kondisinya. Petugas bisa menambah unit.'],
+  ['#rem-header-subpanel','reminder','App Pengingat: agenda dan pengingat kegiatan.'],
+  ['#hdr-print-btn','','Tombol cetak: unduh laporan JPG, Excel, Word, atau cetak langsung.'],
+  ['#chat-fab','','Robot di pojok: tanya AI, buka FAQ, mode edit, atau chat admin.']].filter(function(x){return !x[1]||msmBolehApp(x[1]);});
+ var n=0,d=document.createElement('div'),sorot=null,dariBeranda=H.classList.contains('ph-on');d.id='tur';d.setAttribute('role','dialog');
+ d.innerHTML='<p></p><div><button type="button">Lewati</button><button type="button" class="utama">Lanjut</button></div>';
+ var b=d.querySelectorAll('button');
+ function selesai(){if(sorot)sorot.classList.remove('tur-sorot');d.remove();try{localStorage.setItem('msm_tur','1');}catch(e){}if(dariBeranda&&window.msmBeranda)msmBeranda();}
+ function langkah(){var x=L[n];if(sorot)sorot.classList.remove('tur-sorot');H.classList.remove('ph-on');if(x[1])switchActiveApp(x[1]);
+  sorot=x[0]?document.querySelector(x[0]):null;if(sorot){sorot.classList.add('tur-sorot');sorot.scrollIntoView({block:'nearest'});}
+  d.querySelector('p').textContent='🤖 '+x[2]+' ('+(n+1)+'/'+L.length+')';b[1].textContent=n===L.length-1?'Selesai':'Lanjut';}
+ b[0].onclick=selesai;b[1].onclick=function(){if(++n>=L.length)selesai();else langkah();};
+ document.body.appendChild(d);langkah();};
+var gate=document.getElementById('ak-gate');
+new MutationObserver(function(){if(!gate.hidden)return;setTimeout(function(){var sudah;try{sudah=localStorage.getItem('msm_tur');}catch(e){sudah=1;}if(!sudah&&gate.hidden&&!document.getElementById('kentang'))msmTur();},2500);}).observe(gate,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
